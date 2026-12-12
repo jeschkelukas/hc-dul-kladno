@@ -1,0 +1,65 @@
+---
+// Footer on the band: logo, contact, where we play, the club's channels (Instagram, YouTube, Rajče), GameStats.
+import { Image } from "astro:assets";
+import logo from "../assets/brand/hc-lany-logo.jpg";
+import { contact, VENUES } from "../lib/club";
+import { footerNav, LINKS } from "../lib/nav";
+import { useI18n, tx } from "../i18n";
+import { UPDATED_AT } from "../lib/current";
+import ThemeSwitch from "./ThemeSwitch.astro";
+import SocialLinks from "./SocialLinks.astro";
+const { t, intl } = useI18n();
+const FOOTER_NAV = footerNav();
+const updated = UPDATED_AT ? new Intl.DateTimeFormat(intl, { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
+---
+<footer class="hl-footer">
+  <div class="hl-container hl-footer__grid">
+    <div class="hl-footer__brand">
+      <span class="hl-footer__logo"><Image src={logo} alt={t.footer.logoAlt} width={128} height={124} /></span>
+      <p><strong>{contact.legalName}</strong><br />{t.footer.since}</p>
+    </div>
+    <div>
+      <h2>{t.footer.contact}</h2>
+      <p>{contact.address}</p>
+      <a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      {contact.ico && <p>{t.footer.ico} {contact.ico}</p>}
+    </div>
+    <div>
+      <h2>{t.footer.where}</h2>
+      <a href={VENUES.rakovnik.map} target="_blank" rel="noopener">{tx(VENUES.rakovnik.name)}</a>
+      <p>{t.footer.allBnb}</p>
+      <a href={VENUES.dobris.map} target="_blank" rel="noopener">Winter Classic: {tx(VENUES.dobris.name)}</a>
+    </div>
+    <div>
+      <h2>{t.footer.web}</h2>
+      <nav aria-label={t.footer.footerNav} class="hl-footer__nav">
+        {FOOTER_NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+    </div>
+    <div>
+      <h2>{t.site.followUs}</h2>
+      <SocialLinks />
+      <a href={LINKS.gamestats} target="_blank" rel="noopener">{t.footer.gamestats}</a>
+    </div>
+  </div>
+  <div class="hl-container hl-footer__bottom">
+    <span>{t.footer.data} <a href={LINKS.gamestats} target="_blank" rel="noopener">GameStats</a>{updated && ` · ${t.footer.updated} ${updated}`} · <a href="/soukromi/">{t.footer.privacy}</a></span>
+    <ThemeSwitch variant="band" />
+  </div>
+</footer>
+<style>
+  .hl-footer { background: var(--surface-band); color: var(--on-band); padding-block: var(--space-6) var(--space-4); margin-top: var(--space-7); }
+  .hl-footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-5); }
+  .hl-footer h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .hl-footer p, .hl-footer a { margin: 0; color: var(--on-band-muted); font-size: 14px; line-height: 22px; text-decoration: none; display: block; }
+  .hl-footer a { padding-block: 2px; }
+  .hl-footer a:hover { color: var(--on-band); text-decoration: underline; }
+  .hl-footer a:focus-visible { outline-color: var(--accent); }
+  .hl-footer strong { color: var(--on-band); }
+  .hl-footer__brand { display: flex; flex-direction: column; gap: var(--space-3); }
+  .hl-footer__logo { width: 72px; height: 72px; border-radius: 50%; background: #fff; padding: 4px; display: grid; place-items: center; }
+  .hl-footer__logo img { width: 100%; height: 100%; object-fit: contain; }
+  .hl-footer__nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
+  .hl-footer__bottom { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, var(--on-band) 16%, transparent); font-size: 13px; color: var(--on-band-muted); }
+</style>

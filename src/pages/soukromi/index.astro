@@ -1,0 +1,27 @@
+---
+// Privacy: how the website handles data of visitors and players. The text lives in
+// data/club/soukromi.md (English: soukromi.en.md); the first lines before "---" hold title and description.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { marked } from "../../lib/markdown";
+import { useI18n } from "../../i18n";
+
+const { t, locale } = useI18n();
+const files = import.meta.glob<string>("../../../data/club/soukromi*.md", { eager: true, query: "?raw", import: "default" });
+const raw = (locale === "en" ? files["../../../data/club/soukromi.en.md"] : undefined) ?? files["../../../data/club/soukromi.md"] ?? "";
+const [head = "", body = ""] = raw.split(/\n---\n/);
+const meta = Object.fromEntries(head.split("\n").map((l) => l.match(/^(\w+):\s*(.*)$/)).filter((m): m is RegExpMatchArray => !!m).map((m) => [m[1], m[2]]));
+const title = meta.title ?? "";
+---
+<BaseLayout title={title} description={meta.description}>
+  <div class="hl-container privacy">
+    <div class="hl-page-head">
+      <div class="hl-page-head__text"><span class="hl-eyebrow">{t.club.eyebrow}</span><h1 class="hl-h1">{title}</h1></div>
+    </div>
+    <article class="hl-prose" set:html={marked(body)} />
+  </div>
+</BaseLayout>
+<style>
+  .privacy { padding-bottom: var(--space-7); }
+  .privacy :global(h2) { margin-top: var(--space-7); }
+  .privacy :global(a) { color: var(--link); }
+</style>

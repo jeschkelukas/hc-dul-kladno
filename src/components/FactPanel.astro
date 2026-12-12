@@ -1,0 +1,32 @@
+---
+// "★ Zajímavost": a hand-entered milestone under the scoreboard (data/manual/match-extras.json notes).
+import PlayerFace from "./PlayerFace.astro";
+import { playerHref } from "../lib/players";
+import { currentPlayers } from "../lib/current";
+import type { MatchNote } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
+interface Props { note: MatchNote }
+const { note } = Astro.props;
+const player = note.player ? currentPlayers.find((p) => p.name === note.player) : null;
+const href = playerHref(note.player);
+---
+<aside class="hl-fact hl-duo-host">
+  {note.player && <PlayerFace file={player?.photo} width={33} height={44} class="hl-fact__face" />}
+  <div class="hl-fact__text">
+    <span class="hl-badge hl-badge--accent">{t.match.fact}</span>
+    <p class="hl-fact__body">
+      {note.player && <b class="hl-fact__who">{href ? <a href={href}>{note.player}</a> : note.player}{note.number && <span class="hl-fact__num"> #{note.number}</span>}</b>}{" "}{tx(note.text)}
+    </p>
+  </div>
+</aside>
+<style>
+  .hl-fact { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; gap: var(--space-3); align-items: flex-start; }
+  .hl-fact :global(.hl-fact__face) { border-radius: 4px; flex: none; margin-top: 2px; }
+  .hl-fact__text { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; min-width: 0; }
+  .hl-fact__body { margin: 0; font-size: 16px; line-height: 24px; }
+  .hl-fact__who { font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+  .hl-fact__who a { color: var(--link); text-decoration: none; }
+  .hl-fact__who a:hover { text-decoration: underline; }
+  .hl-fact__num { font-weight: 700; color: var(--ink-muted); }
+</style>

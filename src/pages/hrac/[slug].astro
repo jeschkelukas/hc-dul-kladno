@@ -1,0 +1,284 @@
+---
+// Player profile: header with the colour photo and giant jersey number, current season, career in
+// HC Lány by season (each season links to its archive), outside career (confirmed only, with source),
+// and the current season's games. Goalies get OG and Ø instead of G/A/B.
+import { Image } from "astro:assets";
+import PlayerFace from "../../components/PlayerFace.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { portraitPath } from "../../lib/share-card";
+import ResultBadge from "../../components/ResultBadge.astro";
+import Icon from "../../components/Icon.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
+import LeagueMoveBadge from "../../components/LeagueMoveBadge.astro";
+import { clubLogo, isNhl } from "../../lib/club-logos";
+// Club logos in the career: one file of at most 78 px (26 px shown, sharp up to 3×) per club,
+// loaded right away (small files), so the same logo is one request on every player page.
+const logoSize = (l: ImageMetadata) => { const w = Math.min(78, Math.round(l.width)); return { width: w, height: Math.round((w * l.height) / l.width) }; };
+import { people, type Person } from "../../lib/people";
+import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
+import { playerPhoto, assetsIn } from "../../lib/images";
+import { decimal, formatDate, slugify, splitName, sumBy } from "../../lib/format";
+import { seasonById } from "../../lib/archive";
+import { useI18n, tx } from "../../i18n";
+const { t, locale } = useI18n();
+const P = t.player;
+
+export const getStaticPaths = () => people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+interface Props { person: Person }
+const { person } = Astro.props;
+const cur = person.gsName ? currentPlayers.find((p) => p.gsName === person.gsName) : undefined;
+const { first, last } = splitName(person.name);
+const isGoalie = cur ? cur.position === GOALIE : person.positions.includes("Brankář") && !person.career.some((c) => (c.pts ?? 0) > 0);
+const position = cur?.position ?? person.positions.find((p) => p) ?? null;
+const number = cur?.number ?? person.numbers.filter((x) => /^\d+$/.test(String(x))).at(-1) ?? null;
+
+// Portrait: a club photo from src/assets/hraci/<surname>-<first>.jpg, else the GameStats photo.
+const portraits = assetsIn("hraci");
+const portrait = portraits.find((p) => p.file.replace(/\.\w+$/, "") === slugify(`${last} ${first}`))?.image ?? playerPhoto(cur?.photo);
+
+// Career: current season from GameStats on top, then the archive (newest first).
+const career = [
+  ...(cur && (cur.gp ?? 0) > 0 ? [{
+    seasonId: CURRENT_SEASON_ID, seasonLabel: CURRENT_SEASON_LABEL, competitionId: "bnb-cup", competition: LEAGUE_LABEL, team: "HC Lány",
+    gp: cur.gp, g: cur.g, a: cur.a, pts: cur.pts, pim: cur.pim,
+    goalie: cur.goalie ? { gp: cur.goalie.gp, ga: cur.goalie.ga, gaa: cur.goalie.gaa, so: cur.goalie.so } : null, current: true, move: null,
+  }] : []),
+  ...[...person.career].reverse(),
+];
+const archiveHref = (seasonId: string) => (seasonId === CURRENT_SEASON_ID ? "/statistiky/" : seasonById(seasonId)?.status === "archived" ? `/sezony/${seasonId}/` : null);
+const totals = { gp: sumBy(career, (c) => c.gp), g: sumBy(career, (c) => c.g), a: sumBy(career, (c) => c.a), pts: sumBy(career, (c) => c.pts), pim: sumBy(career, (c) => c.pim) };
+const seasonsCount = new Set(career.map((c) => c.seasonId)).size;
+const latest = career[0];
+const headline = isGoalie && latest?.goalie
+  ? [[t.table.cols.gp![0], latest.goalie.gp ?? "–"], [t.goalie.ga[0], latest.goalie.ga ?? "–"], [t.goalie.gaa[0], latest.goalie.gaa == null ? "–" : decimal(latest.goalie.gaa)], [t.goalie.so[0], latest.goalie.so ?? "–"]]
+  : [[t.table.cols.gp![0], latest?.gp ?? "–"], ["G", latest?.g ?? "–"], ["A", latest?.a ?? "–"], [t.table.pts[0], latest?.pts ?? "–"]];
+const n = (v: number | null | undefined) => (v == null ? "–" : v);
+const gameLog = cur?.gameLog ?? [];
+// Rows of one season (play-off, a second club or competition) form a block: the season shows on its
+// first row only, blocks are separated by a stronger line and alternate a soft background.
+const seasonBlocks = <T,>(rows: T[], key: (r: T) => string) => {
+  let group = -1;
+  return rows.map((r, i) => {
+    const first = i === 0 || key(rows[i - 1]!) !== key(r);
+    if (first) group += 1;
+    return { r, first, cls: { "season-start": first && i > 0, "season-alt": group % 2 === 1 } };
+  });
+};
+const careerRows = seasonBlocks(career, (c) => c.seasonId);
+// Outside-club rows of the same season (e.g. PHM Cup alongside the BNB Cup): shown under the HC Lány
+// season as "souběžně" and badged in the outside-career table.
+const lanySeasons = new Set(career.map((c) => c.seasonLabel));
+const concurrentBySeason = new Map<string, typeof person.external>();
+for (const e of person.external) if (lanySeasons.has(e.season)) concurrentBySeason.set(e.season, [...(concurrentBySeason.get(e.season) ?? []), e]);
+const lastOfSeason = (i: number) => i === careerRows.length - 1 || careerRows[i + 1]!.r.seasonId !== careerRows[i]!.r.seasonId;
+const shortLine = (e: (typeof person.external)[number]) => [e.gp != null ? `${e.gp} ${P.gpShort}` : null, e.g != null || e.a != null ? `${e.g ?? 0}+${e.a ?? 0}` : null].filter(Boolean).join(" · ");
+const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.localeCompare(a.season)), (e) => e.season);
+---
+<BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)} image={portraitPath(person) ? `/og/hrac/${person.slug}.jpg` : undefined}>
+  <div class="hl-container player">
+    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/soupiska/">{t.roster.title}</a></li><li aria-current="page">{person.name}</li></ol></nav>
+    <header class="hl-profile">
+      {number != null && <span class="hl-profile__bgnum" aria-hidden="true">{number}</span>}
+      <div class="hl-profile__media">
+        {portrait ? <Image src={portrait} alt={P.portrait(person.name)} widths={[320, 480, 640]} sizes="(min-width: 520px) 240px, 100vw" class="hl-profile__photo" loading="eager" />
+          : <PlayerFace number={number} width={260} height={300} variant="card" fill class="hl-profile__nophoto" />}
+      </div>
+      <div class="hl-profile__info">
+        <span class="hl-eyebrow">{[cur ? P.season(CURRENT_SEASON_LABEL) : latest ? P.lastSeason(latest.seasonLabel) : "HC Lány", number != null && `#${number}`].filter(Boolean).join(" · ")}</span>
+        <h1 class="hl-profile__name"><span>{first}</span> {last}</h1>
+        <p class="hl-profile__meta">
+          {[tx(position), person.born && P.born(person.born), person.hand && P.hand(person.hand, person.handType ?? "shoots"), person.height && P.height(person.height), cur?.leagueRank && P.leagueRank(cur.leagueRank), seasonsCount > 0 && P.seasonsIn(seasonsCount)].filter(Boolean).join(" · ")}
+        </p>
+        {latest && (
+          <dl class="hl-profile__stats" aria-label={P.seasonStats(latest.seasonLabel)}>
+            {headline.map(([k, v]) => <div><dd>{v}</dd><dt>{k}</dt></div>)}
+          </dl>
+        )}
+      </div>
+    </header>
+
+    <section aria-labelledby="kariera">
+      <h2 class="hl-h2" id="kariera">{P.career}</h2>
+      {career.length === 0 ? <p class="hl-empty">{P.noGames}</p> : (
+        <div class="hl-table-wrap">
+          <table class="hl-table career-table">
+            <caption class="visually-hidden">{P.careerCaption(person.name)}</caption>
+            <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.competition}</th>
+              {isGoalie ? <Fragment><th scope="col" title={t.table.cols.gp![1]}>{t.table.cols.gp![0]}</th><th scope="col" title={t.goalie.ga[1]}>{t.goalie.ga[0]}</th><th scope="col" title={P.gaaTitle}>{t.goalie.gaa[0]}</th><th scope="col" title={t.table.pts[1]}>{t.table.pts[0]}</th></Fragment>
+                : <Fragment><th scope="col" title={t.table.cols.gp![1]}>{t.table.cols.gp![0]}</th><th scope="col" title={t.lineup.g[1]}>G</th><th scope="col" title={t.lineup.a[1]}>A</th><th scope="col" title={t.table.pts[1]}>{t.table.pts[0]}</th><th scope="col" title={t.lineup.pim[1]}>{t.lineup.pim[0]}</th></Fragment>}
+            </tr></thead>
+            <tbody>
+              {careerRows.map(({ r: c, first, cls }, i) => {
+                const href = archiveHref(c.seasonId);
+                const also = lastOfSeason(i) ? concurrentBySeason.get(c.seasonLabel) ?? [] : [];
+                return (<Fragment>
+                  <tr class:list={[{ "hl-ours": c.current, "has-also": also.length > 0 }, cls]}>
+                    <td class="hl-l season-cell">{first ? (href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel) : <span class="visually-hidden">{c.seasonLabel}</span>}</td>
+                    <td class="hl-l">{c.team !== "HC Lány" && c.team !== c.competition ? <>{c.team}<span class="hl-dim"> · {tx(c.competition)}</span></> : tx(c.competition)}{c.move && <> <LeagueMoveBadge move={c.move} small /></>}</td>
+                    {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
+                      : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
+                  </tr>
+                  {also.length > 0 && (
+                    <tr class:list={["also", { "season-alt": cls["season-alt"] }]}>
+                      <td class="hl-l"><span class="visually-hidden">{c.seasonLabel}</span></td>
+                      <td class="hl-l" colspan={isGoalie ? 5 : 6}>
+                        <span class="also__label">{P.concurrent}</span>
+                        {also.map((e) => { const logo = clubLogo(e.club); return (
+                          <a class="also__item" href="#jinde">{logo && <Image src={logo} alt="" {...logoSize(logo)} class="also__logo" loading="eager" decoding="async" />}<b>{e.club}</b><span class="hl-dim"> · {tx(e.league)}{shortLine(e) && ` · ${shortLine(e)}`}</span></a>
+                        ); })}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>);
+              })}
+            </tbody>
+            {!isGoalie && career.length > 1 && (
+              <tfoot><tr><td class="hl-l"><b>{P.total}</b></td><td class="hl-l hl-dim">{P.seasons(seasonsCount)}</td><td>{totals.gp}</td><td>{totals.g}</td><td>{totals.a}</td><td class="hl-strong">{totals.pts}</td><td>{totals.pim}</td></tr></tfoot>
+            )}
+          </table>
+        </div>
+      )}
+      {career.some((c) => !c.current) && <p class="hl-table-note">{P.careerNote}</p>}
+    </section>
+
+    {person.external.length > 0 && (
+      <section aria-labelledby="jinde">
+        <h2 class="hl-h2" id="jinde">{P.elsewhere}</h2>
+        <div class="hl-table-wrap">
+          <table class="hl-table ext-table">
+            <caption class="visually-hidden">{P.elsewhereCaption(person.name)}</caption>
+            <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
+            <tbody>
+              {externalRows.map(({ r: e, first, cls }) => (
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l club-cell"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" {...logoSize(logo)} class="club__logo" loading="eager" decoding="async" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l league-cell">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td class="num" data-label={t.table.cols.gp![0]}>{n(e.gp)}</td><td class="num" data-label="G">{n(e.g)}</td><td class="num" data-label="A">{n(e.a)}</td><td class="num hl-strong" data-label={t.table.pts[0]}>{n(e.pts)}</td>
+                  <td class="hl-l src-cell"><SourceLinks stack urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="hl-table-note">{P.elsewhereNote}</p>
+      </section>
+    )}
+
+    {gameLog.length > 0 && (
+      <section aria-labelledby="zapasy">
+        <h2 class="hl-h2" id="zapasy">{P.games(CURRENT_SEASON_LABEL)}</h2>
+        <div class="hl-table-wrap">
+          <table class="hl-table">
+            <caption class="visually-hidden">{P.gamesCaption(person.name, CURRENT_SEASON_LABEL)}</caption>
+            <thead><tr><th scope="col" class="hl-l">{t.matches.tableHead.date}</th><th scope="col" class="hl-l">{P.opponent}</th><th scope="col" class="hl-c">{t.matches.tableHead.result}</th>
+              {isGoalie ? <th scope="col" title={t.goalie.ga[1]}>{t.goalie.ga[0]}</th> : <Fragment><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th></Fragment>}</tr></thead>
+            <tbody>
+              {gameLog.map((r) => {
+                const m = r.match;
+                const ourScore = m.score ? (m.ours === "home" ? m.score : [m.score[1], m.score[0]]) : null;
+                return (
+                  <tr data-href={m.slug ? `/zapas/${m.slug}/` : undefined} class:list={{ "hl-row-link": m.slug }}>
+                    <td class="hl-l">{m.slug ? <a href={`/zapas/${m.slug}/`}>{formatDate(m.date!, { year: false })}</a> : formatDate(m.date!, { year: false })}</td>
+                    <td class="hl-l">{m.opponent}</td>
+                    <td class="hl-c"><span class="log-res"><ResultBadge result={m.result} size="s" />{ourScore && `${ourScore[0]}:${ourScore[1]}`}</span></td>
+                    {isGoalie ? <td>{n(r.ga)}</td> : <Fragment><td>{r.g}</td><td>{r.a}</td><td class="hl-strong">{r.pts}</td></Fragment>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="hl-table-note">{P.ourView}</p>
+      </section>
+    )}
+
+    {cur && <p><a class="hl-btn hl-btn--ghost" href={playerGamestatsUrl(cur.id)!} target="_blank" rel="noopener">{P.gamestats}<Icon name="external" size={16} /></a></p>}
+  </div>
+  <script>import "../../scripts/sortable";</script>
+</BaseLayout>
+<style>
+  .player { display: flex; flex-direction: column; gap: var(--space-6); padding-top: var(--space-4); }
+  .player section { display: flex; flex-direction: column; gap: var(--space-3); }
+  .hl-profile { position: relative; overflow: hidden; background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
+  @media (min-width: 520px) { .hl-profile { grid-template-columns: 220px minmax(0, 1fr); min-height: 280px; } }
+  @media (min-width: 900px) { .hl-profile { grid-template-columns: 260px minmax(0, 1fr); } }
+  .hl-profile__bgnum { position: absolute; right: -8px; bottom: -28px; font-family: var(--font-display); font-weight: 800; font-size: clamp(180px, 30vw, 280px); line-height: .8; color: var(--accent); opacity: .14; pointer-events: none; z-index: 0; }
+  .hl-profile__media { position: relative; z-index: 1; min-height: 260px; background: var(--surface-sunken); }
+  .hl-profile__media :global(.hl-profile__photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  /* Phones: the portrait (mostly 3:4) keeps a portrait frame instead of a wide crop that cuts the head off. */
+  @media (max-width: 519px) { .hl-profile__media:has(:global(.hl-profile__photo)) { min-height: 0; aspect-ratio: 4 / 5; } }
+  .hl-profile__media :global(.hl-profile__nophoto) { position: absolute; inset: 0; font-size: 120px; }
+  .hl-profile__info { position: relative; z-index: 1; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .hl-profile .hl-eyebrow { color: var(--accent); }
+  .hl-profile__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 8vw, 56px); line-height: .95; text-transform: uppercase; margin: 0; overflow-wrap: anywhere; }
+  .hl-profile__name span { display: block; }
+  .hl-profile__meta { margin: 0; color: var(--on-band-muted); font-size: 15px; }
+  .hl-profile__stats { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: auto 0 0; padding-top: var(--space-4); }
+  .hl-profile__stats div { display: flex; flex-direction: column; }
+  .hl-profile__stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hl-profile__stats dt { order: 2; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--on-band-muted); }
+  tfoot td { border-top: 2px solid var(--line-strong); font-weight: 700; }
+  .log-res { display: inline-flex; gap: var(--space-2); align-items: center; }
+  .honour { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .honour :global(svg) { color: var(--accent); flex: none; }
+  .club { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .club__logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .club__logo--none { display: inline-block; width: 26px; height: 26px; }
+  /* Long club and competition names wrap and sources stack, so the table fits without sideways scrolling. */
+  .hl-table td.club-cell, .hl-table td.league-cell { white-space: normal; }
+  .hl-table td.club-cell { min-width: 11em; }
+  .hl-table td.league-cell { min-width: 14em; }
+  .hl-table td.src-cell { vertical-align: middle; }
+  .season-cell { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hl-table tr.season-alt:not(.hl-ours) td { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
+  .hl-table tr.season-start td { border-top: 2px solid var(--line-strong, var(--line)); }
+  /* NHL seasons stand out: accent bar, tint and a badge; seasons with a team honour get a softer tint. */
+  .hl-table tr.has-honour:not(.hl-ours) td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .hl-table tr.is-nhl:not(.hl-ours) td { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
+  .hl-table tr.is-nhl td:first-child, .hl-table tr.has-honour td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .nhl-badge { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .04em; vertical-align: 1px; }
+  .hl-table tr.has-also td { border-bottom: 0; }
+  .hl-table tr.also td { padding-top: 0; font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
+  .also__label { margin-right: var(--space-2); color: var(--ink-muted); font-size: 13px; }
+  .also__item { display: inline; margin-right: var(--space-3); color: var(--ink); text-decoration: none; }
+  .also__item:hover b { text-decoration: underline; }
+  .also__logo { display: inline-block; width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 6px; }
+  .also-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--line-strong, var(--line)); color: var(--ink-muted); font-size: 12px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+  /* Phones: each row becomes a card (season, club, competition, stats + sources) instead of a wide table. */
+  @media (max-width: 879px) {
+    .ext-table thead { display: none; }
+    .ext-table, .ext-table tbody { display: block; }
+    .hl-table.ext-table tr { display: grid; grid-template-columns: repeat(4, auto) 1fr; align-items: baseline; column-gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); }
+    .hl-table.ext-table tr:first-child { border-top: 0; }
+    .hl-table.ext-table.ext-table tr td { display: block; padding: 0; border: 0; background: none; box-shadow: none; white-space: normal; min-width: 0; text-align: left; position: static; }
+    .hl-table.ext-table td.season-cell { grid-column: 1 / -1; font-size: 14px; color: var(--ink-muted); }
+    .hl-table.ext-table td.club-cell, .hl-table.ext-table td.league-cell { grid-column: 1 / -1; }
+    .hl-table.ext-table td.league-cell { margin: 2px 0 6px 34px; color: var(--ink-muted); font-size: 14px; }
+    .hl-table.ext-table td.league-cell + td.num { margin-left: 34px; }
+    .hl-table.ext-table td.num::before { content: attr(data-label) " "; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
+    .hl-table.ext-table td.src-cell { justify-self: end; text-align: right; font-size: 13px; }
+    .hl-table.ext-table td.src-cell :global(li) { white-space: normal; }
+  }
+  @media (max-width: 479px) {
+    .hl-table.ext-table td.src-cell { grid-column: 1 / -1; justify-self: start; text-align: left; margin: 4px 0 0 34px; }
+    .hl-table.ext-table td.src-cell :global(li) { display: inline; }
+    .hl-table.ext-table td.src-cell :global(li + li)::before { content: " · "; color: var(--ink-muted); }
+    .hl-table.ext-table tr.season-start { border-top: 2px solid var(--line-strong, var(--line)); }
+    .hl-table.ext-table tr.season-alt { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
+    .hl-table.ext-table tr.has-honour { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+    .hl-table.ext-table tr.is-nhl { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  }
+  /* Phones: the HC Lány career fits the width (competition wraps, tighter cells), no sideways scrolling. */
+  @media (max-width: 599px) {
+    .hl-table.career-table { font-size: 14px; }
+    .hl-table.career-table th, .hl-table.career-table td { padding: var(--space-2) 6px; }
+    .hl-table.career-table th:first-child, .hl-table.career-table td:first-child { padding-left: var(--space-3); }
+    .hl-table.career-table th:last-child, .hl-table.career-table td:last-child { padding-right: var(--space-3); }
+    .hl-table.career-table td:nth-child(2), .hl-table.career-table tr.also td { white-space: normal; overflow-wrap: anywhere; }
+    .hl-table.career-table .season-cell { font-size: 14px; }
+    .hl-table.career-table .hl-strong { font-size: 15px; }
+    .hl-table.career-table .also__item { display: inline; margin-right: var(--space-2); }
+    .hl-table.career-table .also__logo { display: inline-block; vertical-align: -4px; margin-right: 4px; }
+  }
+  @media (max-width: 359px) {
+    .hl-table.career-table { font-size: 13px; }
+    .hl-table.career-table th, .hl-table.career-table td { padding-left: 4px; padding-right: 4px; }
+    .hl-table.career-table .season-cell { font-size: 13px; }
+  }
+</style>

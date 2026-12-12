@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.astro/
+.cache/
+.DS_Store
+.env
+.env.*
+.idea/
+.progress
+.wrangler/
+.dev.vars
+**/.dev.vars
+scripts/bench/fixtures/
+/notes
+# last local run of the PHM Cup updater (CI runs it once a day by hour instead)
+data/players/phm-state.json

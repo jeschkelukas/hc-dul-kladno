@@ -1,0 +1,74 @@
+---
+// League table: #, Tým, Z, V, VP, R, PP, P, Skóre, B (+ Forma from 720 px). Our row highlighted,
+// sticky header, first column pinned, sortable. Archive seasons pass their own columns.
+import { formatDate } from "../lib/format";
+import Crest from "./Crest.astro";
+import { RESULT_LETTER, RESULT_WORD } from "../lib/model";
+import { formTip, type StandingRow } from "../lib/current";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+interface Props { rows: StandingRow[]; caption: string; compact?: boolean; sortable?: boolean; showForm?: boolean; showOt?: boolean; formLegend?: boolean }
+const { rows, caption, compact = false, sortable = true, showForm = true, showOt = true, formLegend = true } = Astro.props;
+const anyForm = showForm && rows.some((r) => r.form.length);
+const ot = showOt && rows.some((r) => r.otw != null || r.otl != null);
+const n = (v: number | null) => (v == null ? "–" : v);
+const C = t.table.cols;
+const cols: [string, string][] = [C.gp!, C.w!, ...(ot ? [C.otw!] : []), C.d!, ...(ot ? [C.otl!] : []), C.l!];
+---
+<div class="hl-table-wrap">
+  <table class="hl-table standings" data-sortable={sortable ? "" : undefined}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="hl-l">{sortable ? <button type="button">{t.table.teamHead}</button> : t.table.teamHead}</th>
+        {cols.map(([c, t]) => <th scope="col" title={t}>{sortable ? <button type="button">{c}</button> : c}</th>)}
+        <th scope="col" title={t.table.scoreTitle}>{sortable ? <button type="button">{t.table.score}</button> : t.table.score}</th>
+        <th scope="col" title={t.table.pts[1]} aria-sort={sortable ? "descending" : undefined}>{sortable ? <button type="button">{t.table.pts[0]}</button> : t.table.pts[0]}</th>
+        {anyForm && !compact && <th scope="col" class="hl-l standings__form">{t.table.form} <span class="form-hint" aria-hidden="true">{t.table.newest}</span><span class="visually-hidden">{t.table.newestSr}</span></th>}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={{ "hl-ours": r.ours }}>
+          <td class="hl-l" data-v={-(r.rank ?? 99)}><span class="hl-teamcell"><span class="standings__rank">{r.rank ? `${r.rank}.` : ""}</span><Crest team={r.team} size={24} /><span class="standings__name">{r.team}</span></span></td>
+          <td>{n(r.gp)}</td><td>{n(r.w)}</td>{ot && <td>{n(r.otw)}</td>}<td>{n(r.d)}</td>{ot && <td>{n(r.otl)}</td>}<td>{n(r.l)}</td>
+          <td data-v={r.gf != null && r.ga != null ? r.gf - r.ga : 0}>{r.scoreText}</td>
+          <td class="hl-strong">{n(r.pts)}</td>
+          {anyForm && !compact && (
+            <td class="hl-l standings__form">
+              <span class="hl-form standings__formrow">{r.form.map((f, i) => {
+                const label = `${RESULT_WORD[f.result]} ${f.score[0]}:${f.score[1]}, ${t.table.opponent} ${f.opponent}${f.date ? `, ${formatDate(f.date, { weekday: false, year: false })}` : ""}${i === 0 ? t.table.newestTag : ""}`;
+                const cls = `hl-result hl-result--${f.result} fb fb--${i}`;
+                const tip = formTip(f, r.team, (d) => formatDate(d, { weekday: false }));
+                return f.href
+                  ? <a class={cls} href={f.href} data-tip={tip} aria-label={label}>{RESULT_LETTER[f.result]}</a>
+                  : <span class={cls} data-tip={tip} tabindex="0" role="img" aria-label={label}>{RESULT_LETTER[f.result]}</span>;
+              })}</span>
+            </td>
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{anyForm && !compact && formLegend && <p class="hl-table-note standings__legend">{t.table.formLegend}</p>}
+<style>
+  .standings td:first-child { min-width: 150px; max-width: 46vw; }
+  .standings__rank { width: 2ch; text-align: right; color: var(--ink-muted); flex: none; }
+  .standings__name { overflow: hidden; text-overflow: ellipsis; }
+  .standings__form { display: none; }
+  @media (min-width: 720px) { .standings__form { display: table-cell; } }
+  .standings__legend { display: none; }
+  @media (min-width: 720px) { .standings__legend { display: block; } }
+  .form-hint { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink-muted); margin-left: 4px; }
+  .standings__formrow { display: inline-flex; align-items: center; gap: 4px; }
+  .standings__formrow .fb, .standings__formrow a.fb:visited { color: var(--on-result); }
+  .standings__formrow .fb { text-decoration: none; min-width: 20px; height: 20px; font-size: 12px; }
+  .standings__formrow a.fb:hover, .standings__formrow a.fb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  /* Newest: a little bigger; older ones step back by saturation. */
+  .standings__formrow .fb--0 { min-width: 24px; height: 24px; font-size: 13px; margin-right: 2px; }
+  .standings__formrow .fb--2 { filter: saturate(.85); }
+  .standings__formrow .fb--3 { filter: saturate(.7); }
+  .standings__formrow .fb--4 { filter: saturate(.55); }
+</style>
+<script>import "../scripts/sortable";</script>

@@ -1,0 +1,14 @@
+---
+// /statistiky/<season>/ — an archived season (old website data), e.g. /statistiky/2022-23/.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatsView from "../../components/pages/StatsView.astro";
+import { playedSeasons, type SeasonView } from "../../lib/archive";
+export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
+interface Props { season: SeasonView }
+const { season } = Astro.props;
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
+---
+<BaseLayout title={`${t.stats.title} ${season.label}`} description={t.stats.description(season.label)}>
+  <div class="hl-container"><StatsView season={season} /></div>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+// News article: title, date, category, cover, the original text, and – for match reports – the
+// linked game (score, report details, link to the match page). Original source linked at the end.
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MatchReport from "../../components/MatchReport.astro";
+import ResultBadge from "../../components/ResultBadge.astro";
+import Icon from "../../components/Icon.astro";
+import { allNews, bodyShowsCover, CATEGORY_LABEL, englishOf, excerptOf, newsTitle, type NewsEntry } from "../../lib/news";
+import { useI18n } from "../../i18n";
+import { matchOfReport } from "../../lib/archive";
+import { allMatches } from "../../lib/matches";
+import { formatDate, formatDateLong, seasonLabel } from "../../lib/format";
+import { firstImageAlt } from "../../lib/markdown";
+import { reportMetaDescription } from "../../lib/news-preview";
+
+export const getStaticPaths = () => allNews.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, newer: allNews[i - 1] ?? null, older: allNews[i + 1] ?? null } }));
+interface Props { entry: NewsEntry; newer: NewsEntry | null; older: NewsEntry | null }
+const { entry, newer, older } = Astro.props;
+const { t, locale } = useI18n();
+// English page: the English version when there is one, otherwise the Czech text with a note.
+const translated = !!englishOf(entry.id);
+const en = locale === "en" ? englishOf(entry.id) : undefined;
+const czechOnly = locale === "en" && !translated;
+const { Content } = await render(en ?? entry);
+const d = entry.data;
+const title = newsTitle(entry);
+const cover = bodyShowsCover(en ?? entry) ? null : en?.data.cover ?? d.cover;
+const shareImage = en?.data.cover ?? d.cover;
+const coverAlt = en?.data.coverAlt ?? d.coverAlt;
+const L = t.article;
+const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slug === d.match) : undefined);
+// The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
+// the original text is kept verbatim.
+---
+<BaseLayout title={title} description={reportMetaDescription(entry) || excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={shareImage?.src} type="article" translated={translated}>
+  <article class="hl-container article">
+    <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
+    <header class="head">
+      <span class="hl-eyebrow">{CATEGORY_LABEL[d.category]} · <time datetime={d.date}>{formatDateLong(d.date)}</time></span>
+      <h1 class="hl-h1" lang={czechOnly ? "cs" : undefined}>{title}</h1>
+      {czechOnly && <p class="czech-only"><span class="hl-badge hl-badge--outline">{t.news.czechOnly}</span> {t.news.czechOnlyNote}</p>}
+    </header>
+    {cover && <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800, 1200]} sizes="(min-width: 900px) 860px, 100vw" class="cover" loading="eager" />}
+
+    {match && (
+      <aside class="match hl-panel" aria-label={L.about}>
+        <div class="match__row">
+          <span class="hl-eyebrow">{match.competition} · {seasonLabel(match.seasonId)}{match.date && ` · ${formatDate(match.date)}`}</span>
+          <div class="match__score">
+            <span class="team">{match.home}</span>
+            <strong class="score">{match.score ? `${match.score[0]}:${match.score[1]}` : "–:–"}</strong>
+            <span class="team">{match.away}</span>
+            {match.result && <ResultBadge result={match.result} />}
+          </div>
+        </div>
+        <div class="match__links">
+          {match.slug && <a class="hl-btn hl-btn--primary" href={`/zapas/${match.slug}/`}>{t.match.detail}<Icon name="arrow" /></a>}
+          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/sezony/${match.seasonId}/`}>{L.season} {seasonLabel(match.seasonId)}</a>}
+        </div>
+      </aside>
+    )}
+
+    <div class="hl-prose body" lang={czechOnly ? "cs" : undefined}><Content /></div>
+
+    {match?.report && <MatchReport match={match} headingLevel={2} showLink={false} />}
+
+
+    <nav class="pager" aria-label={L.more}>
+      {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> {t.news.newer}</span><span class="pager__title">{newsTitle(newer)}</span></a> : <span></span>}
+      {older ? <a class="pager__link pager__link--older" href={`/aktuality/${older.id}/`} rel="next"><span class="hl-eyebrow">{t.news.older} <Icon name="arrow" size={14} /></span><span class="pager__title">{newsTitle(older)}</span></a> : <span></span>}
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+  .article { max-width: 860px; padding-top: var(--space-4); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
+  .head { display: flex; flex-direction: column; gap: var(--space-2); }
+  .czech-only { margin: 0; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  /* Whole photo, never cropped: wide team photos keep their edges, posters are letterboxed. */
+  .article :global(.cover) { width: 100%; height: auto; max-height: 75vh; border-radius: var(--radius-lg); object-fit: contain; background: var(--surface-sunken); }
+  .body { max-width: none; overflow-wrap: anywhere; }
+  .body :global(img) { max-width: 100%; height: auto; }
+  .match { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
+  .match__row { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .match__score { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.1; }
+  .score { font-size: 30px; font-variant-numeric: tabular-nums; }
+  .match__links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .pager { display: grid; gap: var(--space-3); grid-template-columns: 1fr; border-top: 1px solid var(--line); padding-top: var(--space-5); }
+  @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr; } .pager__link--older { text-align: right; align-items: flex-end; } }
+  .pager__link { display: flex; flex-direction: column; gap: var(--space-1); color: var(--ink); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
+  .pager__link:hover .pager__title { text-decoration: underline; }
+  .pager__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

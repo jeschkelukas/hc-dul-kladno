@@ -1,0 +1,43 @@
+---
+// Compact schedule/results table (archive pages): round, date, home – away, score, V/R/P.
+import ResultBadge from "./ResultBadge.astro";
+import { formatDate } from "../lib/format";
+import type { MatchView } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
+interface Props { matches: MatchView[]; caption: string }
+const { matches, caption } = Astro.props;
+const showRound = matches.some((m) => m.round);
+const showVenue = matches.some((m) => m.venue);
+---
+<div class="hl-table-wrap">
+  <table class="hl-table mt">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead><tr>
+      <th scope="col" class="hl-l">{t.matches.tableHead.date}</th>{showRound && <th scope="col" class="hl-l">{t.matches.tableHead.round}</th>}
+      <th scope="col" class="hl-l">{t.matches.tableHead.game}</th><th scope="col" class="hl-c">{t.matches.tableHead.result}</th>{showVenue && <th scope="col" class="hl-l">{t.matches.tableHead.venue}</th>}
+    </tr></thead>
+    <tbody>
+      {matches.map((m) => (
+        <tr class:list={{ "hl-row-link": m.slug }} data-href={m.slug ? `/zapas/${m.slug}/` : undefined}>
+          <td class="hl-l">{m.planned && <><s class="hl-moved-old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)}{m.planned.time && ` ${m.planned.time}`}</s><br /></>}{m.date ? <span class:list={{ "hl-moved": m.planned }}>{formatDate(m.date)}</span> : <span class="hl-dim">{tx(m.note) ?? "–"}</span>}{m.time && <span class:list={[m.planned ? "hl-moved" : "hl-dim"]}> {m.time}</span>}</td>
+          {showRound && <td class="hl-l hl-dim">{tx(m.round) ?? ""}</td>}
+          <td class="hl-l mt__teams"><span class:list={{ ours: m.ours === "home" }}>{m.home}</span> – <span class:list={{ ours: m.ours === "away" }}>{m.away}</span></td>
+          <td class="hl-c"><span class="mt__res">
+            {m.score ? (m.slug ? <a href={`/zapas/${m.slug}/`}>{m.score[0]}:{m.score[1]}</a> : `${m.score[0]}:${m.score[1]}`) : <span class="hl-dim">{m.status === "postponed" ? t.match.postponedLower : "–"}</span>}
+            {m.scoreNote && !/odlo/i.test(m.scoreNote) && <span class="hl-dim">{tx(m.scoreNote)}</span>}
+            <ResultBadge result={m.result} note={m.scoreNote} size="s" />
+          </span></td>
+          {showVenue && <td class="hl-l hl-dim">{tx(m.venue) ?? ""}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .mt__teams { white-space: normal; min-width: 200px; }
+  .mt__teams .ours { font-weight: 700; }
+  .mt__res { display: inline-flex; gap: var(--space-2); align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+  .mt td:first-child { min-width: 110px; }
+</style>
+<script>import "../scripts/sortable";</script>

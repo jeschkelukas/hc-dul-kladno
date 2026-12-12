@@ -1,0 +1,69 @@
+---
+// Archive: every season since 2004/05 (2004/05 and 2005/06 from the club archive, 2020/21 not played), with the competitions, our record and
+// final place; tournaments for the A. Bechyně challenge cup.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeasonSummary from "../../components/SeasonSummary.astro";
+import PlaceChart from "../../components/PlaceChart.astro";
+import NoteText from "../../components/NoteText.astro";
+import { seasons, seasonSummaries } from "../../lib/archive";
+import { TEAM } from "../../lib/format";
+
+const rows = [...seasons].reverse().map((s) => ({ s, comps: seasonSummaries(s) }));
+const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s, t })));
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
+const S = t.seasons;
+---
+<BaseLayout title={S.title} description={S.description}>
+  <div class="hl-container">
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{S.eyebrow}</span><h1 class="hl-h1">{S.heading}</h1>
+      <p class="hl-lead">{S.lead} <a href="/klub/#historie">{S.leadLink}</a>.</p></div></div>
+    <PlaceChart />
+    <h2 class="hl-h2 list-title">{S.years}</h2>
+    <ol class="seasons">
+      {rows.map(({ s, comps }) => (
+        <li class:list={["season", `season--${s.status}`]}>
+          {s.status === "archived" || s.status === "current"
+            ? <a class="season__label" href={s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/`}>{s.label}</a>
+            : <span class="season__label">{s.label}</span>}
+          <div class="season__body">
+            {s.status === "current" && <span class="hl-badge hl-badge--accent">{S.current}</span>}
+            {s.status === "cancelled" && <p>{s.note ? <NoteText text={tx(s.note)} /> : S.cancelled}</p>}
+            {s.status === "missing" && <p class="hl-muted">{s.note ? <NoteText text={tx(s.note)} /> : S.missing}</p>}
+            {comps.length > 0 && (
+              <ul class="season__comps">
+                {comps.map((c) => <li><SeasonSummary summary={c} /></li>)}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {tournaments.length > 0 && (
+      <section class="hl-section" aria-labelledby="turnaje">
+        <h2 class="hl-h2" id="turnaje">{S.tournaments}</h2>
+        <ul class="tour">
+          {tournaments.map(({ season, t }) => <li><a href={`/sezony/${season.id}/#turnaje`}>{t.title}</a> <span class="hl-muted">{season.label}</span></li>)}
+        </ul>
+      </section>
+    )}
+    <p class="hl-table-note">{S.note(TEAM)}</p>
+  </div>
+</BaseLayout>
+<style>
+  .seasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 3px solid var(--jersey-blue); }
+  .season { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0 var(--space-3) var(--space-4); position: relative; }
+  .season::before { content: ""; position: absolute; left: -9px; top: 22px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
+  .season--cancelled::before, .season--missing::before { background: var(--line-strong); }
+  .season__label { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1.1; color: var(--link); text-decoration: none; font-variant-numeric: tabular-nums; }
+  a.season__label:hover { text-decoration: underline; }
+  span.season__label { color: var(--ink-muted); }
+  .season__body { display: flex; flex-direction: column; gap: var(--space-1); padding-top: 6px; }
+  .season__body p { margin: 0; }
+  .season__comps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .list-title { margin: var(--space-6) 0 var(--space-4); }
+  @media (max-width: 519px) { .season { grid-template-columns: 1fr; gap: 0; } }
+  .tour { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .tour a { color: var(--link); font-weight: 600; }
+</style>

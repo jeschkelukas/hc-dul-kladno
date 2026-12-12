@@ -1,0 +1,29 @@
+---
+// A plain-text note (table, placement, season or match) with its web addresses turned into links,
+// labelled by site ("vysledky.com"; an archived copy on web.archive.org by the archived site) or, for
+// a page of this site, by kind (PDF, article, page). See noteParts() in src/lib/old-site.ts.
+import { isExternal, noteParts } from "../lib/old-site";
+import { externalSiteLabel } from "../lib/source-label";
+import { useI18n } from "../i18n";
+const { t, locale } = useI18n();
+interface Props { text: string | null | undefined }
+const { text } = Astro.props;
+const parts = text ? noteParts(text) : [];
+const ARCHIVED = /^https?:\/\/web\.archive\.org\/web\/[^/]+\/(https?:\/\/.+)$/i;
+const siteOf = (href: string) => {
+  const archived = ARCHIVED.exec(href)?.[1];
+  try {
+    return archived ? externalSiteLabel(archived, locale) : externalSiteLabel(href, locale);
+  } catch {
+    return externalSiteLabel(href, locale);
+  }
+};
+const label = (href: string) =>
+  isExternal(href) ? siteOf(href)
+  : /\.pdf$/i.test(href) ? "PDF"
+  : href.startsWith("/aktuality/") ? t.summary.srcArticle
+  : t.summary.srcPage;
+---
+{parts.map((p) => typeof p === "string" ? p
+  : isExternal(p.href) ? <a href={p.href} target="_blank" rel="noopener">{label(p.href)}</a>
+  : <a href={p.href}>{label(p.href)}</a>)}

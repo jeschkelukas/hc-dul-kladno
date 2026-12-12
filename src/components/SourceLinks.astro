@@ -1,0 +1,45 @@
+---
+// Source links of a table, a placement or a career row. Old-site addresses are mapped to the local
+// page that replaced them (src/lib/old-site.ts) or dropped. One source: a link with the given label
+// ("zdroj tabulky"); several: "zdroje tabulky: hokej.cz, eliteprospects.com, článek".
+// `bare`: just the comma-separated links, labelled by site (table cells).
+// `stack`: one line per site; further links to the same site follow as "2", "3" (narrow table cells).
+// Sites are named by host, the regional ČSLH stats sites by region (src/lib/source-label.ts).
+import { isExternal, localHref } from "../lib/old-site";
+import { externalSiteLabel } from "../lib/source-label";
+import { useI18n } from "../i18n";
+const { t, locale } = useI18n();
+interface Props { urls: (string | null | undefined)[]; label?: string; labelMany?: string; bare?: boolean; stack?: boolean }
+const { urls, label, labelMany, bare = false, stack = false } = Astro.props;
+const hrefs = [...new Set(urls.map(localHref).filter((u): u is string => !!u))];
+const siteLabel = (href: string) =>
+  isExternal(href) ? externalSiteLabel(href, locale)
+  : href.startsWith("/aktuality/") ? t.summary.srcArticle
+  : /\.pdf$/i.test(href) ? "PDF"
+  : t.summary.srcPage;
+const single = !bare && !stack && hrefs.length === 1 && label;
+const groups = [...hrefs.reduce((m, h) => m.set(siteLabel(h), [...(m.get(siteLabel(h)) ?? []), h]), new Map<string, string[]>())];
+const ext = (h: string) => (isExternal(h) ? { target: "_blank", rel: "noopener" } : {});
+---
+{hrefs.length > 0 && stack ? (
+  <ul class="src-stack">{groups.map(([site, links]) => (
+    <li>{links.map((h, i) => i === 0
+      ? <a href={h} {...ext(h)}>{site}</a>
+      : <>{" "}<a href={h} {...ext(h)} class="src-stack__n" aria-label={`${site} ${i + 1}`}>{i + 1}</a></>)}</li>
+  ))}</ul>
+) : hrefs.length > 0 && (
+  single ? (
+    isExternal(hrefs[0]!) ? <a href={hrefs[0]} target="_blank" rel="noopener">{label}</a> : <a href={hrefs[0]}>{label}</a>
+  ) : (
+    <span class="src">{!bare && (labelMany ?? label) && `${labelMany ?? label}: `}{hrefs.map((h, i) => (
+      <>{i > 0 && ", "}{isExternal(h) ? <a href={h} target="_blank" rel="noopener">{siteLabel(h)}</a> : <a href={h}>{siteLabel(h)}</a>}</>
+    ))}</span>
+  )
+)}
+<style>
+  .src-stack { list-style: none; margin: 0; padding: 0; }
+  .src-stack li { white-space: nowrap; }
+  /* Every link is a 24×24 px target at least (WCAG 2.5.8), the numbered extra links too. */
+  .src-stack a { display: inline-block; min-height: 24px; line-height: 24px; }
+  .src-stack__n { min-width: 24px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+</style>

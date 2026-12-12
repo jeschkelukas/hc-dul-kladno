@@ -1,0 +1,12 @@
+---
+// /statistiky/ — the current season (GameStats).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatsView from "../../components/pages/StatsView.astro";
+import { seasons } from "../../lib/archive";
+const season = seasons.find((s) => s.status === "current")!;
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
+---
+<BaseLayout title={t.stats.title} description={t.stats.description(season.label)}>
+  <div class="hl-container"><StatsView season={season} /></div>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+// One shared tooltip for elements with data-tip (form badges V/R/P): shown on hover or keyboard focus,
+// toggled by a tap on touch screens. Positioned fixed above the element (below it near the top edge)
+// and kept inside the viewport, so it is never clipped by scrolling tables. WCAG 1.4.13: Esc hides it,
+// and the pointer can move from the badge onto the tooltip without it disappearing.
+---
+<div id="hl-tip" class="hl-tip" role="tooltip" hidden></div>
+<style>
+  .hl-tip { position: fixed; z-index: 100; max-width: min(320px, calc(100vw - 16px)); padding: 6px 10px; border-radius: var(--radius-sm, 6px); background: var(--ink); color: var(--surface); font-size: 13px; line-height: 18px; font-weight: 600; white-space: pre-line; box-shadow: var(--shadow-card); }
+</style>
+<script>
+  const tip = document.getElementById("hl-tip");
+  let current: HTMLElement | null = null;
+  const show = (el: HTMLElement) => {
+    if (!tip || !el.dataset.tip) return;
+    current = el;
+    tip.textContent = el.dataset.tip;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const t = tip.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), window.innerWidth - t.width - 8);
+    const above = r.top - t.height - 8;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${above >= 8 ? above : r.bottom + 8}px`;
+  };
+  const hide = () => { if (tip) tip.hidden = true; current = null; };
+  // Leaving the badge with the mouse hides the tooltip after a short delay, unless the pointer moved onto it.
+  let hideTimer = 0;
+  const hideSoon = () => { clearTimeout(hideTimer); hideTimer = window.setTimeout(hide, 300); };
+  tip?.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+  tip?.addEventListener("pointerleave", hideSoon);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) hide(); });
+  const target = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>("[data-tip]") : null);
+  document.addEventListener("pointerover", (e) => { if ((e as PointerEvent).pointerType === "mouse") { const el = target(e); if (el) { clearTimeout(hideTimer); show(el); } } });
+  document.addEventListener("pointerout", (e) => { if ((e as PointerEvent).pointerType === "mouse" && target(e)) hideSoon(); });
+  document.addEventListener("focusin", (e) => { const el = target(e); if (el) show(el); });
+  document.addEventListener("focusout", (e) => { if (target(e)) hide(); });
+  document.addEventListener("touchstart", (e) => {
+    const el = target(e);
+    if (!el) return hide();
+    if (current === el) return hide();
+    show(el);
+    if (!(el instanceof HTMLAnchorElement)) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("scroll", hide, { passive: true });
+</script>

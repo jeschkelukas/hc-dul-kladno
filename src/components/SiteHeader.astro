@@ -1,0 +1,146 @@
+---
+// Site header: logo, main navigation, the crest tricolour and (on the home page and Zápasy) the
+// results ticker. A website, not an app: from 900 px the full navigation, below it a "Menu" button
+// opening a large list. Sticky at the top.
+import { Image } from "astro:assets";
+import logo from "../assets/brand/hc-lany-crest.png";
+import SocialLinks from "./SocialLinks.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
+import Ticker from "./Ticker.astro";
+import LangSwitch from "./LangSwitch.astro";
+import { nav } from "../lib/nav";
+import { useI18n, toCs } from "../i18n";
+import { nextMatch, ourStanding } from "../lib/site";
+import { formatDate } from "../lib/format";
+
+interface Props { ticker?: boolean }
+const { ticker = false } = Astro.props;
+const { t } = useI18n();
+const NAV = nav();
+const path = toCs(Astro.url.pathname);
+const isActive = (href: string, also: string[] = []) =>
+  href === "/" ? path === "/" : [href, ...also].some((p) => path.startsWith(p));
+const next = nextMatch();
+const standing = ourStanding();
+const context: Record<string, string> = {
+  "/zapasy/": next ? `${t.header.game(next.home, next.away)}, ${formatDate(next.date!, { year: false })}` : "",
+  "/tabulka/": standing?.rank ? t.header.place(standing.rank) : "",
+};
+---
+<header class="hl-header" data-header>
+  <div class="hl-header__bar hl-container">
+    <a class="hl-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
+      <span class="hl-header__logo"><Image src={logo} alt="" width={80} height={91} loading="eager" /></span>
+      <span class="hl-header__name">HC Lány<small>{t.site.since}</small><span class="visually-hidden">, {t.site.homeSuffix}</span><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
+    </a>
+    <nav class="hl-nav" aria-label={t.site.mainNav}>
+      {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
+    </nav>
+    <SocialLinks variant="icons" class="hl-header__social" />
+    <LangSwitch class="hl-header__lang" />
+    <div class="hl-header__theme"><ThemeSwitch variant="band" /></div>
+    <button class="hl-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
+      <i aria-hidden="true"></i><span data-menu-label data-open={t.site.close} data-closed={t.site.menu}>{t.site.menu}</span>
+    </button>
+  </div>
+  <div class="hl-drawer" id="site-drawer" hidden data-drawer>
+    <nav class="hl-container" aria-label={t.site.mobileNav}>
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>
+          {item.label}{context[item.href] && <small>{context[item.href]}</small>}
+        </a>
+      ))}
+      <div class="hl-drawer__theme"><span>{t.site.langSwitch}</span><LangSwitch /></div>
+      <div class="hl-drawer__theme"><span>{t.site.mode}</span><ThemeSwitch variant="band" /></div>
+      <div class="hl-drawer__social"><span>{t.site.followUs}</span><SocialLinks /></div>
+    </nav>
+  </div>
+  {ticker && <Ticker />}
+</header>
+
+<style>
+  .hl-header { position: sticky; top: 0; z-index: 50; width: 100%; background: var(--surface-band); color: var(--on-band); }
+  .hl-header__bar { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding-block: var(--space-2); }
+  .hl-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--on-band); text-decoration: none; flex: none; }
+  .hl-header__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; display: grid; place-items: center; flex: none; }
+  .hl-header__logo img { width: 100%; height: 100%; object-fit: contain; }
+  /* Dark theme: the crest sits straight on the dark band with its own white rim, as on the dark jersey. */
+  :global([data-theme="dark"]) .hl-header__logo { background: none; padding: 0; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-header__logo { background: none; padding: 0; } }
+  .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
+  .hl-header__name small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--on-band-muted); margin-top: 2px; }
+  .hl-nav { display: none; gap: 2px; margin-left: auto; }
+  .hl-nav a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .hl-nav a:hover { background: color-mix(in srgb, var(--on-band) 12%, transparent); }
+  .hl-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+  .hl-nav a:focus-visible, .hl-drawer a:focus-visible, .hl-header__brand:focus-visible, .hl-menu-btn:focus-visible { outline-color: var(--accent); }
+  .hl-header__theme { display: none; }
+  .hl-header :global(.hl-header__lang) { display: none; }
+  .hl-header :global(.hl-header__social) { display: none; }
+  .hl-drawer__social { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
+  .hl-drawer .hl-drawer__social :global(a) { font-family: var(--font-text); font-size: 16px; font-weight: 600; text-transform: none; padding: 0; border: 0; color: var(--on-band); }
+  @media (min-width: 1480px) { .hl-header :global(.hl-header__social) { display: flex; } }
+  .hl-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hl-header__theme :global(.theme button) { min-height: 32px; min-width: 32px; padding: 0 6px; }
+  .hl-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-3); gap: var(--space-2); align-items: center; border: 1px solid var(--on-band-muted); border-radius: var(--radius-md); background: transparent; color: var(--on-band); font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .hl-menu-btn i { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+  .hl-menu-btn i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; }
+  .hl-menu-btn[aria-expanded="true"] i { border-color: transparent; }
+  .hl-menu-btn[aria-expanded="true"] i::before, .hl-menu-btn[aria-expanded="true"] i::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid currentColor; transform: rotate(45deg); inset: 3px 0 auto; }
+  .hl-menu-btn[aria-expanded="true"] i::before { transform: rotate(-45deg); }
+  .hl-drawer { background: var(--surface-band); max-height: calc(100dvh - 68px); overflow-y: auto; }
+  .hl-drawer nav { display: flex; flex-direction: column; padding-block: var(--space-2) var(--space-5); }
+  .hl-drawer a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.1; text-transform: uppercase; padding: var(--space-3) 0; border-bottom: 1px solid color-mix(in srgb, var(--on-band) 14%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+  .hl-drawer a[aria-current="page"] { color: var(--accent); }
+  .hl-drawer small { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: var(--on-band-muted); text-transform: none; text-align: right; }
+  .hl-drawer__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
+  /* The tricolour is a small accent under the club name; the header itself ends with a hairline. */
+  .hl-header { border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .hl-header__tri { display: block; width: 40px; height: 3px; margin-top: 4px; }
+  @media (min-width: 1120px) {
+    .hl-nav { display: flex; }
+    .hl-menu-btn, .hl-drawer { display: none !important; }
+    .hl-header__theme { display: block; }
+    .hl-header :global(.hl-header__lang) { display: inline-flex; }
+  }
+  @media (min-width: 1120px) and (max-width: 1259px) {
+    .hl-header__name small { display: none; }
+    .hl-nav a { padding: 6px 6px; font-size: 15px; letter-spacing: .03em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hl-drawer:not([hidden]) { animation: drawer .18s ease-out; }
+    @keyframes drawer { from { opacity: 0; transform: translateY(-8px); } }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const drawer = document.querySelector<HTMLElement>("[data-drawer]");
+  const label = document.querySelector<HTMLElement>("[data-menu-label]");
+  const set = (open: boolean) => {
+    if (!btn || !drawer) return;
+    btn.setAttribute("aria-expanded", String(open));
+    drawer.hidden = !open;
+    if (label) label.textContent = (open ? label.dataset.open : label.dataset.closed) ?? "Menu";
+  };
+  btn?.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
+  });
+  matchMedia("(min-width: 1120px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  // The open menu covers the page under the sticky header: tabbing out of it closes it, so the
+  // focused element is never hidden behind it (WCAG 2.4.11).
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  header?.addEventListener("focusout", (e) => {
+    const next = (e as FocusEvent).relatedTarget;
+    if (btn?.getAttribute("aria-expanded") === "true" && next instanceof Node && !header.contains(next)) set(false);
+  });
+  // Anchors and keyboard focus scroll clear of the sticky header (its height differs with the ticker).
+  const padTop = () => {
+    if (!header) return;
+    const h = header.offsetHeight - (drawer && !drawer.hidden ? drawer.offsetHeight : 0);
+    document.documentElement.style.scrollPaddingTop = `${h + 16}px`;
+  };
+  padTop();
+  if (header) new ResizeObserver(padTop).observe(header);
+</script>

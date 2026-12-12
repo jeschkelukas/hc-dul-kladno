@@ -1,0 +1,70 @@
+---
+// Display mode: Systém (default) / Světlý / Tmavý, stored in localStorage ("hl-theme"). The inline
+// script in BaseLayout applies the choice before first paint, so nothing flashes on load.
+import Icon from "./Icon.astro";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+interface Props { variant?: "band" | "surface" }
+const { variant = "band" } = Astro.props;
+const options = [
+  { value: "system", label: t.theme.system, icon: "monitor" },
+  { value: "light", label: t.theme.light, icon: "sun" },
+  { value: "dark", label: t.theme.dark, icon: "moon" },
+] as const;
+---
+<div class:list={["theme", `theme--${variant}`]} role="radiogroup" aria-label={t.theme.label} data-theme-switch>
+  {options.map((o) => (
+    <button type="button" role="radio" aria-checked={o.value === "system" ? "true" : "false"} tabindex={o.value === "system" ? 0 : -1} data-value={o.value} title={o.label}>
+      <Icon name={o.icon} size={18} />
+      <span class="theme__text">{o.label}</span>
+    </button>
+  ))}
+</div>
+
+<style>
+  .theme { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); }
+  .theme--band { border-color: color-mix(in srgb, var(--on-band) 35%, transparent); }
+  .theme button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; min-width: 36px; justify-content: center; padding: 0 10px; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; font: 600 14px/1 var(--font-text); cursor: pointer; }
+  .theme--band button { color: var(--on-band); }
+  .theme--surface button { color: var(--ink); }
+  .theme button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+  .theme button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .theme--band button:focus-visible { outline-color: var(--accent); }
+  :global(.theme--compact) .theme__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+
+<script>
+  // Every switch on the page stays in sync; "system" removes the stored choice.
+  const KEY = "hl-theme";
+  const apply = (value: string) => {
+    if (value === "light" || value === "dark") document.documentElement.dataset.theme = value;
+    else delete document.documentElement.dataset.theme;
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-switch] button").forEach((b) => {
+      b.setAttribute("aria-checked", String(b.dataset.value === value));
+      // One tab stop per group (the checked option); arrows move between the options.
+      b.tabIndex = b.dataset.value === value ? 0 : -1;
+    });
+  };
+  let stored = "system";
+  try { stored = localStorage.getItem(KEY) ?? "system"; } catch { /* storage blocked */ }
+  apply(stored);
+  document.querySelectorAll<HTMLElement>("[data-theme-switch]").forEach((group) => {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>("button")];
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => {
+        const value = b.dataset.value ?? "system";
+        try { if (value === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, value); } catch { /* ignore */ }
+        apply(value);
+      });
+      // Arrow keys move between the options, as in a radio group.
+      b.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = buttons[(i + step + buttons.length) % buttons.length]!;
+        next.focus();
+        next.click();
+      });
+    });
+  });
+</script>

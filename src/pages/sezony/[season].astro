@@ -1,0 +1,112 @@
+---
+// One archived season: every competition with its schedule and results, table, scoring, goalies,
+// training schedule and other tables from the old website; tournaments of the season.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MatchTable from "../../components/MatchTable.astro";
+import StandingsTable from "../../components/StandingsTable.astro";
+import CompetitionStandings from "../../components/CompetitionStandings.astro";
+import ScoringTable from "../../components/ScoringTable.astro";
+import GoalieTable from "../../components/GoalieTable.astro";
+import RawTableView from "../../components/RawTableView.astro";
+import SeasonSwitcher from "../../components/SeasonSwitcher.astro";
+import SeasonSummary from "../../components/SeasonSummary.astro";
+import Icon from "../../components/Icon.astro";
+import { marked } from "../../lib/markdown";
+import { playedSeasons, seasonSummaries, sharedTables, type SeasonView, seasonOptionLabel } from "../../lib/archive";
+import { formatDate } from "../../lib/format";
+import { playerHref } from "../../lib/players";
+import { CLUB_ARCHIVE } from "../../lib/season-files";
+
+export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
+interface Props { season: SeasonView }
+const { season } = Astro.props;
+const tableOf = new Map(sharedTables(season.competitions).flatMap((g) => g.members.map((m) => [m.id, g] as const)));
+const switcher = playedSeasons.map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/` }));
+const idx = playedSeasons.findIndex((s) => s.id === season.id);
+const prev = playedSeasons[idx - 1];
+const next = playedSeasons[idx + 1];
+import { useI18n, tx, locale } from "../../i18n";
+import seasonsEn from "../../../data/seasons/en.json";
+const { t } = useI18n();
+const S = t.seasons;
+// English texts of the season page (data/seasons/en.json); tournament ids are turnaj-<n>.
+const EN = locale() === "en" ? (seasonsEn as Record<string, { intro?: string; tournaments?: Record<string, string> }>)[season.id] : undefined;
+---
+<BaseLayout title={S.seasonTitle(season.label)} description={S.seasonDescription(season.label)}>
+  <div class="hl-container season">
+    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/sezony/">{S.title}</a></li><li aria-current="page">{season.label}</li></ol></nav>
+    <div class="hl-page-head">
+      <div class="hl-page-head__text"><span class="hl-eyebrow">{S.heading}</span><h1 class="hl-h1">{S.seasonTitle(season.label)}</h1></div>
+      <SeasonSwitcher base="/sezony/" current={season.id} seasons={switcher} pastLink={false} />
+    </div>
+    {seasonSummaries(season).length > 0 && (
+      <ul class="summary hl-panel" aria-label={S.summaryLabel}>
+        {seasonSummaries(season).map((x) => <li><SeasonSummary summary={x} /></li>)}
+      </ul>
+    )}
+    {season.intro && <div class="hl-prose" lang={EN && !EN.intro ? "cs" : undefined} set:html={marked(EN?.intro ?? season.intro)} />}
+    {season.competitions.length > 1 && (
+      <nav class="hl-chips" aria-label={S.compsLabel}>
+        {season.competitions.map((c) => <a class="hl-chip" href={`#${c.id}`}>{tx(c.label)}</a>)}
+        {season.tournaments.length > 0 && <a class="hl-chip" href="#turnaje">{S.tournaments}</a>}
+      </nav>
+    )}
+
+    {season.competitions.map((c) => (
+      <section class="comp" id={c.id} aria-labelledby={`h-${c.id}`}>
+        <h2 class="hl-h2" id={`h-${c.id}`}>{tx(c.label)}</h2>
+        {c.fromReports && <p class="hl-muted">{S.fromReports}</p>}
+        {c.staff && c.staff.length > 0 && <p class="staff"><span class="hl-eyebrow">{t.roster.staffLabel}</span> {c.staff.map((x, i) => <>{i > 0 && " · "}{t.roster.staff[x.role]} {playerHref(x.name) ? <a href={playerHref(x.name)!}>{x.name}</a> : x.name}</>)}</p>}
+        {c.matches.length > 0 && <div class="block"><h3 class="hl-h3">{S.schedule}</h3><MatchTable matches={c.matches} caption={S.scheduleCaption(tx(c.label), season.label)} /></div>}
+        {c.standings.length > 0 && (() => {
+          const g = tableOf.get(c.id)!;
+          const owner = g.members[0]!;
+          return <div class="block"><h3 class="hl-h3">{t.table.title}</h3>{owner.id === c.id
+            ? <CompetitionStandings c={g.c} season={season.label} />
+            : <p class="hl-muted">{S.sharedTable} <a href={`#${owner.id}`}>{tx(owner.label)}</a>.</p>}</div>;
+        })()}
+        {c.scoring.length > 0 && <div class="block"><h3 class="hl-h3">{t.stats.scoring}</h3><ScoringTable rows={c.scoring} caption={t.stats.scoringCaption(tx(c.label), season.label)} showLeague={false} /></div>}
+        {c.goalies.length > 0 && <div class="block"><h3 class="hl-h3">{t.stats.goalies}</h3><GoalieTable rows={c.goalies} caption={t.stats.goaliesCaption(tx(c.label), season.label)} fromClub={!!c.sources?.includes(CLUB_ARCHIVE)} /></div>}
+        {c.trainings.length > 0 && (
+          <div class="block"><h3 class="hl-h3">{S.trainings}</h3>
+            <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">{S.trainings} {season.label}</caption>
+              <thead><tr><th scope="col" class="hl-l">{S.trainingsHead.date}</th><th scope="col" class="hl-l">{S.trainingsHead.time}</th><th scope="col" class="hl-l">{S.trainingsHead.place}</th><th scope="col" class="hl-l">{S.trainingsHead.note}</th></tr></thead>
+              <tbody>{c.trainings.map((t) => <tr><td class="hl-l">{t.date ? formatDate(t.date) : "–"}</td><td class="hl-l">{t.time ?? ""}</td><td class="hl-l">{tx(t.place) ?? ""}</td><td class="hl-l">{tx(t.note) ?? ""}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        )}
+        {c.extraTables.map((t) => <div class="block"><RawTableView table={t} /></div>)}
+        {c.sources?.includes(CLUB_ARCHIVE) && <p class="hl-table-note">{S.clubSource}</p>}
+      </section>
+    ))}
+
+    {season.tournaments.length > 0 && (
+      <section class="comp" id="turnaje" aria-labelledby="h-turnaje">
+        <h2 class="hl-h2" id="h-turnaje">{S.tournaments}</h2>
+        {season.tournaments.map((t) => { const enText = EN?.tournaments?.[t.id]; return (
+          <div class="block" id={t.id}>
+            <h3 class="hl-h3">{tx(t.title)}{t.date && <span class="hl-muted"> · {formatDate(t.date)}</span>}</h3>
+            {t.text && <div class="hl-prose" lang={EN && !enText ? "cs" : undefined} set:html={marked(enText ?? t.text)} />}
+            {t.matches.length > 0 && <MatchTable matches={t.matches} caption={tx(t.title)} />}
+            {t.standings.length > 0 && <StandingsTable rows={t.standings} caption={tx(t.title)} showForm={false} sortable={false} />}
+            {t.extraTables.map((x) => <RawTableView table={x} />)}
+          </div>
+        ); })}
+      </section>
+    )}
+
+    <nav class="pager" aria-label={S.neighbours}>
+      {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/sezony/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
+      {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/sezony/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
+    </nav>
+  </div>
+</BaseLayout>
+<style>
+  .season { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-4); }
+  .season .hl-page-head { padding-top: var(--space-2); }
+  .summary { list-style: none; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .comp { display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-5); scroll-margin-top: 90px; }
+  .block { display: flex; flex-direction: column; gap: var(--space-3); }
+  .staff { margin: 0; }
+  .pager { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); }
+</style>

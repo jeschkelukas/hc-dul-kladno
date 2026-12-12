@@ -1,0 +1,65 @@
+name: CI
+
+# Type check, unit tests with coverage thresholds, the full build and an axe accessibility check of the
+# built pages for every code change. The data commits of the "Update data" workflow (every 15 minutes,
+# `chore(data): …`) touch only the paths below and are built by Cloudflare Pages anyway, so they do not
+# start this workflow.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/gamestats/**"
+      - "data/players/**"
+      - "data/gallery/**"
+      - "src/assets/gamestats/**"
+      - "src/assets/gallery/external/**"
+      - "src/content/news/**"
+      - "src/content/news-en/**"
+  pull_request:
+    paths-ignore:
+      - "data/gamestats/**"
+      - "data/players/**"
+      - "data/gallery/**"
+      - "src/assets/gamestats/**"
+      - "src/assets/gallery/external/**"
+      - "src/content/news/**"
+      - "src/content/news-en/**"
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+      # Accessibility (axe-core, WCAG 2.1 A/AA) of the built site in headless Chromium: only the
+      # headless shell is downloaded, cached per Playwright version; the system libraries it needs
+      # come from apt on every run (they are not in the cache).
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./node_modules/playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-shell
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npm run test:a11y

@@ -1,0 +1,24 @@
+---
+// Not found page (Cloudflare Pages serves dist/404.html for unknown paths).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+---
+<BaseLayout title={t.notFound.title} description={t.notFound.description} partners={false}>
+  <div class="hl-container nf">
+    <span class="hl-eyebrow">{t.notFound.eyebrow}</span>
+    <h1 class="hl-h1">{t.notFound.heading}</h1>
+    <p class="hl-prose">{t.notFound.text}</p>
+    <ul class="links">
+      <li><a class="hl-btn hl-btn--primary" href="/">{t.nav.home}<Icon name="arrow" /></a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/zapasy/">{t.nav.zapasy}</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/aktuality/">{t.nav.aktuality}</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/sezony/">{t.nav.sezony}</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+<style>
+  .nf { padding-block: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

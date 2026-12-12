@@ -1,0 +1,55 @@
+---
+// Roster card: duotone photo (colour on hover), big jersey number in accent, first name and position
+// small, surname in capitals; season line Z G A B (goalies Z OG Ø). Without a photo the number sits on
+// a soft jersey-blue gradient with the crest as a watermark (PlayerFace variant "card").
+import PlayerFace from "./PlayerFace.astro";
+import { decimal, splitName } from "../lib/format";
+import { useI18n, tx } from "../i18n";
+const { t, locale } = useI18n();
+interface Props {
+  href: string | null; name: string; number: number | string | null; position: string | null; photo: string | null;
+  stats: { gp: number | null; g?: number; a?: number; pts?: number; ga?: number; gaa?: number | null } | null; goalie?: boolean;
+}
+const { href, name, number, position, photo, stats, goalie = false } = Astro.props;
+const { first, last } = splitName(name);
+const Tag = href ? "a" : "div";
+const v = (x: number | null | undefined) => (x == null ? "–" : x);
+const cells = goalie
+  ? [[t.table.cols.gp![0], v(stats?.gp)], [t.goalie.ga[0], v(stats?.ga)], [t.goalie.gaa[0], stats?.gaa == null ? "–" : decimal(stats.gaa)]]
+  : [[t.table.cols.gp![0], v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], [t.table.pts[0], v(stats?.pts)]];
+---
+<Tag href={href ?? undefined} class="hl-player hl-duo-host">
+  <div class="hl-player__media">
+    <PlayerFace file={photo} number={photo ? null : number} width={240} height={260} class="hl-player__photo" alt="" variant="card" />
+    {photo && number != null && <span class="hl-player__number" aria-hidden="true">{number}</span>}
+  </div>
+  <div class="hl-player__body">
+    <span class="hl-player__first">{first}{position && ` · ${tx(position)}`}</span>
+    <span class="hl-player__last">{last}</span>
+    {number != null && <span class="visually-hidden">{locale === "en" ? "number" : "číslo"} {number}</span>}
+    <dl class="hl-player__stats" style={`grid-template-columns: repeat(${cells.length}, 1fr)`}>
+      {cells.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+    </dl>
+  </div>
+</Tag>
+<style>
+  .hl-player { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-card); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
+  a.hl-player:hover .hl-player__last { text-decoration: underline; text-underline-offset: 3px; }
+  .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--surface-sunken); overflow: hidden; }
+  .hl-player__media :global(.hl-player__photo) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; font-size: 96px !important; }
+  .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; -webkit-text-stroke: 2px var(--dark-jersey); paint-order: stroke fill; }
+  /* The navy outline keeps the yellow number readable on the light duotone photo (WCAG 1.4.3, 3:1). */
+  /* Dark theme: the photo is tinted jersey yellow, so the number turns jersey blue, as on the jersey. */
+  /* The number is drawn for the photo behind it: until the lazy photo has loaded, the card shows the
+     plain placeholder, on which the dark-theme blue number would be unreadable, so it waits for the photo. */
+  :global(.js) .hl-player__media:not(:has(img.is-loaded)) .hl-player__number { visibility: hidden; }
+  :global([data-theme="dark"]) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; } }
+  .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }
+  .hl-player__first { font-size: 14px; line-height: 18px; color: var(--ink-muted); }
+  .hl-player__last { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
+  .hl-player__stats { display: grid; margin: var(--space-3) 0 0; border-top: 1px solid var(--line); padding-top: var(--space-2); text-align: center; }
+  .hl-player__stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .hl-player__stats dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink-muted); order: 2; }
+  .hl-player__stats div { display: flex; flex-direction: column; }
+</style>

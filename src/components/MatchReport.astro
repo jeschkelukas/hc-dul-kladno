@@ -1,0 +1,55 @@
+---
+// Report from the club's article linked to a game (mostly archive games without GameStats data):
+// our goals with assists as the club wrote them, periods, penalty minutes and a link to the article.
+// Names link to player profiles when exactly one player of that season fits.
+import type { MatchView } from "../lib/model";
+import { useI18n } from "../i18n";
+import { externalSiteLabel } from "../lib/source-label";
+const { t, locale } = useI18n();
+import { playerName, reportPlayerHref } from "../lib/players";
+import Icon from "./Icon.astro";
+interface Props { match: MatchView; headingLevel?: 2 | 3; showLink?: boolean }
+const { match: m, headingLevel = 2, showLink = true } = Astro.props;
+const r = m.report;
+const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
+const person = (name: string) => ({ name: playerName(name), href: reportPlayerHref(name, m.seasonId) });
+const goals = (r?.goals ?? []).map((g) => ({ scorer: person(g.scorer), assists: g.assists.map(person) }));
+const showPeriods = !!r?.periods?.length && !m.goals?.length;
+const site = r?.source ? externalSiteLabel(r.source, locale) : null;
+---
+{(m.reportSlug || r) && (
+  <section class="report hl-panel" aria-labelledby={`report-${m.key}`}>
+    <H class="hl-h3" id={`report-${m.key}`}>{site ? t.match.fromSite(site) : t.match.fromReport}</H>
+    {goals.length > 0 && (
+      <div>
+        <h4 class="hl-eyebrow">{t.match.goalsOf(m.team)}</h4>
+        <ol class="goals">
+          {goals.map((g) => (
+            <li>
+              {g.scorer.href ? <a href={g.scorer.href}>{g.scorer.name}</a> : <span>{g.scorer.name}</span>}
+              {g.assists.length > 0 && <span class="hl-muted"> ({g.assists.map((a, i) => <>{i > 0 && ", "}{a.href ? <a href={a.href}>{a.name}</a> : a.name}</>)})</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+    {(showPeriods || r?.penalties) && (
+      <dl class="facts">
+        {showPeriods && r!.periods!.map((p, i) => <div><dt>{t.match.periodNames[i] ?? `${i + 1}.`}</dt><dd>{p[0]}:{p[1]}</dd></div>)}
+        {r?.penalties && <div><dt>{t.match.pim}</dt><dd>{r.penalties[0]}:{r.penalties[1]}</dd></div>}
+      </dl>
+    )}
+    {showLink && m.reportSlug && <a class="hl-btn hl-btn--secondary more" href={`/aktuality/${m.reportSlug}/`}>{t.match.fullArticle}<Icon name="arrow" /></a>}
+    {showLink && !m.reportSlug && r?.source && <p class="hl-table-note">{t.table.srcBy} <a href={r.source} target="_blank" rel="noopener">{site}<Icon name="external" size={14} label={t.site.newTab} /></a></p>}
+  </section>
+)}
+<style>
+  .report { display: flex; flex-direction: column; gap: var(--space-4); }
+  .goals { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); font-size: 17px; }
+  .goals a { color: var(--link); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: 0; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts dt { font-size: 13px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .facts dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .more { align-self: flex-start; }
+</style>

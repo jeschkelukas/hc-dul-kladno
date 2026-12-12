@@ -1,0 +1,150 @@
+---
+// Home: the last result (or the live game) on the team photo (waving jersey), the next game with
+// both teams' form and the games after it, standings around HC Lány, top scorers, news,
+// Winter Classic, photos and videos, partners.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import LastMatchHero from "../components/LastMatchHero.astro";
+import NextMatch from "../components/NextMatch.astro";
+import UpcomingList from "../components/UpcomingList.astro";
+import StandingsTable from "../components/StandingsTable.astro";
+import ScorerList from "../components/ScorerList.astro";
+import Card from "../components/Card.astro";
+import Icon from "../components/Icon.astro";
+import heroImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
+import wcImage from "../assets/photos/winter-classic/tymove-foto-winter-classic.jpg";
+import rajceImage from "../assets/photos/winter-classic/akce-033.jpg";
+import ytImage from "../assets/photos/dark-jerseys/akce-tmave-021.jpg";
+import { currentMatches, currentStandings, CURRENT_LEAGUE, CURRENT_SEASON_LABEL } from "../lib/current";
+import { lastResult, liveMatch, nextMatch, upcomingMatches } from "../lib/site";
+import { currentScoring } from "../lib/stats";
+import { allNews, CATEGORY_LABEL } from "../lib/news";
+import { cardText, newsPreview } from "../lib/news-preview";
+import { albumHref } from "../lib/gallery";
+import { formatDate } from "../lib/format";
+import { HERO_FLUTTER, LINKS } from "../lib/nav";
+import { newsTitle } from "../lib/news";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
+const H = t.home;
+
+const live = liveMatch();
+const next = nextMatch();
+const last = lastResult();
+// Headline: the game being played, else the last result; without either (season start) the next
+// game on the photo as before.
+const main = live ?? last;
+const upcoming = upcomingMatches(4);
+const featured = upcoming[0] ?? null;
+const later = upcoming.slice(1, 4);
+const winterClassic = currentMatches.find((m) => m.exhibition);
+
+const eyebrow = next
+  ? [next.exhibition ? tx(next.exhibition.label) : CURRENT_LEAGUE, tx(next.round), next.date && formatDate(next.date), next.time].filter(Boolean).join(" · ")
+  : H.season(CURRENT_SEASON_LABEL);
+const heroTitle = next ? `${next.home} – ${next.away}` : H.heroTitle;
+const heroText = next
+  ? next.exhibition
+    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}${next.exhibition.bus ? `, ${t.match.bus(next.exhibition.bus)}` : ""}.`
+    : `${tx(next.venue ?? "Zimní stadion Rakovník")}.`
+  : H.seasonOver;
+
+const ours = currentStandings.findIndex((t) => t.ours);
+const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
+const news = allNews.slice(0, 3);
+const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
+// Newest Winter Classic article (the invitation to the coming edition), e.g. /aktuality/winter-classic-2027/.
+const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
+---
+<BaseLayout title="HC Lány" ticker>
+  <div class="hl-container home">
+    {main ? (
+      <LastMatchHero match={main} image={heroImage} alt={H.heroAlt} flutter={HERO_FLUTTER} position="50% 75%"
+        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }} />
+    ) : (
+      <Hero image={heroImage} alt={H.heroAlt} eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
+        layout="below" position="50% 75%"
+        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }}>
+        <p>{heroText}</p>
+        <div class="home__cta">
+          {next?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${next.slug}/`}>{t.match.detail}</a>}
+          <a class="hl-btn hl-btn--on-band" href="/zapasy/">{H.schedule}</a>
+        </div>
+      </Hero>
+    )}
+
+    {(main || later.length > 0) && (
+      <section class="hl-section home__games" aria-labelledby="match-center">
+        <div class="hl-section-head"><h2 class="hl-h2" id="match-center">{H.games}</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">{H.fullSchedule}<Icon name="arrow" size={18} /></a></div>
+        <div class="mc">
+          {main && featured && <NextMatch match={featured} />}
+          <UpcomingList matches={later} titleId="upcoming-title" />
+        </div>
+      </section>
+    )}
+
+    <div class="home__two hl-section">
+      <section aria-labelledby="tabulka-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="tabulka-title">{H.table}</h2><a class="hl-btn hl-btn--ghost" href="/tabulka/">{H.fullTable}<Icon name="arrow" size={18} /></a></div>
+        <StandingsTable rows={slice} caption={H.tableCaption(CURRENT_LEAGUE)} compact sortable={false} />
+      </section>
+      <section aria-labelledby="strelci-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="strelci-title">{H.topScorers}</h2><a class="hl-btn hl-btn--ghost" href="/statistiky/">{H.stats}<Icon name="arrow" size={18} /></a></div>
+        {currentScoring.length ? <ScorerList rows={currentScoring.slice(0, 3)} /> : <p class="hl-empty">{H.notStarted}</p>}
+      </section>
+    </div>
+
+    {winterClassic && (
+      <section class="hl-section wc" aria-labelledby="wc-title">
+        <div class="wc__text">
+          <span class="hl-eyebrow">{H.friendlyAt(tx(winterClassic.exhibition!.venue))}</span>
+          <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
+          <p>{H.wcText} {winterClassic.date && H.wcNext(formatDate(winterClassic.date), winterClassic.exhibition?.ice ?? null)}</p>
+          <div class="home__cta">
+            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>{H.aboutGame}</a>}
+            {wcArticle && <a class="hl-btn hl-btn--on-band" href={`/aktuality/${wcArticle.id}/`}>{H.wcInvite}</a>}
+            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>{H.wcPhotos}</a>
+          </div>
+        </div>
+        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow={H.photoGallery} image={wcImage} imageAlt={H.wcAlt} kind="album" /></div>
+      </section>
+    )}
+
+    {news.length > 0 && (
+      <section class="hl-section" aria-labelledby="aktuality-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">{H.news}</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">{H.allNews}<Icon name="arrow" size={18} /></a></div>
+        <div class="hl-grid home__news">
+          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={newsTitle(n)} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
+        </div>
+      </section>
+    )}
+
+
+    <section class="hl-section" aria-labelledby="media-title">
+      <div class="hl-section-head"><h2 class="hl-h2" id="media-title">{H.media}</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">{H.gallery}<Icon name="arrow" size={18} /></a></div>
+      <div class="hl-grid home__media">
+        <Card href={LINKS.rajce} title={H.rajceTitle} eyebrow={H.photoGallery} text={H.rajceText} image={rajceImage} imageAlt={H.rajceAlt} kind="album" source="Rajče" />
+        <Card href={LINKS.youtube} title={H.ytTitle} eyebrow="YouTube" text={H.ytText} image={ytImage} imageAlt={H.ytAlt} kind="video" source="YouTube" />
+        <Card href="/sezony/" title={H.pastTitle} eyebrow={H.pastEyebrow} text={H.pastText} kind="link" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .home { padding-top: var(--space-4); }
+  .home__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+  .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
+  .home__news { --min: 260px; }
+  /* Three fixed cards: auto-fit stretches them over the row instead of leaving an empty 4th track. */
+  .home__media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  /* Next game (highlighted, on the left) and the games after it. */
+  .mc { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) { .mc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); } }
+  .wc { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); }
+  @media (min-width: 720px) { .wc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: var(--space-6); align-items: center; } }
+  .wc__text { display: flex; flex-direction: column; gap: var(--space-3); }
+  .wc .hl-eyebrow { color: var(--accent); }
+  .wc p { color: var(--on-band-muted); font-size: 17px; line-height: 26px; margin: 0; }
+  .wc :global(.hl-btn:focus-visible) { outline-color: var(--accent); }
+</style>

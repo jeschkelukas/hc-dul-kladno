@@ -1,0 +1,67 @@
+---
+// One team's line-up in a game: groups Brankáři / Obránci / Útočníci, sorted by number; G, A, TM
+// (zeros shown as 0). Goalies show goals against and, for HC Lány, the season average so far.
+// HC Lány players get an 18×24 portrait before the name (duotone, colour on hover; a silhouette when
+// there is no photo), as on the old site; opponents get none. Both tables share fixed column widths.
+import { playerHref } from "../lib/players";
+import type { Lineup } from "../lib/model";
+import Crest from "./Crest.astro";
+import PlayerFace from "./PlayerFace.astro";
+import { goalieLine, photoFileOf, playerGamestatsUrl } from "../lib/current";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+interface Props { lineup: Lineup }
+const { lineup } = Astro.props;
+const GROUPS = (["Brankář", "Obránce", "Útočník"] as const).map((k) => [k, t.lineup.groups[k]!] as const);
+const known = new Set(GROUPS.map(([k]) => k));
+const groups = [...GROUPS.map(([key, label]) => ({ label, players: lineup.players.filter((p) => p.position === key) })), { label: t.lineup.other, players: lineup.players.filter((p) => !known.has(p.position as never)) }]
+  .filter((g) => g.players.length)
+  .map((g) => ({ ...g, players: [...g.players].sort((a, b) => (Number.parseInt(a.number, 10) || 99) - (Number.parseInt(b.number, 10) || 99)) }));
+const hrefOf = (p: Lineup["players"][number]) => (lineup.ours ? playerHref(p.name) ?? playerGamestatsUrl(p.id) : playerGamestatsUrl(p.id));
+---
+<div class="lineup">
+  <h3 class="lineup__team"><Crest team={lineup.team} size={28} />{lineup.team}</h3>
+  <div class="hl-table-wrap">
+    <table class="hl-table lineup__table">
+      <colgroup><col class="c-num" /><col /><col class="c-n" /><col class="c-n" /><col class="c-n" /></colgroup>
+      <caption class="visually-hidden">{t.lineup.caption(lineup.team)}</caption>
+      <thead><tr><th scope="col" class="hl-l">#</th><th scope="col" class="hl-l">{t.lineup.player}</th><th scope="col" title={t.lineup.g[1]}>{t.lineup.g[0]}</th><th scope="col" title={t.lineup.a[1]}>{t.lineup.a[0]}</th><th scope="col" title={t.lineup.pim[1]}>{t.lineup.pim[0]}</th></tr></thead>
+      <tbody>
+        {groups.map((g) => (
+          <Fragment>
+            <tr class="hl-table__group"><td colspan="5">{g.label}</td></tr>
+            {g.players.map((p) => {
+              const href = hrefOf(p);
+              const external = href?.startsWith("http");
+              return (
+                <tr class={lineup.ours ? "hl-duo-host" : undefined}>
+                  <td class="hl-l hl-dim">{p.number}</td>
+                  <td class="hl-l">
+                    {lineup.ours ? (
+                      <span class="lineup__who">
+                        <PlayerFace file={photoFileOf(p.gsName)} width={18} height={24} class="lineup__face" />
+                        {href ? <a href={href}>{p.name}</a> : <span>{p.name}</span>}
+                      </span>
+                    ) : href ? <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{p.name}</a> : p.name}
+                    {p.goalie && <span class="hl-gk">{goalieLine(p.goalie)}</span>}
+                  </td>
+                  <td>{p.g}</td><td>{p.a}</td><td>{p.pim}</td>
+                </tr>
+              );
+            })}
+          </Fragment>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<style>
+  .lineup { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .lineup__team { display: flex; align-items: center; gap: var(--space-2); font-size: 22px; text-transform: uppercase; }
+  .lineup__table { table-layout: fixed; width: 100%; }
+  .lineup__table .c-num { width: 40px; }
+  .lineup__table .c-n { width: 44px; }
+  .lineup td:nth-child(2) { white-space: normal; min-width: 0; }
+  .lineup__who { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: middle; max-width: 100%; }
+  .lineup__who > :global(.lineup__face) { border-radius: 3px; flex: none; }
+</style>

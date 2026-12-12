@@ -1,0 +1,38 @@
+---
+// Short leaderboard (top 3–5) with photos; the leader on the band. Tied players share the rank
+// computed by rankRows (1, 1, 3), so the list agrees with the full scoring table.
+import PlayerFace from "./PlayerFace.astro";
+import type { ScoringRow } from "../lib/stats";
+import { tx } from "../i18n";
+interface Props { rows: ScoringRow[] }
+const { rows } = Astro.props;
+---
+<ol class="hl-scorers">
+  {rows.map((r, i) => {
+    const Tag = r.href ? "a" : "div";
+    return (
+      <li>
+        <Tag href={r.href ?? undefined} class:list={["hl-scorer", "hl-duo-host", { "hl-scorer--lead": i === 0 }]}>
+          <span class="hl-scorer__rank">{r.rank ? r.rank.replace(/\.$/, "") : i + 1}</span>
+          <PlayerFace file={r.photo} number={r.number} width={48} height={56} class="hl-scorer__face" />
+          <span class="hl-scorer__name">{r.name}<small>{[tx(r.position), r.number && `#${r.number}`].filter(Boolean).join(" · ")}</small></span>
+          <span class="hl-scorer__pts">{r.pts}<small>{r.g}+{r.a}</small></span>
+        </Tag>
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .hl-scorers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .hl-scorer { display: grid; grid-template-columns: 24px 48px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); background: var(--surface-raised); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; }
+  a.hl-scorer:hover .hl-scorer__name { text-decoration: underline; }
+  .hl-scorer__rank { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--ink-muted); text-align: center; }
+  .hl-scorer :global(.hl-scorer__face) { border-radius: var(--radius-md); }
+  .hl-scorer__name { font-weight: 700; line-height: 1.2; min-width: 0; }
+  .hl-scorer__name small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-muted); }
+  .hl-scorer__pts { text-align: right; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hl-scorer__pts small { display: block; font-family: var(--font-text); font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .hl-scorer--lead { background: var(--surface-band); color: var(--on-band); }
+  .hl-scorer--lead .hl-scorer__rank { color: var(--accent); }
+  .hl-scorer--lead small { color: var(--on-band-muted) !important; }
+</style>

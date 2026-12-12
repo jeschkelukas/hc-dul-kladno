@@ -1,0 +1,12 @@
+---
+// /tabulka/ — the current season (GameStats).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TableView from "../../components/pages/TableView.astro";
+import { seasons } from "../../lib/archive";
+const season = seasons.find((s) => s.status === "current")!;
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
+---
+<BaseLayout title={t.table.title} description={t.table.caption("", season.label)}>
+  <div class="hl-container"><TableView season={season} /></div>
+</BaseLayout>

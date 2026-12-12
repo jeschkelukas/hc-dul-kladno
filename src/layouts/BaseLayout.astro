@@ -1,0 +1,143 @@
+---
+// Page shell: <head> with the no-flash theme script, header, main, partner wall and footer.
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/500.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow/700.css";
+import "../styles/global.css";
+// Same file (and so the same hashed URL) as in the @font-face of barlow-condensed/800.css above.
+import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Tooltip from "../components/Tooltip.astro";
+import PartnerWall from "../components/PartnerWall.astro";
+import { getImage } from "astro:assets";
+import shareImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
+import { BUILD_TODAY } from "../lib/site";
+import { langRedirect } from "../lib/lang-redirect";
+import { useI18n, dict } from "../i18n";
+import { seoPaths } from "../i18n/routes";
+
+interface Props {
+  title: string;
+  description?: string;
+  ticker?: boolean;
+  partners?: boolean;
+  image?: string;
+  type?: "website" | "article";
+  /** False for a page without an English version (a Czech-only article): one canonical URL, the
+   * Czech one, and no hreflang alternates on either language URL. */
+  translated?: boolean;
+}
+const { t, locale } = useI18n();
+const { title, description = t.site.defaultDescription, ticker = false, partners = true, image, type = "website", translated = true } = Astro.props;
+const fullTitle = title === "HC Lány" ? t.site.homeTitle : `${title} | HC Lány`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+// The same page in both languages (hreflang); 404 has no alternates, an untranslated page neither
+// (its English URL is canonical at the Czech one, see seoPaths).
+const seo = seoPaths(Astro.url.pathname, translated);
+const canonical = Astro.site ? abs(seo.canonical) : undefined;
+const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
+const alternates = is404 ? [] : seo.alternates.map((a) => ({ l: a.lang, href: abs(a.path) }));
+// Link previews (Facebook, WhatsApp, Messenger…) need an absolute image URL; pages without a photo of
+// their own share the team photo from the home page, 1200 px wide.
+const defaultShare = await getImage({ src: shareImage, width: 1200, format: "jpg" });
+const ogImage = abs(image ?? defaultShare.src);
+---
+<!doctype html>
+<html lang={t.lang.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Headings use Barlow Condensed 800: fetch its Latin subset before the CSS asks for it. Font
+         preloads need crossorigin even on the same origin, or the browser downloads the file twice. -->
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {is404 && <meta name="robots" content="noindex" />}
+    {alternates.map((a) => <link data-keep-path rel="alternate" hreflang={a.l} href={a.href} />)}
+    {alternates.length > 0 && <link data-keep-path rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={t.lang.ogLocale} />
+    {translated && <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="HC Lány" />
+    {canonical && !is404 && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2e2d6e" />
+    <link rel="icon" href="/favicon.png" type="image/png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
+    <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
+         to prefers-color-scheme. Inline on purpose, so the page never flashes the wrong colours. -->
+    <script is:inline set:html={langRedirect.toString()} />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("hl-theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+          // Language preference: only the bare home page, only from outside (src/lib/lang-redirect.ts).
+          var to = langRedirect(location.pathname, localStorage.getItem("hl-lang"), document.referrer, location.origin);
+          if (to) location.replace(to);
+        } catch (e) {}
+        // Images fade in once loaded (on a neutral surface, no coloured skeletons). Without JS they
+        // simply show; load/error events are caught from the start, finished images marked later.
+        var d = document, root = d.documentElement;
+        root.classList.add("js");
+        var done = function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-loaded"); };
+        d.addEventListener("load", done, true);
+        d.addEventListener("error", done, true);
+        var sweep = function () { d.querySelectorAll("img:not(.is-loaded)").forEach(function (i) { if (i.complete) i.classList.add("is-loaded"); }); };
+        d.addEventListener("DOMContentLoaded", sweep);
+        window.addEventListener("load", sweep);
+      })();
+    </script>
+  </head>
+  <body data-today={BUILD_TODAY} data-lang={locale}>
+    <a class="skip-link" href="#obsah">{t.site.skip}</a>
+    <SiteHeader ticker={ticker} />
+    <main id="obsah">
+      <slot />
+    </main>
+    {partners && <div class="hl-container hl-section"><PartnerWall /></div>}
+    <SiteFooter />
+    <Tooltip />
+    <script>
+      // Countdowns ("za 13 dní", "dnes") are recomputed in the browser, so a page built days ago
+      // still counts from today.
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((el) => {
+        const days = Math.round((Date.parse(`${el.dataset.countdown}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+        el.textContent = document.body.dataset.lang === "en"
+          ? days < 0 ? "" : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`
+          : days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
+      });
+
+      // A table or chart that scrolls sideways and has nothing focusable inside gets a tab stop and a
+      // name (its caption), so keyboard users can scroll it too. Rechecked when the width changes.
+      const scrollers = [...document.querySelectorAll<HTMLElement>(".hl-table-wrap, [data-scroll-label]")];
+      const markScrollers = () => scrollers.forEach((el) => {
+        const label = el.dataset.scrollLabel ?? el.querySelector("caption")?.textContent?.trim();
+        const needsStop = el.scrollWidth > el.clientWidth + 1 && !el.querySelector("a[href], button, select, input, [tabindex]") && !!label;
+        if (needsStop && !el.hasAttribute("tabindex")) {
+          el.tabIndex = 0;
+          el.setAttribute("role", "region");
+          el.setAttribute("aria-label", label!);
+        } else if (!needsStop && el.getAttribute("role") === "region") {
+          el.removeAttribute("tabindex");
+          el.removeAttribute("role");
+          el.removeAttribute("aria-label");
+        }
+      });
+      markScrollers();
+      new ResizeObserver(markScrollers).observe(document.documentElement);
+    </script>
+  </body>
+</html>

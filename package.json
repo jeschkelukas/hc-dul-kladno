@@ -1,0 +1,54 @@
+{
+  "name": "hc-lany-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/sitemap.mjs && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro check && tsc --noEmit -p scripts && tsc --noEmit -p functions && tsc --noEmit -p functions/tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:a11y": "node scripts/a11y.mjs",
+    "data:update": "node scripts/update.mjs",
+    "data:gate": "node scripts/gate.mjs",
+    "migrate": "node scripts/migrate/run.mjs && node scripts/old-site-map.mjs && node scripts/fix-links.mjs && node scripts/archive-check.mjs && node scripts/report-archive.mjs",
+    "archive:check": "node scripts/archive-check.mjs",
+    "news:duplicates": "node scripts/news-duplicates.mjs",
+    "bench:fixtures": "mkdir -p scripts/bench/fixtures && curl -s -A hc-lany-web-bench https://mini.gamestats.cz/i/bnb-cup/schedule -o scripts/bench/fixtures/schedule.html && curl -s -A hc-lany-web-bench https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f -o scripts/bench/fixtures/game.html",
+    "bench:cpu": "node scripts/bench/cpu.mjs",
+    "players": "node scripts/players.mjs",
+    "cf:dev": "wrangler pages dev dist",
+    "preview:live": "npm run build && wrangler pages dev dist",
+    "tokens": "node scripts/tokens.mjs",
+    "i18n:routes": "node scripts/i18n-routes.mjs",
+    "links:fix": "node scripts/fix-links.mjs",
+    "oldsite:map": "node scripts/old-site-map.mjs",
+    "links:external": "node scripts/check-external.mjs",
+    "gallery:check": "node scripts/migrate/verify-gallery.mjs",
+    "media:update": "node scripts/media/update.mjs",
+    "phm:update": "node scripts/phm/update.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "playwright": "^1.65.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

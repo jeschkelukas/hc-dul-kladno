@@ -1,0 +1,26 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+
+# Basic hardening for every page.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Built assets have a content hash in their file name, so browsers may keep them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Icons and documents keep their names, so they are cached for a day and refreshed in the background.
+/favicon*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/dokumenty/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The site lives on https://hclany.cz; the pages.dev addresses (production and previews) stay out of search engines.
+https://hc-lany.pages.dev/*
+  X-Robots-Tag: noindex
+https://:deployment.hc-lany.pages.dev/*
+  X-Robots-Tag: noindex
