@@ -1,6 +1,6 @@
 // @ts-check
-// npm run tokens — turns the design system tokens (design-system/tokens.json, copied from the
-// "HC Lány" design system) into CSS custom properties in src/styles/tokens.css:
+// npm run tokens — turns the design system tokens (design-system/tokens.json, the HC Důl Kladno
+// "Šachta" design system) into CSS custom properties in src/styles/tokens.css:
 // :root = light theme, [data-theme="dark"] and prefers-color-scheme: dark (unless the visitor chose
 // light) = dark theme. Run it after changing tokens.json; the output is committed.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -49,6 +49,4 @@ ${dark.map((l) => `  ${l}`).join("\n")}
 }
 `;
 writeFileSync("src/styles/tokens.css", css);
-// the same file next to the design system, for its standalone component previews
-writeFileSync("design-system/tokens.css", css);
 console.log(`tokens.css: ${light.length} light, ${dark.length} dark properties`);

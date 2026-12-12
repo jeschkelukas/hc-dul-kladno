@@ -1,0 +1,217 @@
+{
+  "id": "2008-09",
+  "label": "2008/09",
+  "competition": {
+    "cs": "Meziokresní přebor mužů (Kladno, Beroun, Příbram)",
+    "en": "Inter-district championship (Kladno, Beroun, Příbram)"
+  },
+  "placement": {
+    "rank": 4,
+    "of": 5,
+    "cs": "4. místo z 5 ve skupině",
+    "en": "4th of 5 in the group"
+  },
+  "keyFact": {
+    "cs": "První sezóna v meziokresní soutěži.",
+    "en": "The first season in the inter-district league."
+  },
+  "level": "partial",
+  "gamesNote": {
+    "cs": "Z této sezóny známe jen zápasy s HC Lány (z webu a archivu HC Lány); celý rozpis se nedochoval.",
+    "en": "Only the games against HC Lány are known for this season (from the HC Lány website and club archive); the full schedule has not survived."
+  },
+  "games": [
+    {
+      "slug": "2008-11-09-hc-lany",
+      "seasonId": "2008-09",
+      "date": "2008-11-09",
+      "dateNote": null,
+      "time": "13:45",
+      "venue": "ZS Kladno",
+      "stage": null,
+      "round": null,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        8,
+        6
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+        }
+      ]
+    },
+    {
+      "slug": "2008-12-14-hc-lany",
+      "seasonId": "2008-09",
+      "date": "2008-12-14",
+      "dateNote": null,
+      "time": "13:30",
+      "venue": "ZS Kladno",
+      "stage": null,
+      "round": null,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        1,
+        8
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Konečná tabulka skupiny Kladno–Beroun",
+        "en": "Final table, Kladno–Beroun group"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 8,
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 54,
+          "ga": 21,
+          "pts": 13
+        },
+        {
+          "rank": 2,
+          "team": "HC SKP Beroun",
+          "ours": false,
+          "gp": 8,
+          "w": 5,
+          "d": 0,
+          "l": 3,
+          "gf": 23,
+          "ga": 26,
+          "pts": 10
+        },
+        {
+          "rank": 3,
+          "team": "HC Spartak Žebrák",
+          "ours": false,
+          "gp": 8,
+          "w": 4,
+          "d": 1,
+          "l": 3,
+          "gf": 38,
+          "ga": 31,
+          "pts": 9
+        },
+        {
+          "rank": 4,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 8,
+          "w": 4,
+          "d": 0,
+          "l": 4,
+          "gf": 31,
+          "ga": 35,
+          "pts": 8
+        },
+        {
+          "rank": 5,
+          "team": "SK Velc Žilina",
+          "ours": false,
+          "gp": 8,
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 21,
+          "ga": 54,
+          "pts": 0
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "web HC Lány",
+        "labelEn": "HC Lány website",
+        "url": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+      },
+      "note": {
+        "cs": "Konečná tabulka skupiny Kladno–Beroun základní části. Wikipedie uvádí, že tým pak ve skupině o umístění skončil celkově osmý (jiným zdrojem nepotvrzeno).",
+        "en": "Final table of the Kladno–Beroun group of the regular season. Wikipedia says the team then finished eighth overall in the placement group (not confirmed by another source)."
+      }
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "starý web hcdulkladno.cz – O týmu",
+      "labelEn": "old hcdulkladno.cz website – About the team",
+      "url": "https://web.archive.org/web/20140912213114/http://hcdulkladno.cz/homepage/about"
+    },
+    {
+      "label": "web HC Lány",
+      "labelEn": "HC Lány website",
+      "url": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+    },
+    {
+      "label": "Wikipedie",
+      "labelEn": "Wikipedia (Czech)",
+      "url": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+    },
+    {
+      "label": "hokejzebrak.cz – historie klubu",
+      "labelEn": "hokejzebrak.cz – club history",
+      "url": "https://hokejzebrak.cz/historie-klubu/"
+    }
+  ]
+}

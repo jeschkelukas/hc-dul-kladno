@@ -1,0 +1,303 @@
+{
+  "id": "2006-07",
+  "label": "2006/07",
+  "competition": {
+    "cs": "Okresní přebor mužů (OP Kladno)",
+    "en": "District championship (Kladno)"
+  },
+  "placement": {
+    "rank": 1,
+    "of": 5,
+    "cs": "1. místo – okresní přeborník",
+    "en": "1st – district champions"
+  },
+  "keyFact": {
+    "cs": "Titul okresního přeborníka.",
+    "en": "District champions."
+  },
+  "level": "partial",
+  "gamesNote": {
+    "cs": "Z této sezóny známe jen zápasy s HC Lány (z webu a archivu HC Lány); celý rozpis se nedochoval.",
+    "en": "Only the games against HC Lány are known for this season (from the HC Lány website and club archive); the full schedule has not survived."
+  },
+  "games": [
+    {
+      "slug": null,
+      "seasonId": "2006-07",
+      "date": null,
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": null,
+      "round": 2,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        4,
+        3
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+        }
+      ]
+    },
+    {
+      "slug": null,
+      "seasonId": "2006-07",
+      "date": null,
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": null,
+      "round": 7,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        7,
+        5
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+        }
+      ]
+    },
+    {
+      "slug": null,
+      "seasonId": "2006-07",
+      "date": null,
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": null,
+      "round": 13,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        3,
+        3
+      ],
+      "result": "d",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "Podle webu HC Lány dohráváno 3. 3. 2007.",
+          "en": "Completed on 3 March 2007 according to the HC Lány website."
+        }
+      ],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+        }
+      ]
+    },
+    {
+      "slug": null,
+      "seasonId": "2006-07",
+      "date": null,
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": null,
+      "round": 15,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        3,
+        8
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Tabulka po 14 kolech (poslední zveřejněná)",
+        "en": "Table after 14 rounds (last published)"
+      },
+      "final": false,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 14,
+          "w": 9,
+          "d": 2,
+          "l": 3,
+          "gf": 95,
+          "ga": 54,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "HC Ford V & M",
+          "ours": false,
+          "gp": 14,
+          "w": 8,
+          "d": 0,
+          "l": 6,
+          "gf": 69,
+          "ga": 63,
+          "pts": 16
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 14,
+          "w": 7,
+          "d": 1,
+          "l": 6,
+          "gf": 62,
+          "ga": 51,
+          "pts": 15
+        },
+        {
+          "rank": 4,
+          "team": "SK Velc Žilina",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": 50,
+          "ga": 65,
+          "pts": 11
+        },
+        {
+          "rank": 5,
+          "team": "CNES Braškov",
+          "ours": false,
+          "gp": 8,
+          "w": 1,
+          "d": 0,
+          "l": 7,
+          "gf": 15,
+          "ga": 48,
+          "pts": 2
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "web HC Lány",
+        "labelEn": "HC Lány website",
+        "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+      },
+      "note": {
+        "cs": "Poslední zveřejněná tabulka (14 kol) na starém webu HC Lány, kde tým figuruje jako „HC Důl“.",
+        "en": "The last table published (14 rounds) on the old HC Lány website, where the team is listed as “HC Důl”."
+      }
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "starý web hcdulkladno.cz – O týmu",
+      "labelEn": "old hcdulkladno.cz website – About the team",
+      "url": "https://web.archive.org/web/20140912213114/http://hcdulkladno.cz/homepage/about"
+    },
+    {
+      "label": "Wikipedie",
+      "labelEn": "Wikipedia (Czech)",
+      "url": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+    },
+    {
+      "label": "web HC Lány",
+      "labelEn": "HC Lány website",
+      "url": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+    }
+  ]
+}

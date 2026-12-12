@@ -1,0 +1,486 @@
+[
+  {
+    "id": "2015-16",
+    "label": "2015/16",
+    "competition": {
+      "cs": "Meziokresní přebor mužů",
+      "en": "Inter-district championship"
+    },
+    "placement": {
+      "rank": null,
+      "of": 10,
+      "cs": "odstoupil po 2 kolech",
+      "en": "withdrew after 2 rounds"
+    },
+    "keyFact": {
+      "cs": "Po dvou kolech odstoupení ze soutěže, výsledky anulovány.",
+      "en": "Withdrew after two rounds; the results were annulled."
+    },
+    "level": "results",
+    "games": 0,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2014-15",
+    "label": "2014/15",
+    "competition": {
+      "cs": "Meziokresní přebor mužů",
+      "en": "Inter-district championship"
+    },
+    "placement": {
+      "rank": 6,
+      "of": 10,
+      "cs": "6. místo z 10",
+      "en": "6th of 10"
+    },
+    "keyFact": {
+      "cs": "Poslední celá sezóna: 7 výher, 11 proher, skóre 83:81.",
+      "en": "The last full season: 7 wins, 11 losses, goals 83:81."
+    },
+    "level": "full",
+    "games": 18,
+    "hasTable": true,
+    "hasStats": true
+  },
+  {
+    "id": "2013-14",
+    "label": "2013/14",
+    "competition": {
+      "cs": "Meziokresní přebor mužů, skupina A",
+      "en": "Inter-district championship, group A"
+    },
+    "placement": {
+      "rank": 6,
+      "of": 13,
+      "cs": "6. místo ze 13",
+      "en": "6th of 13"
+    },
+    "keyFact": {
+      "cs": "Třetí ve skupině A, čtvrtfinále play-off s Obecnicí, celkově šestí.",
+      "en": "Third in group A, play-off quarter-final against Obecnice, sixth overall."
+    },
+    "level": "full",
+    "games": 15,
+    "hasTable": true,
+    "hasStats": true
+  },
+  {
+    "id": "2012-13",
+    "label": "2012/13",
+    "competition": {
+      "cs": "Meziokresní přebor mužů, skupina A",
+      "en": "Inter-district championship, group A"
+    },
+    "placement": {
+      "rank": 9,
+      "of": 13,
+      "cs": "9. místo ze 13",
+      "en": "9th of 13"
+    },
+    "keyFact": {
+      "cs": "Pátí ve skupině A, po vyhraném play-out devátí.",
+      "en": "Fifth in group A, ninth after winning the play-out."
+    },
+    "level": "full",
+    "games": 16,
+    "hasTable": true,
+    "hasStats": true
+  },
+  {
+    "id": "2011-12",
+    "label": "2011/12",
+    "competition": {
+      "cs": "Meziokresní přebor mužů",
+      "en": "Inter-district championship"
+    },
+    "placement": {
+      "rank": 7,
+      "of": 14,
+      "cs": "7. místo ze 14",
+      "en": "7th of 14"
+    },
+    "keyFact": {
+      "cs": "Třetí ve skupině A, ve finálové osmičce sedmí.",
+      "en": "Third in group A, seventh in the final group of eight."
+    },
+    "level": "results",
+    "games": 20,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2010-11",
+    "label": "2010/11",
+    "competition": {
+      "cs": "Meziokresní přebor mužů, skupina A",
+      "en": "Inter-district championship, group A"
+    },
+    "placement": {
+      "rank": 3,
+      "of": 14,
+      "cs": "3. místo ze 14",
+      "en": "3rd of 14"
+    },
+    "keyFact": {
+      "cs": "Třetí místo ze čtrnácti účastníků; do soutěže přibyl okres Praha-západ.",
+      "en": "Third of fourteen; the Prague-West district joined the league."
+    },
+    "level": "partial",
+    "games": 2,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2009-10",
+    "label": "2009/10",
+    "competition": {
+      "cs": "Meziokresní přebor mužů",
+      "en": "Inter-district championship"
+    },
+    "placement": {
+      "rank": 4,
+      "of": 8,
+      "cs": "4. místo z 8",
+      "en": "4th of 8"
+    },
+    "keyFact": {
+      "cs": "Čtvrté místo v osmičlenné soutěži.",
+      "en": "Fourth in a league of eight."
+    },
+    "level": "partial",
+    "games": 2,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2008-09",
+    "label": "2008/09",
+    "competition": {
+      "cs": "Meziokresní přebor mužů (Kladno, Beroun, Příbram)",
+      "en": "Inter-district championship (Kladno, Beroun, Příbram)"
+    },
+    "placement": {
+      "rank": 4,
+      "of": 5,
+      "cs": "4. místo z 5 ve skupině",
+      "en": "4th of 5 in the group"
+    },
+    "keyFact": {
+      "cs": "První sezóna v meziokresní soutěži.",
+      "en": "The first season in the inter-district league."
+    },
+    "level": "partial",
+    "games": 2,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2007-08",
+    "label": "2007/08",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 1,
+      "of": 4,
+      "cs": "1. místo – okresní přeborník",
+      "en": "1st – district champions"
+    },
+    "keyFact": {
+      "cs": "Obhájený titul, před HC Lány díky vzájemným zápasům.",
+      "en": "Title defended, ahead of HC Lány on head-to-head games."
+    },
+    "level": "partial",
+    "games": 1,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2006-07",
+    "label": "2006/07",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 1,
+      "of": 5,
+      "cs": "1. místo – okresní přeborník",
+      "en": "1st – district champions"
+    },
+    "keyFact": {
+      "cs": "Titul okresního přeborníka.",
+      "en": "District champions."
+    },
+    "level": "partial",
+    "games": 4,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2005-06",
+    "label": "2005/06",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 2,
+      "of": 6,
+      "cs": "2. místo ze 6",
+      "en": "2nd of 6"
+    },
+    "keyFact": {
+      "cs": "Vítěz základní části, ve finálové skupině druhý.",
+      "en": "Won the regular season, second in the final group."
+    },
+    "level": "partial",
+    "games": 2,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2004-05",
+    "label": "2004/05",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 3,
+      "of": 7,
+      "cs": "3. místo ze 7",
+      "en": "3rd of 7"
+    },
+    "keyFact": {
+      "cs": "Třetí místo i přes odchod hráčů z H.C. Hvězda.",
+      "en": "Third place despite the departure of the H.C. Hvězda players."
+    },
+    "level": "partial",
+    "games": 2,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
+    "id": "2003-04",
+    "label": "2003/04",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 2,
+      "of": null,
+      "cs": "2. místo",
+      "en": "2nd"
+    },
+    "keyFact": {
+      "cs": "Po příchodu posil z H.C. Hvězda Kladno do té doby největší úspěch.",
+      "en": "With new players from H.C. Hvězda Kladno, the best result until then."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "2002-03",
+    "label": "2002/03",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "2001-02",
+    "label": "2001/02",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "2000-01",
+    "label": "2000/01",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1999-00",
+    "label": "1999/00",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1998-99",
+    "label": "1998/99",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1997-98",
+    "label": "1997/98",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1996-97",
+    "label": "1996/97",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1995-96",
+    "label": "1995/96",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": null,
+      "of": null,
+      "cs": "dolní polovina tabulky",
+      "en": "lower half of the table"
+    },
+    "keyFact": {
+      "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+      "en": "A regular in the district league; the exact placing has not survived."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  },
+  {
+    "id": "1994-95",
+    "label": "1994/95",
+    "competition": {
+      "cs": "Okresní přebor mužů (OP Kladno)",
+      "en": "District championship (Kladno)"
+    },
+    "placement": {
+      "rank": 5,
+      "of": 7,
+      "cs": "5. místo ze 7",
+      "en": "5th of 7"
+    },
+    "keyFact": {
+      "cs": "První sezóna po založení klubu.",
+      "en": "The club's first season after it was founded."
+    },
+    "level": "placement",
+    "games": 0,
+    "hasTable": false,
+    "hasStats": false
+  }
+]

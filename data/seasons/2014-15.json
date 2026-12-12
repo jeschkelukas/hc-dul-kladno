@@ -1,0 +1,1790 @@
+{
+  "id": "2014-15",
+  "label": "2014/15",
+  "competition": {
+    "cs": "Meziokresní přebor mužů",
+    "en": "Inter-district championship"
+  },
+  "placement": {
+    "rank": 6,
+    "of": 10,
+    "cs": "6. místo z 10",
+    "en": "6th of 10"
+  },
+  "keyFact": {
+    "cs": "Poslední celá sezóna: 7 výher, 11 proher, skóre 83:81.",
+    "en": "The last full season: 7 wins, 11 losses, goals 83:81."
+  },
+  "level": "full",
+  "gamesNote": null,
+  "games": [
+    {
+      "slug": "2014-10-26-ht-mnisek-pod-brdy",
+      "seasonId": "2014-15",
+      "date": "2014-10-26",
+      "dateNote": null,
+      "time": "11:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 1,
+      "home": "HT Mníšek pod Brdy",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HT Mníšek pod Brdy",
+      "score": [
+        2,
+        5
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-11-02-sk-viktorie-1935-nove-straseci",
+      "seasonId": "2014-15",
+      "date": "2014-11-02",
+      "dateNote": null,
+      "time": "16:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 2,
+      "home": "SK Viktorie 1935 Nové Strašecí",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Viktorie 1935 Nové Strašecí",
+      "score": [
+        1,
+        8
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-11-09-sk-cernosice-b",
+      "seasonId": "2014-15",
+      "date": "2014-11-09",
+      "dateNote": null,
+      "time": "13:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 3,
+      "home": "HC Důl Kladno",
+      "away": "SK Černošice B",
+      "ours": "home",
+      "opponent": "SK Černošice B",
+      "score": [
+        4,
+        6
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-11-15-hk-pribram-99",
+      "seasonId": "2014-15",
+      "date": "2014-11-15",
+      "dateNote": null,
+      "time": "17:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 4,
+      "home": "HK Příbram 99",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HK Příbram 99",
+      "score": [
+        5,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-11-23-tj-sokol-cerhovice",
+      "seasonId": "2014-15",
+      "date": "2014-11-23",
+      "dateNote": null,
+      "time": "09:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 5,
+      "home": "HC Důl Kladno",
+      "away": "TJ Sokol Cerhovice",
+      "ours": "home",
+      "opponent": "TJ Sokol Cerhovice",
+      "score": [
+        5,
+        4
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-11-29-tj-sokol-solopisky",
+      "seasonId": "2014-15",
+      "date": "2014-11-29",
+      "dateNote": null,
+      "time": "16:30",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 6,
+      "home": "TJ Sokol Solopisky",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "TJ Sokol Solopisky",
+      "score": [
+        5,
+        0
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": {
+        "cs": "kontumace",
+        "en": "forfeit"
+      },
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "Podle vysledky.com kontumace 5:0 pro Solopisky.",
+          "en": "A 5:0 forfeit for Solopisky according to vysledky.com."
+        }
+      ],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-12-07-hc-lany",
+      "seasonId": "2014-15",
+      "date": "2014-12-07",
+      "dateNote": null,
+      "time": "16:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 7,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        6,
+        3
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2014-12-13-tj-slavoj-obecnice",
+      "seasonId": "2014-15",
+      "date": "2014-12-13",
+      "dateNote": null,
+      "time": "17:00",
+      "venue": "Příbram",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 8,
+      "home": "TJ Slavoj Obecnice",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "TJ Slavoj Obecnice",
+      "score": [
+        6,
+        3
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "penaltiesCount": [
+        5,
+        5
+      ],
+      "scorers": null,
+      "goals": [
+        {
+          "period": 1,
+          "clock": "3:24",
+          "side": "away",
+          "ours": true,
+          "scorer": {
+            "name": "Lukáš Poljakov",
+            "id": "lukas-poljakov",
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Lukáš Jeschke",
+              "id": "lukas-jeschke",
+              "number": null
+            },
+            {
+              "name": "Radek Pokorný",
+              "id": "radek-pokorny",
+              "number": null
+            }
+          ],
+          "score": [
+            0,
+            1
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 1,
+          "clock": "15:09",
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Filkorn",
+            "id": null,
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Veselý",
+              "id": null,
+              "number": null
+            }
+          ],
+          "score": [
+            1,
+            1
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 1,
+          "clock": null,
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Stoklasa",
+            "id": null,
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Kozelka P.",
+              "id": null,
+              "number": null
+            }
+          ],
+          "score": [
+            2,
+            1
+          ],
+          "type": null,
+          "uncertain": true
+        },
+        {
+          "period": 2,
+          "clock": "30:03",
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Kozelka P.",
+            "id": null,
+            "number": null
+          },
+          "assists": [],
+          "score": [
+            3,
+            1
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 2,
+          "clock": "33:35",
+          "side": "away",
+          "ours": true,
+          "scorer": {
+            "name": "Lukáš Poljakov",
+            "id": "lukas-poljakov",
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Lukáš Jeschke",
+              "id": "lukas-jeschke",
+              "number": null
+            }
+          ],
+          "score": [
+            3,
+            2
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 2,
+          "clock": "34:55",
+          "side": "away",
+          "ours": true,
+          "scorer": {
+            "name": "Lukáš Jeschke",
+            "id": "lukas-jeschke",
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Jaroslav Štechmiler",
+              "id": "jaroslav-stechmiler",
+              "number": null
+            }
+          ],
+          "score": [
+            3,
+            3
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 2,
+          "clock": "35:41",
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Kozelka P.",
+            "id": null,
+            "number": null
+          },
+          "assists": [],
+          "score": [
+            4,
+            3
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 3,
+          "clock": "40:22",
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Kozelka P.",
+            "id": null,
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Filkorn",
+              "id": null,
+              "number": null
+            }
+          ],
+          "score": [
+            5,
+            3
+          ],
+          "type": null,
+          "uncertain": false
+        },
+        {
+          "period": 3,
+          "clock": "48:03",
+          "side": "home",
+          "ours": false,
+          "scorer": {
+            "name": "Větrovský",
+            "id": null,
+            "number": null
+          },
+          "assists": [
+            {
+              "name": "Veselý",
+              "id": null,
+              "number": null
+            }
+          ],
+          "score": [
+            6,
+            3
+          ],
+          "type": null,
+          "uncertain": false
+        }
+      ],
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": "2014-12-13-tj-slavoj-obecnice-hc-dul-kladno",
+      "stars": [
+        {
+          "rank": 1,
+          "name": "Lukáš Jeschke",
+          "id": "lukas-jeschke",
+          "note": "1+2"
+        },
+        {
+          "rank": 2,
+          "name": "Lukáš Poljakov",
+          "id": "lukas-poljakov",
+          "note": "2+0"
+        },
+        {
+          "rank": 3,
+          "name": "Jakub Schröder",
+          "id": "jakub-schroder",
+          "note": "49 úspěšných zásahů"
+        }
+      ],
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20141217055627/http://hcdulkladno.cz/"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150209070302/http://hcdulkladno.cz/match/detail/40"
+        }
+      ]
+    },
+    {
+      "slug": "2014-12-21-hc-spartak-zebrak",
+      "seasonId": "2014-15",
+      "date": "2014-12-21",
+      "dateNote": null,
+      "time": "13:30",
+      "venue": "Kladno - 2. plocha",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 9,
+      "home": "HC Důl Kladno",
+      "away": "HC Spartak Žebrák",
+      "ours": "home",
+      "opponent": "HC Spartak Žebrák",
+      "score": [
+        3,
+        6
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20141217055627/http://hcdulkladno.cz/"
+        }
+      ]
+    },
+    {
+      "slug": "2015-01-11-ht-mnisek-pod-brdy",
+      "seasonId": "2014-15",
+      "date": "2015-01-11",
+      "dateNote": null,
+      "time": "16:45",
+      "venue": "Kladno",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 10,
+      "home": "HC Důl Kladno",
+      "away": "HT Mníšek pod Brdy",
+      "ours": "home",
+      "opponent": "HT Mníšek pod Brdy",
+      "score": [
+        5,
+        1
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20141217055627/http://hcdulkladno.cz/"
+        }
+      ]
+    },
+    {
+      "slug": "2015-01-18-sk-viktorie-1935-nove-straseci",
+      "seasonId": "2014-15",
+      "date": "2015-01-18",
+      "dateNote": null,
+      "time": "16:45",
+      "venue": "Kladno",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 11,
+      "home": "HC Důl Kladno",
+      "away": "SK Viktorie 1935 Nové Strašecí",
+      "ours": "home",
+      "opponent": "SK Viktorie 1935 Nové Strašecí",
+      "score": [
+        11,
+        2
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20141217055627/http://hcdulkladno.cz/"
+        }
+      ]
+    },
+    {
+      "slug": "2015-01-24-sk-cernosice-b",
+      "seasonId": "2014-15",
+      "date": "2015-01-24",
+      "dateNote": null,
+      "time": "19:00",
+      "venue": "Černošice",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 12,
+      "home": "SK Černošice B",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Černošice B",
+      "score": [
+        6,
+        5
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20141217055627/http://hcdulkladno.cz/"
+        }
+      ]
+    },
+    {
+      "slug": "2015-02-01-hk-pribram-99",
+      "seasonId": "2014-15",
+      "date": "2015-02-01",
+      "dateNote": null,
+      "time": "16:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 13,
+      "home": "HC Důl Kladno",
+      "away": "HK Příbram 99",
+      "ours": "home",
+      "opponent": "HK Příbram 99",
+      "score": [
+        7,
+        10
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2015-02-07-tj-sokol-cerhovice",
+      "seasonId": "2014-15",
+      "date": "2015-02-07",
+      "dateNote": null,
+      "time": "17:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 14,
+      "home": "TJ Sokol Cerhovice",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "TJ Sokol Cerhovice",
+      "score": [
+        4,
+        7
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2015-02-15-tj-sokol-solopisky",
+      "seasonId": "2014-15",
+      "date": "2015-02-15",
+      "dateNote": null,
+      "time": "17:30",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 15,
+      "home": "HC Důl Kladno",
+      "away": "TJ Sokol Solopisky",
+      "ours": "home",
+      "opponent": "TJ Sokol Solopisky",
+      "score": [
+        4,
+        7
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2015-02-22-hc-lany",
+      "seasonId": "2014-15",
+      "date": "2015-02-22",
+      "dateNote": null,
+      "time": "19:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 16,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        3,
+        1
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2015-02-28-tj-slavoj-obecnice",
+      "seasonId": "2014-15",
+      "date": "2015-02-28",
+      "dateNote": null,
+      "time": "14:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 17,
+      "home": "HC Důl Kladno",
+      "away": "TJ Slavoj Obecnice",
+      "ours": "home",
+      "opponent": "TJ Slavoj Obecnice",
+      "score": [
+        1,
+        3
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        }
+      ]
+    },
+    {
+      "slug": "2015-03-07-hc-spartak-zebrak",
+      "seasonId": "2014-15",
+      "date": "2015-03-07",
+      "dateNote": null,
+      "time": "17:45",
+      "venue": "Hořovice",
+      "stage": {
+        "cs": "základní část",
+        "en": "regular season"
+      },
+      "round": 18,
+      "home": "HC Spartak Žebrák",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Spartak Žebrák",
+      "score": [
+        7,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150815011929/http://hcdulkladno.cz/match/"
+        },
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150801132849/http://hcdulkladno.cz/"
+        },
+        {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150814220555/http://hcdulkladno.cz/match/detail/50"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Konečná tabulka",
+        "en": "Final table"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "ours": false,
+          "gp": 18,
+          "w": 14,
+          "d": 1,
+          "l": 3,
+          "gf": 137,
+          "ga": 70,
+          "pts": 29
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "ours": false,
+          "gp": 18,
+          "w": 13,
+          "d": 1,
+          "l": 4,
+          "gf": 121,
+          "ga": 79,
+          "pts": 27
+        },
+        {
+          "rank": 3,
+          "team": "TJ Slavoj Obecnice",
+          "ours": false,
+          "gp": 18,
+          "w": 12,
+          "d": 2,
+          "l": 4,
+          "gf": 79,
+          "ga": 53,
+          "pts": 26
+        },
+        {
+          "rank": 4,
+          "team": "HK Příbram 99",
+          "ours": false,
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 104,
+          "ga": 79,
+          "pts": 25
+        },
+        {
+          "rank": 5,
+          "team": "SK Černošice B",
+          "ours": false,
+          "gp": 18,
+          "w": 12,
+          "d": 0,
+          "l": 6,
+          "gf": 128,
+          "ga": 80,
+          "pts": 24
+        },
+        {
+          "rank": 6,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 18,
+          "w": 7,
+          "d": 0,
+          "l": 11,
+          "gf": 83,
+          "ga": 81,
+          "pts": 14
+        },
+        {
+          "rank": 7,
+          "team": "HT Mníšek pod Brdy",
+          "ours": false,
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 101,
+          "ga": 151,
+          "pts": 10
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 63,
+          "ga": 116,
+          "pts": 10
+        },
+        {
+          "rank": 9,
+          "team": "TJ Sokol Cerhovice",
+          "ours": false,
+          "gp": 18,
+          "w": 4,
+          "d": 1,
+          "l": 13,
+          "gf": 85,
+          "ga": 109,
+          "pts": 9
+        },
+        {
+          "rank": 10,
+          "team": "SK Viktorie 1935 Nové Strašecí",
+          "ours": false,
+          "gp": 18,
+          "w": 3,
+          "d": 0,
+          "l": 15,
+          "gf": 67,
+          "ga": 150,
+          "pts": 6
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "vysledky.com",
+        "labelEn": "vysledky.com",
+        "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+      },
+      "note": null
+    }
+  ],
+  "phases": [],
+  "stats": {
+    "columns": "full",
+    "skaters": [
+      {
+        "id": "lukas-jeschke",
+        "name": "Lukáš Jeschke",
+        "number": 89,
+        "gp": 16,
+        "g": 11,
+        "a": 18,
+        "pts": 29,
+        "pim": 78
+      },
+      {
+        "id": "vaclav-chysky",
+        "name": "Václav Chýský",
+        "number": 13,
+        "gp": 15,
+        "g": 13,
+        "a": 6,
+        "pts": 19,
+        "pim": 42
+      },
+      {
+        "id": "petr-ungrman",
+        "name": "Petr Ungrman",
+        "number": 6,
+        "gp": 15,
+        "g": 9,
+        "a": 9,
+        "pts": 18,
+        "pim": 41
+      },
+      {
+        "id": "radek-pokorny",
+        "name": "Radek Pokorný",
+        "number": 43,
+        "gp": 17,
+        "g": 8,
+        "a": 8,
+        "pts": 16,
+        "pim": 53
+      },
+      {
+        "id": "jaroslav-stechmiler",
+        "name": "Jaroslav Štechmiler",
+        "number": 29,
+        "gp": 18,
+        "g": 6,
+        "a": 8,
+        "pts": 14,
+        "pim": 8
+      },
+      {
+        "id": "michal-voracek",
+        "name": "Michal Voráček",
+        "number": 91,
+        "gp": 16,
+        "g": 8,
+        "a": 4,
+        "pts": 12,
+        "pim": 40
+      },
+      {
+        "id": "filip-kadlec",
+        "name": "Filip Kadlec",
+        "number": 33,
+        "gp": 13,
+        "g": 6,
+        "a": 6,
+        "pts": 12,
+        "pim": 10
+      },
+      {
+        "id": "jakub-terc",
+        "name": "Jakub Terč",
+        "number": 97,
+        "gp": 15,
+        "g": 3,
+        "a": 8,
+        "pts": 11,
+        "pim": 53
+      },
+      {
+        "id": "lukas-poljakov",
+        "name": "Lukáš Poljakov",
+        "number": 23,
+        "gp": 15,
+        "g": 6,
+        "a": 4,
+        "pts": 10,
+        "pim": 22
+      },
+      {
+        "id": "ivan-hauf",
+        "name": "Ivan Hauf",
+        "number": 7,
+        "gp": 11,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 28
+      },
+      {
+        "id": "ondrej-michalek",
+        "name": "Ondřej Michálek",
+        "number": 52,
+        "gp": 14,
+        "g": 3,
+        "a": 4,
+        "pts": 7,
+        "pim": 4
+      },
+      {
+        "id": "radek-soukup",
+        "name": "Radek Soukup",
+        "number": 22,
+        "gp": 14,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 8
+      },
+      {
+        "id": "marek-hoffmann",
+        "name": "Marek Hoffmann",
+        "number": 19,
+        "gp": 6,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 38
+      },
+      {
+        "id": "michal-dudek",
+        "name": "Michal Dudek",
+        "number": 24,
+        "gp": 12,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 4
+      },
+      {
+        "id": "petr-droz",
+        "name": "Petr Drož",
+        "number": 15,
+        "gp": 13,
+        "g": 2,
+        "a": 0,
+        "pts": 2,
+        "pim": 8
+      },
+      {
+        "id": "dusan-kriz",
+        "name": "Dušan Kříž",
+        "number": 16,
+        "gp": 8,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4
+      },
+      {
+        "id": "karel-andrejsek",
+        "name": "Karel Andrejsek",
+        "number": 11,
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 8
+      }
+    ],
+    "goalies": [
+      {
+        "id": "jakub-schroder",
+        "name": "Jakub Schröder",
+        "number": 1,
+        "gp": 11,
+        "g": null,
+        "a": 0,
+        "pts": null,
+        "pim": 12,
+        "min": 659,
+        "ga": 44,
+        "w": 5,
+        "d": 0,
+        "l": 6,
+        "so": 0
+      },
+      {
+        "id": "vaclav-kimlicka",
+        "name": "Václav Kimlička",
+        "number": 99,
+        "gp": 6,
+        "g": null,
+        "a": 1,
+        "pts": null,
+        "pim": 4,
+        "min": 320,
+        "ga": 30,
+        "w": 2,
+        "d": 0,
+        "l": 4,
+        "so": 0
+      },
+      {
+        "id": "michal-schroder",
+        "name": "Michal Schröder",
+        "number": 39,
+        "gp": 1,
+        "g": null,
+        "a": 0,
+        "pts": null,
+        "pim": 0,
+        "min": 60,
+        "ga": 7,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "so": 0
+      }
+    ],
+    "source": {
+      "label": "starý web hcdulkladno.cz (Wayback Machine)",
+      "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+      "url": "https://web.archive.org/web/20160116233218/http://hcdulkladno.cz/stats/"
+    },
+    "published": "23.3.2015 9:10:20",
+    "notes": [
+      {
+        "cs": "Konečné statistiky zveřejněné na starém webu klubu (vygenerovány 23. 3. 2015).",
+        "en": "Final statistics published on the old club website (generated 23 March 2015)."
+      },
+      {
+        "cs": "Ve zdroji drobné nesoulady: hráči mají v součtu 84 gólů, tým 83; brankáři 1 039 odchytaných minut z 1 080. Čísla jsou ponechána, jak je web zveřejnil.",
+        "en": "Small mismatches in the source: the players add up to 84 goals, the team scored 83; the goalies to 1,039 of 1,080 minutes. The numbers are kept as published."
+      },
+      {
+        "cs": "Rostislav Heller ve finálních statistikách chybí (zřejmě byl odebrán ze soupisky); v průběžných statistikách ze 7. 2. 2015 měl 4 zápasy, 0+1, 2 trestné minuty.",
+        "en": "Rostislav Heller is missing from the final statistics (probably removed from the roster); the interim statistics of 7 February 2015 list 4 games, 0+1, 2 penalty minutes."
+      }
+    ],
+    "interim": [
+      {
+        "id": "rostislav-heller",
+        "name": "Rostislav Heller",
+        "number": 10,
+        "gp": 4,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 2,
+        "asOf": "2015-02-07",
+        "source": {
+          "label": "starý web hcdulkladno.cz (Wayback Machine)",
+          "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+          "url": "https://web.archive.org/web/20150209092442/http://hcdulkladno.cz/stats/"
+        }
+      }
+    ]
+  },
+  "roster": [
+    {
+      "id": "petr-droz",
+      "number": 15,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "ivan-hauf",
+      "number": 7,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "rostislav-heller",
+      "number": 10,
+      "position": "F",
+      "captain": null,
+      "leftDuringSeason": true
+    },
+    {
+      "id": "marek-hoffmann",
+      "number": 19,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "vaclav-chysky",
+      "number": 13,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "lukas-jeschke",
+      "number": 89,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "filip-kadlec",
+      "number": 33,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "ondrej-michalek",
+      "number": 52,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "petr-ogurcak",
+      "number": 87,
+      "position": "F",
+      "captain": null,
+      "leftDuringSeason": true
+    },
+    {
+      "id": "radek-pokorny",
+      "number": 43,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "jaroslav-stechmiler",
+      "number": 29,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "petr-ungrman",
+      "number": 6,
+      "position": "F",
+      "captain": null
+    },
+    {
+      "id": "karel-andrejsek",
+      "number": 11,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "michal-dudek",
+      "number": 24,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "jan-koubek",
+      "number": 14,
+      "position": "D",
+      "captain": null,
+      "leftDuringSeason": true
+    },
+    {
+      "id": "dusan-kriz",
+      "number": 16,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "lukas-poljakov",
+      "number": 23,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "radek-soukup",
+      "number": 22,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "jakub-terc",
+      "number": 97,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "michal-voracek",
+      "number": 91,
+      "position": "D",
+      "captain": null
+    },
+    {
+      "id": "vaclav-kimlicka",
+      "number": 99,
+      "position": "G",
+      "captain": null
+    },
+    {
+      "id": "jakub-schroder",
+      "number": 1,
+      "position": "G",
+      "captain": null
+    },
+    {
+      "id": "michal-schroder",
+      "number": 39,
+      "position": "G",
+      "captain": null
+    }
+  ],
+  "sources": [
+    {
+      "label": "starý web hcdulkladno.cz (Wayback Machine)",
+      "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+      "url": "https://web.archive.org/web/20150814202417/http://hcdulkladno.cz/table/"
+    },
+    {
+      "label": "vysledky.com",
+      "labelEn": "vysledky.com",
+      "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+    }
+  ]
+}

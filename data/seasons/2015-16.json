@@ -1,0 +1,348 @@
+{
+  "id": "2015-16",
+  "label": "2015/16",
+  "competition": {
+    "cs": "Meziokresní přebor mužů",
+    "en": "Inter-district championship"
+  },
+  "placement": {
+    "rank": null,
+    "of": 10,
+    "cs": "odstoupil po 2 kolech",
+    "en": "withdrew after 2 rounds"
+  },
+  "keyFact": {
+    "cs": "Po dvou kolech odstoupení ze soutěže, výsledky anulovány.",
+    "en": "Withdrew after two rounds; the results were annulled."
+  },
+  "level": "results",
+  "gamesNote": null,
+  "games": [
+    {
+      "slug": "2015-10-24-ht-mnisek-pod-brdy",
+      "seasonId": "2015-16",
+      "date": "2015-10-24",
+      "dateNote": null,
+      "time": "19:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část (anulováno)",
+        "en": "regular season (annulled)"
+      },
+      "round": 1,
+      "home": "HT Mníšek pod Brdy",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HT Mníšek pod Brdy",
+      "score": [
+        13,
+        6
+      ],
+      "result": "l",
+      "annulled": true,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "HC Důl Kladno po dvou kolech odstoupil ze soutěže a jeho výsledky byly anulovány.",
+          "en": "HC Důl Kladno withdrew from the league after two rounds and its results were annulled."
+        }
+      ],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=10639"
+        }
+      ]
+    },
+    {
+      "slug": "2015-10-31-sk-viktorie-1935-nove-straseci",
+      "seasonId": "2015-16",
+      "date": "2015-10-31",
+      "dateNote": null,
+      "time": "10:30",
+      "venue": null,
+      "stage": {
+        "cs": "základní část (anulováno)",
+        "en": "regular season (annulled)"
+      },
+      "round": 2,
+      "home": "SK Viktorie 1935 Nové Strašecí",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Viktorie 1935 Nové Strašecí",
+      "score": [
+        7,
+        7
+      ],
+      "result": "d",
+      "annulled": true,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "penaltiesCount": null,
+      "scorers": {
+        "home": [
+          {
+            "name": "Knotek",
+            "goals": 3
+          },
+          {
+            "name": "Omrai",
+            "goals": 2
+          },
+          {
+            "name": "Špaldoň",
+            "goals": 1
+          },
+          {
+            "name": "Axamit",
+            "goals": 1
+          }
+        ],
+        "away": [
+          {
+            "name": "Michl",
+            "goals": 3,
+            "id": null
+          },
+          {
+            "name": "Václav Chýský",
+            "goals": 2,
+            "id": "vaclav-chysky"
+          },
+          {
+            "name": "Ondřej Michálek",
+            "goals": 1,
+            "id": "ondrej-michalek"
+          },
+          {
+            "name": "Lukáš Jeschke",
+            "goals": 1,
+            "id": "lukas-jeschke"
+          }
+        ]
+      },
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "HC Důl Kladno po dvou kolech odstoupil ze soutěže a jeho výsledky byly anulovány.",
+          "en": "HC Důl Kladno withdrew from the league after two rounds and its results were annulled."
+        },
+        {
+          "cs": "„To nebyla derniéra, to byl náš pohřeb,“ řekl po zápase trenér František Dykast (Kladenský deník).",
+          "en": "“That wasn't a farewell, that was our funeral,” coach František Dykast said after the game (Kladenský deník)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=10639"
+        },
+        {
+          "label": "Kladenský deník, listopad 2015 (výstřižek v příspěvku klubu na Facebooku)",
+          "labelEn": "Kladenský deník, November 2015 (clipping in the club's Facebook post)",
+          "url": "https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Konečná tabulka",
+        "en": "Final table"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "ours": false,
+          "gp": 16,
+          "w": 15,
+          "d": 1,
+          "l": 0,
+          "gf": 162,
+          "ga": 49,
+          "pts": 31
+        },
+        {
+          "rank": 2,
+          "team": "TJ Slavoj Obecnice",
+          "ours": false,
+          "gp": 16,
+          "w": 12,
+          "d": 0,
+          "l": 4,
+          "gf": 99,
+          "ga": 69,
+          "pts": 24
+        },
+        {
+          "rank": 3,
+          "team": "TJ Sokol Solopisky",
+          "ours": false,
+          "gp": 16,
+          "w": 10,
+          "d": 2,
+          "l": 4,
+          "gf": 94,
+          "ga": 61,
+          "pts": 22
+        },
+        {
+          "rank": 4,
+          "team": "SK Černošice B",
+          "ours": false,
+          "gp": 16,
+          "w": 10,
+          "d": 1,
+          "l": 5,
+          "gf": 98,
+          "ga": 84,
+          "pts": 21
+        },
+        {
+          "rank": 5,
+          "team": "HK Příbram 99",
+          "ours": false,
+          "gp": 16,
+          "w": 9,
+          "d": 1,
+          "l": 6,
+          "gf": 88,
+          "ga": 84,
+          "pts": 19
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "ours": false,
+          "gp": 16,
+          "w": 6,
+          "d": 1,
+          "l": 9,
+          "gf": 106,
+          "ga": 107,
+          "pts": 13
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 16,
+          "w": 2,
+          "d": 3,
+          "l": 11,
+          "gf": 82,
+          "ga": 124,
+          "pts": 7
+        },
+        {
+          "rank": 8,
+          "team": "TJ Sokol Cerhovice",
+          "ours": false,
+          "gp": 16,
+          "w": 2,
+          "d": 1,
+          "l": 13,
+          "gf": 64,
+          "ga": 133,
+          "pts": 5
+        },
+        {
+          "rank": 9,
+          "team": "SK Viktorie 1935 Nové Strašecí",
+          "ours": false,
+          "gp": 16,
+          "w": 1,
+          "d": 0,
+          "l": 15,
+          "gf": 59,
+          "ga": 141,
+          "pts": 2
+        },
+        {
+          "rank": 10,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 0,
+          "w": 0,
+          "d": 0,
+          "l": 0,
+          "gf": 0,
+          "ga": 0,
+          "pts": 0
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "vysledky.com",
+        "labelEn": "vysledky.com",
+        "url": "https://vysledky.com/soutez2.php?id_soutez=10639"
+      },
+      "note": {
+        "cs": "Konečná tabulka soutěže; HC Důl Kladno je v ní poslední bez zápasů, protože jeho dva výsledky byly po odstoupení anulovány.",
+        "en": "Final table of the league; HC Důl Kladno is last with no games because its two results were annulled after the withdrawal."
+      }
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "vysledky.com",
+      "labelEn": "vysledky.com",
+      "url": "https://vysledky.com/soutez2.php?id_soutez=10639"
+    },
+    {
+      "label": "Kladenský deník, listopad 2015 (výstřižek v příspěvku klubu na Facebooku)",
+      "labelEn": "Kladenský deník, November 2015 (clipping in the club's Facebook post)",
+      "url": "https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933"
+    },
+    {
+      "label": "Wikipedie",
+      "labelEn": "Wikipedia (Czech)",
+      "url": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+    }
+  ]
+}

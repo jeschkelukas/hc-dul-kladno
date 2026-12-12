@@ -1,0 +1,691 @@
+[
+  {
+    "slug": "karel-andrejsek",
+    "first": "Karel",
+    "last": "Andrejsek",
+    "nickname": "Karlos",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 185,
+    "birthYear": 1977,
+    "photo": "players/karel-andrejsek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "artyom-arkhipov",
+    "first": "Artyom",
+    "last": "Arkhipov",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": true,
+    "sources": [
+      {
+        "label": "zápisy o utkání (skeny v archivu klubu)",
+        "labelEn": "official game sheets (scans in the club archive)"
+      }
+    ]
+  },
+  {
+    "slug": "michal-brat",
+    "first": "Michal",
+    "last": "Brát",
+    "nickname": "Michal",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 185,
+    "birthYear": 1980,
+    "photo": "players/michal-brat.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20140912204605/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "jan-braun",
+    "first": "Jan",
+    "last": "Braun",
+    "nickname": "Honza",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 181,
+    "birthYear": 1978,
+    "photo": "players/jan-braun.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20140912204605/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "petr-droz",
+    "first": "Petr",
+    "last": "Drož",
+    "nickname": "Péťa",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 168,
+    "birthYear": 1974,
+    "photo": "players/petr-droz.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "michal-dudek",
+    "first": "Michal",
+    "last": "Dudek",
+    "nickname": null,
+    "position": "D",
+    "stick": "L",
+    "heightCm": 187,
+    "birthYear": 1983,
+    "photo": "players/michal-dudek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "ivan-hauf",
+    "first": "Ivan",
+    "last": "Hauf",
+    "nickname": "Ivan",
+    "position": "F",
+    "stick": "R",
+    "heightCm": 188,
+    "birthYear": 1981,
+    "photo": "players/ivan-hauf.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "rostislav-heller",
+    "first": "Rostislav",
+    "last": "Heller",
+    "nickname": "Rosťa",
+    "position": "F",
+    "stick": "R",
+    "heightCm": 185,
+    "birthYear": 1964,
+    "photo": "players/rostislav-heller.jpg",
+    "roles": [
+      "vedoucí týmu (team manager)"
+    ],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150209063545/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "marek-hoffmann",
+    "first": "Marek",
+    "last": "Hoffmann",
+    "nickname": "Mára",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 180,
+    "birthYear": 1976,
+    "photo": "players/marek-hoffmann.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "michal-chvojka",
+    "first": "Michal",
+    "last": "Chvojka",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": true,
+    "sources": [
+      {
+        "label": "zápisy o utkání (skeny v archivu klubu)",
+        "labelEn": "official game sheets (scans in the club archive)"
+      }
+    ]
+  },
+  {
+    "slug": "vaclav-chysky",
+    "first": "Václav",
+    "last": "Chýský",
+    "nickname": "Venca",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 176,
+    "birthYear": 1976,
+    "photo": "players/vaclav-chysky.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "lukas-jeschke",
+    "first": "Lukáš",
+    "last": "Jeschke",
+    "nickname": "Ježour",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 173,
+    "birthYear": 1989,
+    "photo": "players/lukas-jeschke.jpg",
+    "roles": [
+      "administrátor webu"
+    ],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "filip-kadlec",
+    "first": "Filip",
+    "last": "Kadlec",
+    "nickname": "Žalud",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 182,
+    "birthYear": 1993,
+    "photo": "players/filip-kadlec.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "vladimir-kames",
+    "first": "Vladimír",
+    "last": "Kameš",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": true,
+    "sources": [
+      {
+        "label": "zápisy o utkání (skeny v archivu klubu)",
+        "labelEn": "official game sheets (scans in the club archive)"
+      }
+    ]
+  },
+  {
+    "slug": "vaclav-kimlicka",
+    "first": "Václav",
+    "last": "Kimlička",
+    "nickname": "Kimla",
+    "position": "G",
+    "stick": "R",
+    "heightCm": 187,
+    "birthYear": 1979,
+    "photo": "players/vaclav-kimlicka.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "jan-koubek",
+    "first": "Jan",
+    "last": "Koubek",
+    "nickname": "Kouba",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 184,
+    "birthYear": 1978,
+    "photo": "players/jan-koubek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150209063545/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "dusan-kriz",
+    "first": "Dušan",
+    "last": "Kříž",
+    "nickname": "Dušan",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 177,
+    "birthYear": 1977,
+    "photo": "players/dusan-kriz.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "ondrej-michalek",
+    "first": "Ondřej",
+    "last": "Michálek",
+    "nickname": "Ondra",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 178,
+    "birthYear": 1981,
+    "photo": "players/ondrej-michalek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "lubos-novotny",
+    "first": "Luboš",
+    "last": "Novotný",
+    "nickname": "Lubáno",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 179,
+    "birthYear": 1969,
+    "photo": "players/lubos-novotny.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20140912204605/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "petr-ogurcak",
+    "first": "Petr",
+    "last": "Ogurčák",
+    "nickname": "Oggy",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 177,
+    "birthYear": 1984,
+    "photo": "players/petr-ogurcak.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150209063545/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "radek-pokorny",
+    "first": "Radek",
+    "last": "Pokorný",
+    "nickname": "Poky",
+    "position": "F",
+    "stick": "R",
+    "heightCm": 189,
+    "birthYear": 1975,
+    "photo": "players/radek-pokorny.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "lukas-poljakov",
+    "first": "Lukáš",
+    "last": "Poljakov",
+    "nickname": "Luky",
+    "position": "D",
+    "stick": "R",
+    "heightCm": 180,
+    "birthYear": 1978,
+    "photo": "players/lukas-poljakov.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "jakub-schroder",
+    "first": "Jakub",
+    "last": "Schröder",
+    "nickname": "Schrédik",
+    "position": "G",
+    "stick": "R",
+    "heightCm": 186,
+    "birthYear": 1990,
+    "photo": "players/jakub-schroder.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "michal-schroder",
+    "first": "Michal",
+    "last": "Schröder",
+    "nickname": "Mike",
+    "position": "G",
+    "stick": "R",
+    "heightCm": 179,
+    "birthYear": 1996,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "radek-soukup",
+    "first": "Radek",
+    "last": "Soukup",
+    "nickname": "Souky",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 185,
+    "birthYear": 1991,
+    "photo": "players/radek-soukup.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "jaroslav-stechmiler",
+    "first": "Jaroslav",
+    "last": "Štechmiler",
+    "nickname": "Jarda",
+    "position": "F",
+    "stick": "R",
+    "heightCm": 180,
+    "birthYear": 1978,
+    "photo": "players/jaroslav-stechmiler.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "jakub-terc",
+    "first": "Jakub",
+    "last": "Terč",
+    "nickname": "Terčák",
+    "position": "D",
+    "stick": "L",
+    "heightCm": 185,
+    "birthYear": 1992,
+    "photo": "players/jakub-terc.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "petr-ungrman",
+    "first": "Petr",
+    "last": "Ungrman",
+    "nickname": "Ungy",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 183,
+    "birthYear": 1986,
+    "photo": "players/petr-ungrman.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "michal-voracek",
+    "first": "Michal",
+    "last": "Voráček",
+    "nickname": "Voraz",
+    "position": "D",
+    "stick": "R",
+    "heightCm": 173,
+    "birthYear": 1993,
+    "photo": "players/michal-voracek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20150814202045/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "petr-voracek",
+    "first": "Petr",
+    "last": "Voráček",
+    "nickname": "Voraz",
+    "position": "F",
+    "stick": "L",
+    "heightCm": 178,
+    "birthYear": 1990,
+    "photo": "players/petr-voracek.jpg",
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "databáze starého webu hcdulkladno.cz (záloha klubu)",
+        "labelEn": "database of the old hcdulkladno.cz website (club backup)"
+      },
+      {
+        "label": "starý web hcdulkladno.cz (Wayback Machine)",
+        "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
+        "url": "https://web.archive.org/web/20140912204605/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "id": "2001-02",
+  "label": "2001/02",
+  "competition": {
+    "cs": "Okresní přebor mužů (OP Kladno)",
+    "en": "District championship (Kladno)"
+  },
+  "placement": {
+    "rank": null,
+    "of": null,
+    "cs": "dolní polovina tabulky",
+    "en": "lower half of the table"
+  },
+  "keyFact": {
+    "cs": "Pravidelný účastník okresní soutěže; přesné umístění se nedochovalo.",
+    "en": "A regular in the district league; the exact placing has not survived."
+  },
+  "level": "placement",
+  "gamesNote": null,
+  "games": [],
+  "tables": [],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "starý web hcdulkladno.cz – O týmu",
+      "labelEn": "old hcdulkladno.cz website – About the team",
+      "url": "https://web.archive.org/web/20140912213114/http://hcdulkladno.cz/homepage/about"
+    }
+  ]
+}

@@ -1,0 +1,1472 @@
+{
+  "marek-hoffmann": {
+    "hclanyUrl": "https://hclany.cz/hrac/marek-hoffmann/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 2,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 8,
+        "g": 7,
+        "a": 5,
+        "pts": 12,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 7,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 12,
+        "g": 2,
+        "a": 8,
+        "pts": 10,
+        "pim": 12,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 10,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+      }
+    ]
+  },
+  "lukas-jeschke": {
+    "hclanyUrl": "https://hclany.cz/hrac/lukas-jeschke/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "Roosters",
+        "league": "PHM Cup – Sport divize",
+        "gp": 6,
+        "g": 6,
+        "a": 7,
+        "pts": 13,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2"
+      },
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 4,
+        "g": 2,
+        "a": 12,
+        "pts": 14,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "Roosters",
+        "league": "PHM Cup – Super divize",
+        "gp": 9,
+        "g": 5,
+        "a": 8,
+        "pts": 13,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B"
+      },
+      {
+        "season": "2025/26",
+        "team": "Roosters",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 5,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 3.5,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=33582FA0-8DC0-11F0-992B-FB661FBB463B"
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 20,
+        "g": 37,
+        "a": 44,
+        "pts": 81,
+        "pim": 4,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "SK Žižkov Praha",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 2,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 0,
+        "source": "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=2&playerCompetitionStatsWidget-filter%5Bclub%5D=49&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=435"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "Roosters",
+        "league": "PHM Cup – Super divize",
+        "gp": 9,
+        "g": 3,
+        "a": 5,
+        "pts": 8,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=3A8F1FD0-2332-11EF-8F5E-CBDA648901A6"
+      },
+      {
+        "season": "2024/25",
+        "team": "Roosters",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 3,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 5.25,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=B7A95020-F830-11EF-89DD-F36742965964"
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 3,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "SK Žižkov Praha",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 4,
+        "g": 3,
+        "a": 2,
+        "pts": 5,
+        "pim": 6,
+        "source": "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=1&playerCompetitionStatsWidget-filter%5Bclub%5D=49&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=5"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "Roosters",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 5,
+        "g": 6,
+        "a": 8,
+        "pts": 14,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Rakovník B",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 9,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 10,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=1&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=5"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "SK Žižkov Praha",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 16,
+        "g": 7,
+        "a": 7,
+        "pts": 14,
+        "pim": 18,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "Roosters",
+        "league": "PHM Cup – Top divize",
+        "gp": 6,
+        "g": 4,
+        "a": 8,
+        "pts": 12,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6&phaseId=80EF6344-4BA5-4CEA-A89C-5FC3432B9622"
+      },
+      {
+        "season": "2021/22",
+        "team": "Roosters",
+        "league": "PHM Cup – Top divize",
+        "gp": 8,
+        "g": 6,
+        "a": 6,
+        "pts": 12,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=53FDC915-FA72-42EB-B813-62BE87B3F7FE"
+      },
+      {
+        "season": "2021/22",
+        "team": "Roosters",
+        "league": "PHM Cup – Top divize – play-off",
+        "gp": 2,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=E257948D-93C1-4151-9823-E66B8104DB4D"
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Zlonice",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 5,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 4,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1457&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "team": "HC Zlonice",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 3,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=1457&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
+        ]
+      },
+      {
+        "season": "2019/20",
+        "team": "HC Zlonice",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 12,
+        "g": 7,
+        "a": 6,
+        "pts": 13,
+        "pim": 20,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2012/13",
+        "team": "HK Lev Slaný",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 7,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 4,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2011/12",
+        "team": "HK Lev Slaný",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 13,
+        "g": 3,
+        "a": 3,
+        "pts": 6,
+        "pim": 14,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+        "honours": [
+          {
+            "cs": "mistr soutěže (vítěz play-off Středočeské krajské ligy)",
+            "en": "league champion (Central Bohemian regional league play-off winner)",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/HK_Lev_Slan%C3%BD",
+              "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012"
+            ]
+          },
+          {
+            "cs": "vítěz kvalifikační skupiny B o baráž o 2. ligu",
+            "en": "winner of qualification group B for the 2. liga promotion play-off",
+            "sources": [
+              "https://www.eliteprospects.com/league/czechia4/standings/2011-2012",
+              "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2011/12",
+        "team": "HK Lev Slaný",
+        "league": "baráž o 2. ligu (eurohockey: 2. liga – Promotion group)",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.eurohockey.com/player/103226-lukas-jeschke.html",
+        "sources": [
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html",
+          "https://www.eurohockey.com/game/detail/35653-hc-banik-sokolov--uhk-lev-slany.html",
+          "https://www.eurohockey.com/game/detail/35654-uhk-lev-slany--hc-banik-sokolov.html"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "team": "HK Lev Slaný",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 21,
+        "g": 7,
+        "a": 10,
+        "pts": 17,
+        "pim": 12,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2009/10",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2009/10",
+        "team": "HC Roudnice nad Labem",
+        "league": "2. liga – Západ",
+        "gp": 10,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 4,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
+      },
+      {
+        "season": "2008/09",
+        "team": "HC Roudnice nad Labem",
+        "league": "2. liga – Západ",
+        "gp": 30,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 22,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2006/07",
+        "team": "HK Kralupy nad Vltavou – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2005/06",
+        "team": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 11,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 2,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "team": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu – play-off",
+        "gp": 5,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 2,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
+      }
+    ]
+  },
+  "jaroslav-stechmiler": {
+    "hclanyUrl": "https://hclany.cz/hrac/jaroslav-stechmiler/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 4,
+        "g": 3,
+        "a": 0,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 19,
+        "g": 15,
+        "a": 12,
+        "pts": 27,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 19,
+        "g": 11,
+        "a": 11,
+        "pts": 22,
+        "pim": 10,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 18,
+        "g": 11,
+        "a": 13,
+        "pts": 24,
+        "pim": 12,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 10,
+        "g": 4,
+        "a": 7,
+        "pts": 11,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2022-23/",
+        "sources": [
+          "https://hclany.cz/sezony/2022-23/",
+          "https://hclany.estranky.cz/clanky/sezona-2022-2023.html"
+        ]
+      }
+    ]
+  },
+  "petr-ungrman": {
+    "hclanyUrl": "https://hclany.cz/hrac/petr-ungrman/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 4,
+        "g": 4,
+        "a": 1,
+        "pts": 5,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 19,
+        "g": 18,
+        "a": 22,
+        "pts": 40,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 14,
+        "g": 6,
+        "a": 7,
+        "pts": 13,
+        "pim": 31,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 10,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 5.25,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 8,
+        "g": 8,
+        "a": 6,
+        "pts": 14,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 2,
+        "g": 4,
+        "a": 0,
+        "pts": 4,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 22,
+        "g": 10,
+        "a": 11,
+        "pts": 21,
+        "pim": 3.5,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 1,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E"
+      },
+      {
+        "season": "2016/17",
+        "team": "HC Lány A",
+        "league": "Meziokresní přebor mužů",
+        "gp": 10,
+        "g": 5,
+        "a": 6,
+        "pts": 11,
+        "pim": 8,
+        "source": "https://hclany.cz/sezony/2016-17/",
+        "sources": [
+          "https://hclany.cz/sezony/2016-17/",
+          "https://hclany.estranky.cz/clanky/sezona-2016-2017.html"
+        ]
+      }
+    ]
+  },
+  "vaclav-chysky": {
+    "hclanyUrl": "https://hclany.cz/hrac/vaclav-chysky/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 3,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 0,
+        "source": "https://rhml.cz/player/chysky-vaclav/"
+      },
+      {
+        "season": "2025/26",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 11,
+        "g": 8,
+        "a": 0,
+        "pts": 8,
+        "pim": 12,
+        "source": "https://rhml.cz/player/chysky-vaclav/",
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s Konstrukt Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs Konstrukt Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 15,
+        "g": 14,
+        "a": 11,
+        "pts": 25,
+        "pim": 16,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 16,
+        "g": 12,
+        "a": 10,
+        "pts": 22,
+        "pim": 10,
+        "source": "https://rhml.cz/player/chysky-vaclav/"
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 18,
+        "g": 19,
+        "a": 17,
+        "pts": 36,
+        "pim": 10,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 15,
+        "g": 8,
+        "a": 5,
+        "pts": 13,
+        "pim": 18,
+        "source": "https://rhml.cz/player/chysky-vaclav/"
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 16,
+        "g": 13,
+        "a": 6,
+        "pts": 19,
+        "pim": 8.75,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 16,
+        "g": 9,
+        "a": 7,
+        "pts": 16,
+        "pim": 16,
+        "source": "https://hclany.cz/sezony/2022-23/",
+        "sources": [
+          "https://hclany.cz/sezony/2022-23/",
+          "https://hclany.estranky.cz/clanky/sezona-2022-2023.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 14,
+        "g": 9,
+        "a": 10,
+        "pts": 19,
+        "pim": 12,
+        "source": "https://rhml.cz/player/chysky-vaclav/",
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s HC Senior Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs HC Senior Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2023/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 25,
+        "g": 15,
+        "a": 16,
+        "pts": 31,
+        "pim": 12.25,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+      },
+      {
+        "season": "2016/17",
+        "team": "HC Lány A",
+        "league": "Meziokresní přebor mužů",
+        "gp": 8,
+        "g": 8,
+        "a": 1,
+        "pts": 9,
+        "pim": 33,
+        "source": "https://hclany.cz/sezony/2016-17/",
+        "sources": [
+          "https://hclany.cz/sezony/2016-17/",
+          "https://hclany.estranky.cz/clanky/sezona-2016-2017.html"
+        ]
+      },
+      {
+        "season": "2015/16",
+        "team": "HC Lány A",
+        "league": "Meziokresní přebor mužů",
+        "gp": 11,
+        "g": 7,
+        "a": 5,
+        "pts": 12,
+        "pim": 4,
+        "source": "https://hclany.cz/sezony/2015-16/",
+        "sources": [
+          "https://hclany.cz/sezony/2015-16/",
+          "https://hclany.estranky.cz/clanky/sezona-2015-2016.html"
+        ]
+      }
+    ]
+  },
+  "radek-pokorny": {
+    "hclanyUrl": "https://hclany.cz/hrac/radek-pokorny/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 2,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2026/27",
+        "team": "Biturbostav",
+        "league": "PHM Cup – Hobby Fire divize",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=81E70590-869B-11F1-BDD5-8958B510B6A2&phaseId=BE6BEC00-869C-11F1-BDD5-8958B510B6A2"
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 7,
+        "g": 10,
+        "a": 4,
+        "pts": 14,
+        "pim": 56,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 17,
+        "g": 13,
+        "a": 6,
+        "pts": 19,
+        "pim": 12,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Ducks Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 3,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
+      },
+      {
+        "season": "2024/25",
+        "team": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 3,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://rhml.cz/player/pokorny-radek/"
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 3.5,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 3,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 18,
+        "g": 18,
+        "a": 7,
+        "pts": 25,
+        "pim": 7,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 5,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+        "honours": [
+          {
+            "cs": "vítěz play-off Super divize (finále 5:2 s HC Tornádo Praha)",
+            "en": "Super division play-off winner (final 5–2 vs HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 24,
+        "g": 15,
+        "a": 7,
+        "pts": 22,
+        "pim": 22.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 1.75,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E"
+      }
+    ]
+  },
+  "petr-ogurcak": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2004/05",
+        "team": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 5,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
+        "source": "https://www.hokej.cz/hrac/petr-ogurcak/10085/career"
+      }
+    ]
+  },
+  "ivan-hauf": {
+    "hclanyUrl": "https://hclany.cz/hrac/ivan-hauf/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 4,
+        "g": 5,
+        "a": 7,
+        "pts": 12,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 7,
+        "g": 2,
+        "a": 4,
+        "pts": 6,
+        "pim": 4,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "team": "PZ Kladno (junioři)",
+        "league": "Liga juniorů A",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+      }
+    ]
+  },
+  "jan-braun": {
+    "hclanyUrl": "https://hclany.cz/hrac/jan-braun/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2026/27",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e27fa238ac460294d",
+        "sources": [
+          "https://mini.gamestats.cz/i/bnb-cup/players/1a18e27fa238ac460294d",
+          "https://hclany.cz/statistiky/"
+        ],
+        "inProgress": true
+      },
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 14,
+        "g": 0,
+        "a": 4,
+        "pts": 4,
+        "pim": 10,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 10,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 13,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 10,
+        "source": "https://hclany.cz/sezony/2022-23/",
+        "sources": [
+          "https://hclany.cz/sezony/2022-23/",
+          "https://hclany.estranky.cz/clanky/sezona-2022-2023.html"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 9,
+        "g": 4,
+        "a": 5,
+        "pts": 9,
+        "pim": 2,
+        "source": "https://hclany.cz/sezony/2021-22/",
+        "sources": [
+          "https://hclany.cz/sezony/2021-22/",
+          "https://hclany.estranky.cz/clanky/sezona-2021-2022.html"
+        ]
+      }
+    ]
+  },
+  "michal-brat": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2005/06",
+        "team": "HC Řisuty",
+        "league": "2. liga – Západ",
+        "gp": 13,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+      },
+      {
+        "season": "2001/02",
+        "team": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 12,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 14,
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+      },
+      {
+        "season": "2000/01",
+        "team": "PZ Kladno – junioři",
+        "league": "Extraliga juniorů (základní část + o udržení)",
+        "gp": 34,
+        "g": 2,
+        "a": 4,
+        "pts": 6,
+        "pim": 20,
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+      },
+      {
+        "season": "1999/00",
+        "team": "PZ Kladno – junioři",
+        "league": "Liga juniorů A",
+        "gp": 28,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 56,
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+      },
+      {
+        "season": "1999/00",
+        "team": "PZ Kladno – junioři",
+        "league": "Liga juniorů A – o postup",
+        "gp": 13,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 10,
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+      }
+    ]
+  },
+  "radek-soukup": {
+    "hclanyUrl": "https://hclany.cz/hrac/radek-soukup/",
+    "active": true,
+    "rows": [
+      {
+        "season": "2025/26",
+        "team": "HC Lány",
+        "league": "BNB Cup 2. liga",
+        "gp": 9,
+        "g": 7,
+        "a": 4,
+        "pts": 11,
+        "pim": 8,
+        "source": "https://hclany.cz/sezony/2025-26/",
+        "sources": [
+          "https://hclany.cz/sezony/2025-26/",
+          "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 6,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2024-25/",
+        "sources": [
+          "https://hclany.cz/sezony/2024-25/",
+          "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "team": "HC Lány",
+        "league": "BNB Cup 1. liga",
+        "gp": 1,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "source": "https://hclany.cz/sezony/2023-24/",
+        "sources": [
+          "https://hclany.cz/sezony/2023-24/",
+          "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+        ]
+      }
+    ]
+  },
+  "michal-schroder": {
+    "hclanyUrl": "https://hclany.cz/hrac/michal-schroder/",
+    "active": false,
+    "rows": [
+      {
+        "season": "2009/10",
+        "team": "PZ Kladno – mladší dorost",
+        "league": "Extraliga mladšího dorostu",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "goalie": {
+          "gaa": 8.57,
+          "svp": 87.5
+        },
+        "source": "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "team": "HC Kladno – mladší dorost",
+        "league": "Extraliga mladšího dorostu",
+        "gp": 7,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "goalie": {
+          "gaa": 4.26,
+          "svp": 85.07
+        },
+        "source": "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      }
+    ]
+  }
+}

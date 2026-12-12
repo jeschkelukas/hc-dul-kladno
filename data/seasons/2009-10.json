@@ -1,0 +1,248 @@
+{
+  "id": "2009-10",
+  "label": "2009/10",
+  "competition": {
+    "cs": "Meziokresní přebor mužů",
+    "en": "Inter-district championship"
+  },
+  "placement": {
+    "rank": 4,
+    "of": 8,
+    "cs": "4. místo z 8",
+    "en": "4th of 8"
+  },
+  "keyFact": {
+    "cs": "Čtvrté místo v osmičlenné soutěži.",
+    "en": "Fourth in a league of eight."
+  },
+  "level": "partial",
+  "gamesNote": {
+    "cs": "Z této sezóny známe jen zápasy s HC Lány (z webu a archivu HC Lány); celý rozpis se nedochoval.",
+    "en": "Only the games against HC Lány are known for this season (from the HC Lány website and club archive); the full schedule has not survived."
+  },
+  "games": [
+    {
+      "slug": "2009-12-13-hc-lany",
+      "seasonId": "2009-10",
+      "date": "2009-12-13",
+      "dateNote": null,
+      "time": "11:30",
+      "venue": "Kladno",
+      "stage": null,
+      "round": 5,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        3,
+        5
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "Výsledek podle archivu HC Lány (3:5); starý web HC Lány uváděl 5:3.",
+          "en": "Score from the HC Lány club archive (3:5); the old HC Lány website gave 5:3."
+        }
+      ],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+        }
+      ]
+    },
+    {
+      "slug": "2010-03-13-hc-lany",
+      "seasonId": "2009-10",
+      "date": "2010-03-13",
+      "dateNote": null,
+      "time": "14:00",
+      "venue": "Kladno",
+      "stage": null,
+      "round": 12,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        6,
+        6
+      ],
+      "result": "d",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "MOP mužů",
+        "en": "MOP mužů"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "ours": false,
+          "gp": 14,
+          "w": 9,
+          "d": 2,
+          "l": 3,
+          "gf": null,
+          "ga": null,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "TJ Slavoj Obecnice",
+          "ours": false,
+          "gp": 14,
+          "w": 9,
+          "d": 1,
+          "l": 4,
+          "gf": null,
+          "ga": null,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 14,
+          "w": 7,
+          "d": 1,
+          "l": 6,
+          "gf": null,
+          "ga": null,
+          "pts": 15
+        },
+        {
+          "rank": 4,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 14,
+          "w": 5,
+          "d": 4,
+          "l": 5,
+          "gf": null,
+          "ga": null,
+          "pts": 14
+        },
+        {
+          "rank": 5,
+          "team": "HK Příbram 99",
+          "ours": false,
+          "gp": 14,
+          "w": 6,
+          "d": 0,
+          "l": 8,
+          "gf": null,
+          "ga": null,
+          "pts": 12
+        },
+        {
+          "rank": 6,
+          "team": "Spartak Hořovice \"B\"",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": null,
+          "ga": null,
+          "pts": 11
+        },
+        {
+          "rank": 7,
+          "team": "HC SKP Beroun",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": null,
+          "ga": null,
+          "pts": 11
+        },
+        {
+          "rank": 8,
+          "team": "TJ Sokol Cerhovice",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 0,
+          "l": 9,
+          "gf": null,
+          "ga": null,
+          "pts": 10
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "web HC Lány",
+        "labelEn": "HC Lány website",
+        "url": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+      },
+      "note": {
+        "cs": "Konečná tabulka podle webu HC Lány, bez skóre.",
+        "en": "Final table from the HC Lány website, without goals."
+      }
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "web HC Lány",
+      "labelEn": "HC Lány website",
+      "url": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+    },
+    {
+      "label": "Wikipedie",
+      "labelEn": "Wikipedia (Czech)",
+      "url": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+    }
+  ]
+}

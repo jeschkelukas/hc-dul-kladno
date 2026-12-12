@@ -1,0 +1,1197 @@
+{
+  "id": "2011-12",
+  "label": "2011/12",
+  "competition": {
+    "cs": "Meziokresní přebor mužů",
+    "en": "Inter-district championship"
+  },
+  "placement": {
+    "rank": 7,
+    "of": 14,
+    "cs": "7. místo ze 14",
+    "en": "7th of 14"
+  },
+  "keyFact": {
+    "cs": "Třetí ve skupině A, ve finálové osmičce sedmí.",
+    "en": "Third in group A, seventh in the final group of eight."
+  },
+  "level": "results",
+  "gamesNote": null,
+  "games": [
+    {
+      "slug": "2011-11-05-hc-lany",
+      "seasonId": "2011-12",
+      "date": "2011-11-05",
+      "dateNote": null,
+      "time": "19:00",
+      "venue": "ZS Kladno",
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 2,
+      "home": "HC Důl Kladno",
+      "away": "HC Lány",
+      "ours": "home",
+      "opponent": "HC Lány",
+      "score": [
+        5,
+        4
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [
+        {
+          "cs": "Datum podle webu HC Lány (5. 11. 2011); vysledky.com uvádí 6. 11. 2011.",
+          "en": "Date from the HC Lány website; vysledky.com gives 2011-11-06."
+        }
+      ],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-dul-kadno---hc-lany-a---5-4.html"
+        }
+      ]
+    },
+    {
+      "slug": "2011-11-13-ht-mnisek-pod-brdy",
+      "seasonId": "2011-12",
+      "date": "2011-11-13",
+      "dateNote": null,
+      "time": "10:30",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 3,
+      "home": "HT Mníšek pod Brdy",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HT Mníšek pod Brdy",
+      "score": [
+        4,
+        7
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2011-11-19-sk-cernosice-j",
+      "seasonId": "2011-12",
+      "date": "2011-11-19",
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 4,
+      "home": "HC Důl Kladno",
+      "away": "SK Černošice J",
+      "ours": "home",
+      "opponent": "SK Černošice J",
+      "score": [
+        2,
+        1
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2011-11-26-tj-sokol-solopisky",
+      "seasonId": "2011-12",
+      "date": "2011-11-26",
+      "dateNote": null,
+      "time": "19:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 5,
+      "home": "TJ Sokol Solopisky",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "TJ Sokol Solopisky",
+      "score": [
+        5,
+        2
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2011-12-02-sk-velc-zilina",
+      "seasonId": "2011-12",
+      "date": "2011-12-02",
+      "dateNote": null,
+      "time": "20:15",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 6,
+      "home": "HC Důl Kladno",
+      "away": "SK Velc Žilina",
+      "ours": "home",
+      "opponent": "SK Velc Žilina",
+      "score": [
+        7,
+        3
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2011-12-10-hc-dobrichovice",
+      "seasonId": "2011-12",
+      "date": "2011-12-10",
+      "dateNote": null,
+      "time": "19:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 7,
+      "home": "HC Dobřichovice",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Dobřichovice",
+      "score": [
+        3,
+        7
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-01-07-hc-lany",
+      "seasonId": "2011-12",
+      "date": "2012-01-07",
+      "dateNote": null,
+      "time": "16:15",
+      "venue": "ZS Kladno",
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 9,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        5,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dul-kladno---5-4.html"
+        }
+      ]
+    },
+    {
+      "slug": "2012-01-15-ht-mnisek-pod-brdy",
+      "seasonId": "2011-12",
+      "date": "2012-01-15",
+      "dateNote": null,
+      "time": "11:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 10,
+      "home": "HC Důl Kladno",
+      "away": "HT Mníšek pod Brdy",
+      "ours": "home",
+      "opponent": "HT Mníšek pod Brdy",
+      "score": [
+        17,
+        2
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-01-21-sk-cernosice-j",
+      "seasonId": "2011-12",
+      "date": "2012-01-21",
+      "dateNote": null,
+      "time": "11:00",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 11,
+      "home": "SK Černošice J",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Černošice J",
+      "score": [
+        5,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-01-29-tj-sokol-solopisky",
+      "seasonId": "2011-12",
+      "date": "2012-01-29",
+      "dateNote": null,
+      "time": "11:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 12,
+      "home": "HC Důl Kladno",
+      "away": "TJ Sokol Solopisky",
+      "ours": "home",
+      "opponent": "TJ Sokol Solopisky",
+      "score": [
+        5,
+        0
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": {
+        "cs": "kontumace",
+        "en": "forfeit"
+      },
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-02-04-sk-velc-zilina",
+      "seasonId": "2011-12",
+      "date": "2012-02-04",
+      "dateNote": null,
+      "time": "17:30",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 13,
+      "home": "SK Velc Žilina",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Velc Žilina",
+      "score": [
+        10,
+        3
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-02-11-hc-dobrichovice",
+      "seasonId": "2011-12",
+      "date": "2012-02-11",
+      "dateNote": null,
+      "time": "14:45",
+      "venue": null,
+      "stage": {
+        "cs": "základní část, skupina A",
+        "en": "regular season, group A"
+      },
+      "round": 14,
+      "home": "HC Důl Kladno",
+      "away": "HC Dobřichovice",
+      "ours": "home",
+      "opponent": "HC Dobřichovice",
+      "score": [
+        16,
+        1
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+        }
+      ]
+    },
+    {
+      "slug": "2012-02-18-sk-cernosice-b",
+      "seasonId": "2011-12",
+      "date": "2012-02-18",
+      "dateNote": null,
+      "time": "18:00",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 1,
+      "home": "SK Černošice B",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "SK Černošice B",
+      "score": [
+        4,
+        2
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-02-24-tj-slavoj-obecnice",
+      "seasonId": "2011-12",
+      "date": "2012-02-24",
+      "dateNote": null,
+      "time": "19:45",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 2,
+      "home": "HC Důl Kladno",
+      "away": "TJ Slavoj Obecnice",
+      "ours": "home",
+      "opponent": "TJ Slavoj Obecnice",
+      "score": [
+        3,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-03-04-hc-spartak-zebrak",
+      "seasonId": "2011-12",
+      "date": "2012-03-04",
+      "dateNote": null,
+      "time": "17:00",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 3,
+      "home": "HC Spartak Žebrák",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Spartak Žebrák",
+      "score": [
+        4,
+        3
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-03-10-hc-cvockari-horovice",
+      "seasonId": "2011-12",
+      "date": "2012-03-10",
+      "dateNote": null,
+      "time": "14:00",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 4,
+      "home": "HC Důl Kladno",
+      "away": "HC Cvočkaři Hořovice",
+      "ours": "home",
+      "opponent": "HC Cvočkaři Hořovice",
+      "score": [
+        4,
+        5
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-03-18-sk-cernosice-b",
+      "seasonId": "2011-12",
+      "date": "2012-03-18",
+      "dateNote": null,
+      "time": "17:15",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 5,
+      "home": "HC Důl Kladno",
+      "away": "SK Černošice B",
+      "ours": "home",
+      "opponent": "SK Černošice B",
+      "score": [
+        0,
+        5
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": {
+        "cs": "kontumace",
+        "en": "forfeit"
+      },
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-03-24-tj-slavoj-obecnice",
+      "seasonId": "2011-12",
+      "date": "2012-03-24",
+      "dateNote": null,
+      "time": "18:00",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 6,
+      "home": "TJ Slavoj Obecnice",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "TJ Slavoj Obecnice",
+      "score": [
+        13,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-04-01-hc-spartak-zebrak",
+      "seasonId": "2011-12",
+      "date": "2012-04-01",
+      "dateNote": null,
+      "time": "17:00",
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 7,
+      "home": "HC Důl Kladno",
+      "away": "HC Spartak Žebrák",
+      "ours": "home",
+      "opponent": "HC Spartak Žebrák",
+      "score": [
+        8,
+        5
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    },
+    {
+      "slug": "2012-04-07-hc-cvockari-horovice",
+      "seasonId": "2011-12",
+      "date": "2012-04-07",
+      "dateNote": null,
+      "time": null,
+      "venue": null,
+      "stage": {
+        "cs": "finálová skupina",
+        "en": "final group"
+      },
+      "round": 8,
+      "home": "HC Cvočkaři Hořovice",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Cvočkaři Hořovice",
+      "score": [
+        6,
+        12
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "vysledky.com",
+          "labelEn": "vysledky.com",
+          "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Základní část – skupina A",
+        "en": "Regular season – group A"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "SK Velc Žilina",
+          "ours": false,
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 105,
+          "ga": 31,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice J",
+          "ours": false,
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 106,
+          "ga": 45,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 12,
+          "w": 8,
+          "d": 0,
+          "l": 4,
+          "gf": 79,
+          "ga": 43,
+          "pts": 16
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 12,
+          "w": 6,
+          "d": 1,
+          "l": 5,
+          "gf": 62,
+          "ga": 47,
+          "pts": 13
+        },
+        {
+          "rank": 5,
+          "team": "TJ Sokol Solopisky",
+          "ours": false,
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 73,
+          "ga": 50,
+          "pts": 12
+        },
+        {
+          "rank": 6,
+          "team": "HC Dobřichovice",
+          "ours": false,
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 33,
+          "ga": 135,
+          "pts": 2
+        },
+        {
+          "rank": 7,
+          "team": "HT Mníšek pod Brdy",
+          "ours": false,
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 35,
+          "ga": 142,
+          "pts": 2
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "vysledky.com",
+        "labelEn": "vysledky.com",
+        "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+      },
+      "note": null
+    },
+    {
+      "title": {
+        "cs": "Finálová skupina (včetně vzájemných zápasů ze základní části)",
+        "en": "Final group (incl. head-to-head games of the regular season)"
+      },
+      "final": true,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "TJ Slavoj Obecnice",
+          "ours": false,
+          "gp": 14,
+          "w": 8,
+          "d": 3,
+          "l": 3,
+          "gf": 64,
+          "ga": 49,
+          "pts": 19
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice B",
+          "ours": false,
+          "gp": 14,
+          "w": 8,
+          "d": 3,
+          "l": 3,
+          "gf": 66,
+          "ga": 37,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "SK Černošice J",
+          "ours": false,
+          "gp": 14,
+          "w": 8,
+          "d": 2,
+          "l": 4,
+          "gf": 79,
+          "ga": 62,
+          "pts": 18
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 3,
+          "l": 6,
+          "gf": 63,
+          "ga": 66,
+          "pts": 13
+        },
+        {
+          "rank": 5,
+          "team": "SK Velc Žilina",
+          "ours": false,
+          "gp": 14,
+          "w": 6,
+          "d": 1,
+          "l": 7,
+          "gf": 78,
+          "ga": 62,
+          "pts": 13
+        },
+        {
+          "rank": 6,
+          "team": "HC Cvočkaři Hořovice",
+          "ours": false,
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": 55,
+          "ga": 91,
+          "pts": 11
+        },
+        {
+          "rank": 7,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 14,
+          "w": 5,
+          "d": 0,
+          "l": 9,
+          "gf": 61,
+          "ga": 74,
+          "pts": 10
+        },
+        {
+          "rank": 8,
+          "team": "HC Spartak Žebrák",
+          "ours": false,
+          "gp": 14,
+          "w": 4,
+          "d": 1,
+          "l": 9,
+          "gf": 60,
+          "ga": 85,
+          "pts": 9
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "vysledky.com",
+        "labelEn": "vysledky.com",
+        "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+      },
+      "note": null
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "vysledky.com",
+      "labelEn": "vysledky.com",
+      "url": "https://vysledky.com/soutez2.php?id_soutez=4680"
+    },
+    {
+      "label": "vysledky.com",
+      "labelEn": "vysledky.com",
+      "url": "https://vysledky.com/soutez2.php?id_soutez=4753"
+    },
+    {
+      "label": "Wikipedie",
+      "labelEn": "Wikipedia (Czech)",
+      "url": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+    }
+  ]
+}
