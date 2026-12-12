@@ -10,7 +10,7 @@ const trail = crumbs ? [{ href: "/", label: t.nav.home }, ...crumbs] : null;
 <div class="dk-container dk-page-head">
   <div class="dk-page-head__text">
     {trail && (
-      <nav aria-label="Breadcrumb"><ol class="dk-crumbs">
+      <nav aria-label={t.site.breadcrumb}><ol class="dk-crumbs">
         {trail.map((c, i) => (i === trail.length - 1 ? <li aria-current="page">{c.label}</li> : <li><a href={c.href}>{c.label}</a></li>))}
       </ol></nav>
     )}

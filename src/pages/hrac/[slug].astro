@@ -45,7 +45,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
         <PlayerFace id={p.slug} number={latestNumber} width={200} height={250} color eager alt={p.photo ? undefined : P.numberAlt(latestNumber)} />
       </div>
       <div class="dk-phead__text">
-        <nav aria-label="Breadcrumb"><ol class="dk-crumbs dk-crumbs--band">
+        <nav aria-label={t.site.breadcrumb}><ol class="dk-crumbs dk-crumbs--band">
           <li><a href="/">{t.nav.home}</a></li><li><a href="/soupiska/">{t.roster.title}</a></li><li aria-current="page">{name}</li>
         </ol></nav>
         {latestNumber != null && <span class="dk-phead__num" aria-hidden="true">#{latestNumber}</span>}

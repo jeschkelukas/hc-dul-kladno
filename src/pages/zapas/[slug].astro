@@ -44,7 +44,7 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
 ---
 <BaseLayout title={title} description={description} type="article">
   <div class="dk-container">
-    <nav aria-label="Breadcrumb" class="dk-crumbs-wrap"><ol class="dk-crumbs">
+    <nav aria-label={t.site.breadcrumb} class="dk-crumbs-wrap"><ol class="dk-crumbs">
       <li><a href="/">{t.nav.home}</a></li><li><a href={`/zapasy/${season.id}/`}>{t.games.title} {season.label}</a></li><li aria-current="page">{game.home} – {game.away}</li>
     </ol></nav>
   </div>

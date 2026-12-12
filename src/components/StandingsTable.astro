@@ -13,7 +13,7 @@ const C = t.tables.cols, T = t.tables.colTitles;
 const title = caption ?? L(table.title);
 const ours = (team: string) => /Důl/.test(team);
 ---
-<div class="dk-standings">
+<div class:list={["dk-standings", { "dk-standings--compact": compact }]}>
   <div class="dk-table-wrap">
     {table.rows ? (
       <table class="dk-table">
@@ -59,4 +59,6 @@ const ours = (team: string) => /Důl/.test(team);
   .dk-team { font-weight: 600; text-align: left; white-space: nowrap; }
   .dk-table th.dk-team { background: var(--surface-raised); color: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; border-top: 1px solid var(--line); }
   .dk-table tr.dk-ours th.dk-team { background: var(--row-ours); color: var(--on-accent); font-weight: 800; }
+  .dk-standings--compact :global(.dk-table td), .dk-standings--compact :global(.dk-table th) { padding-inline: 6px; }
+  .dk-standings--compact .dk-team { white-space: normal; min-width: 0; }
 </style>

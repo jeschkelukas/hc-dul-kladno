@@ -16,6 +16,7 @@ export const en: Dict = {
     newTab: "(opens in a new tab)",
     homeSuffix: "home page",
     mainNav: "Main navigation",
+    breadcrumb: "Breadcrumb",
     mobileNav: "Main navigation (mobile)",
     menu: "Menu",
     close: "Close",

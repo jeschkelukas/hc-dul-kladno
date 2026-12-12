@@ -21,7 +21,7 @@ const newer = all[i - 1], older = all[i + 1];
 ---
 <BaseLayout title={entry.data.title} description={entry.body?.slice(0, 160).replace(/\s+/g, " ")} type="article" translated={false}>
   <article class="dk-container dk-article">
-    <nav aria-label="Breadcrumb"><ol class="dk-crumbs">
+    <nav aria-label={t.site.breadcrumb}><ol class="dk-crumbs">
       <li><a href="/">{t.nav.home}</a></li><li><a href="/aktuality/">{N.title}</a></li><li><a href={`/aktuality/${entry.data.topic}/`}>{N.topics[entry.data.topic]}</a></li>
     </ol></nav>
     <header class="dk-article__head">

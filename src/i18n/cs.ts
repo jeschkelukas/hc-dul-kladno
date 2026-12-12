@@ -16,6 +16,7 @@ export const cs = {
     newTab: "(otevře se v novém panelu)",
     homeSuffix: "úvodní stránka",
     mainNav: "Hlavní navigace",
+    breadcrumb: "Drobečková navigace",
     mobileNav: "Hlavní navigace (mobil)",
     menu: "Menu",
     close: "Zavřít",
