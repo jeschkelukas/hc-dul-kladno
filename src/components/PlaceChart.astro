@@ -52,3 +52,7 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
   .dot--gold { fill: var(--accent); }
   .val { fill: var(--ink); font-size: 12px; font-weight: 900; }
 </style>
+<script>
+  // On narrow screens the chart scrolls sideways: start at the newest seasons (on the right).
+  document.querySelectorAll<HTMLElement>(".dk-chart__scroll").forEach((el) => { el.scrollLeft = el.scrollWidth; });
+</script>

@@ -43,7 +43,7 @@ a { color: var(--link); text-underline-offset: 3px; }
 .dk-bar::before { content: ""; width: 22px; height: 14px; flex: none; background: var(--accent); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
 .dk-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 280px)), 1fr)); }
 @media (min-width: 720px) { .dk-grid { gap: var(--space-5); } }
-.dk-cols { display: grid; gap: var(--space-6); }
+.dk-cols { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) { .dk-cols { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
 .dk-lead { font-size: 18px; line-height: 28px; color: var(--ink-muted); max-width: 70ch; margin: 0; }
 .dk-muted { color: var(--ink-muted); }
