@@ -1,36 +1,13 @@
 // @ts-check
-// npm run phm:update — current-season PHM Cup stats of HC Lány players who also play in the PHM Cup
-// (Prague amateur league; stats served by the HMS/Wootera public API behind phmcup.cz embeds).
-//
-// Config: data/players/phm.json (competition, API base, confirmed player mapping slug → PHM player ids).
-// Output: data/players/external.json — only the rows of the current PHM season of mapped players are
-// (re)written: one row per team × division × stage (regular season, play-off, other phases such as
-// "Pohár naděje"). Other rows are never touched; honours already present on a rewritten row are kept.
-// Idempotent: the file is written only when a row actually changed.
-//
-// CI safety: every request times out after `timeoutMs` (15 s); any network/data problem prints a warning
-// and exits 0 without writing. The script runs at most once per `minIntervalHours` (20 h) — the last
-// successful run is kept in data/players/phm-state.json; `--force` bypasses the check.
-// `--dry-run` prints what would change without writing anything. PHM_API_BASE overrides the API base URL.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { errorMessage } from "../gamestats/util.mjs";
-import { isMain } from "../lib/is-main.mjs";
+// PHM Cup (Prague amateur league): a player's season rows from the public HMS/Wootera API behind the
+// phmcup.cz embeds. Taken over from hc-lany-web scripts/phm/update.mjs (the same API, the same rules);
+// the run lives in update.mjs.
+import { mergeOwnedSeasonRows } from "../lib/external-rows.mjs";
 
-/** @typedef {string | number} PhmId GUIDs as the API returns them */
+/** @import { ExternalEntry } from "../lib/external-rows.mjs" */
 
 /**
- * A confirmed HC Lány player in data/players/phm.json.
- * @typedef {object} PhmPlayer
- * @property {string} slug
- * @property {string} name
- * @property {PhmId[]} [phmPlayerIds]
- * @property {string[]} [phmNames] other spellings PHM uses for the same person
- * @property {boolean} [watch]
- */
-
-/**
- * data/players/phm.json (only the fields the updater reads).
+ * The PHM part of data/players/careers-sources.json.
  * @typedef {object} PhmConfig
  * @property {string} apiBase
  * @property {string} embedBase
@@ -38,9 +15,14 @@ import { isMain } from "../lib/is-main.mjs";
  * @property {PhmId[]} competitionIds
  * @property {PhmId | null} [currentSeasonId] pins a season instead of picking the current one
  * @property {number} [timeoutMs]
- * @property {number} [minIntervalHours]
- * @property {PhmPlayer[]} [players]
+ * @property {{ slug: string, name: string, phmPlayerIds: PhmId[] }[]} players
  */
+
+const UA = "hc-dul-kladno careers update (+https://hcdulkladno.cz)";
+/** @param {number} n */
+const round2 = (n) => Math.round(n * 100) / 100;
+
+/** @typedef {string | number} PhmId GUIDs as the API returns them */
 
 /**
  * One line of the playersStats / goaliesStats API (skaters fill GP G A P PIM, goalies GP GA Svs PIM).
@@ -80,7 +62,7 @@ import { isMain } from "../lib/is-main.mjs";
  */
 
 /**
- * A row of data/players/external.json written by this script.
+ * A row written from the PHM stats tables.
  * @typedef {object} PhmRow
  * @property {string} season "2026/27"
  * @property {string} club
@@ -95,32 +77,7 @@ import { isMain } from "../lib/is-main.mjs";
  * @property {string[]} sources
  */
 
-/**
- * Any row of data/players/external.json (rows from other sources carry more or fewer fields).
- * @typedef {{ season?: string, club?: string, league?: unknown, sources?: string[], honours?: unknown } & Record<string, unknown>} ExternalEntry
- */
 
-/** @typedef {{ name?: string, entries?: ExternalEntry[], sources?: string[] } & Record<string, unknown>} ExternalPerson */
-
-const ROOT = new URL("../../", import.meta.url).pathname;
-const CONFIG = join(ROOT, "data/players/phm.json");
-const EXTERNAL = join(ROOT, "data/players/external.json");
-const STATE = join(ROOT, "data/players/phm-state.json");
-const UA = "hc-lany-web phm update";
-
-/**
- * @template T
- * @param {string} f
- * @param {T} fallback
- * @returns {T}
- */
-const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : fallback);
-/** @returns {PhmConfig | null} */
-const readConfig = () => readJson(CONFIG, null);
-/** @param {string} f @param {unknown} v */
-const writeJson = (f, v) => writeFileSync(f, `${JSON.stringify(v, null, 2)}\n`);
-/** @param {number} n */
-const round2 = (n) => Math.round(n * 100) / 100;
 /** @param {string | null | undefined} s */
 export const norm = (s) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -181,9 +138,9 @@ export const embedUrl = (cfg, kind, competitionId, seasonId, groupId, phaseId) =
 /** @typedef {{ gp: number, ga: number, svs: number, pim: number }} GoalieTotals */
 
 /**
- * Builds external.json rows from per-phase stats.
+ * Builds career rows from per-phase stats.
  * phases: [{ competitionId, competitionName, seasonId, seasonName, groupId, groupName, phaseId, phaseName, players: [...], goalies: [...] }]
- * ids: Set of PHM PlayerIds of one HC Lány player. Returns rows sorted by stage.
+ * ids: Set of PHM PlayerIds of one player. Returns rows sorted by stage.
  * @param {{ embedBase: string }} cfg
  * @param {PhmPhase[]} phases
  * @param {Set<PhmId>} ids
@@ -244,7 +201,7 @@ export const buildRows = (cfg, phases, ids) => {
 // Rows this script owns: PHM rows sourced from the stats tables. Rows counted by hand from game reports
 // (sources point to /embed/games or /embed/game) are left alone.
 /** @param {ExternalEntry} e @param {{ competitionName?: string }} cfg */
-const isPhmRow = (e, cfg) =>
+export const isPhmRow = (e, cfg) =>
   typeof e.league === "string" && e.league.startsWith(cfg.competitionName ?? "PHM Cup") &&
   (e.sources ?? []).some((u) => /\/embed\/(players|goalies)_stats\?/.test(u)) &&
   !(e.sources ?? []).some((u) => /\/embed\/games?\?/.test(u));
@@ -258,20 +215,7 @@ const isPhmRow = (e, cfg) =>
  * @param {PhmRow[]} rows
  * @returns {ExternalEntry[]}
  */
-export const mergeSeasonRows = (cfg, entries, season, rows) => {
-  if (!rows.length) return entries;
-  const old = entries.filter((e) => e.season === season && isPhmRow(e, cfg));
-  const withHonours = rows.map((r) => {
-    const prev = old.find((e) => e.club === r.club && e.league === r.league);
-    return prev?.honours ? { ...r, honours: prev.honours } : r;
-  });
-  const firstOld = entries.findIndex((e) => e.season === season && isPhmRow(e, cfg));
-  const rest = entries.filter((e) => !(e.season === season && isPhmRow(e, cfg)));
-  // where the old rows were; otherwise after the last row of the same or an earlier season
-  let at = firstOld >= 0 ? firstOld : rest.findIndex((e) => String(e.season) > season);
-  if (at < 0) at = rest.length;
-  return [...rest.slice(0, at), ...withHonours, ...rest.slice(at)];
-};
+export const mergeSeasonRows = (cfg, entries, season, rows) => mergeOwnedSeasonRows(entries, season, rows, (e) => isPhmRow(e, cfg));
 
 /**
  * The parsed JSON body; its shape is checked by the caller.
@@ -323,78 +267,3 @@ export const fetchSeasonPhases = async (cfg, competition, season) => {
   }
   return phases;
 };
-
-const main = async () => {
-  const args = new Set(process.argv.slice(2));
-  const force = args.has("--force");
-  const dryRun = args.has("--dry-run");
-  const cfg = readConfig();
-  if (!cfg) { console.warn("phm: data/players/phm.json missing, nothing to do"); return; }
-  if (process.env.PHM_API_BASE) cfg.apiBase = process.env.PHM_API_BASE; // testing / mirror override
-  /** @type {{ lastSuccess?: string }} */
-  const state = readJson(STATE, {});
-  const minMs = (cfg.minIntervalHours ?? 20) * 3_600_000;
-  if (!force && state.lastSuccess && Date.now() - Date.parse(state.lastSuccess) < minMs) {
-    console.log(`phm: last successful run ${state.lastSuccess} is less than ${cfg.minIntervalHours ?? 20} h ago, skipping (use --force)`);
-    return;
-  }
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
-  const players = (cfg.players ?? []).filter((p) => p.watch !== false && p.phmPlayerIds?.length);
-
-  const info = await fetchJson(cfg, `/competitionInfo?competitionIds=${cfg.competitionIds.join(",")}`);
-  const list = typeof info === "object" && info !== null && "Competitions" in info ? info.Competitions : undefined;
-  if (!Array.isArray(list) || !list.length) throw new Error("competitionInfo returned no competitions");
-  /** @type {PhmApiCompetition[]} */
-  const competitions = list;
-
-  /** @type {PhmPhase[]} */
-  const phases = [];
-  /** @type {string[]} */
-  const seasonsDone = [];
-  for (const c of competitions) {
-    const pinned = cfg.currentSeasonId ? c.Seasons.find((s) => s.seasonId === cfg.currentSeasonId) : null;
-    const season = pinned ?? pickCurrentSeason(c.Seasons ?? [], today);
-    if (!season) { console.warn(`phm: no current season found for ${c.name}`); continue; }
-    phases.push(...(await fetchSeasonPhases(cfg, c, season)));
-    seasonsDone.push(`${c.name} ${seasonLabel(season.name)}`);
-  }
-  if (!phases.length) throw new Error("no phases fetched");
-  const totalRows = phases.reduce((n, p) => n + p.players.length, 0);
-  if (totalRows === 0) { console.warn(`phm: ${seasonsDone.join(", ")} has no player stats yet, nothing to update`); }
-
-  /** @type {Record<string, ExternalPerson>} */
-  const external = readJson(EXTERNAL, {});
-  let changed = 0;
-  const knownIds = new Set(players.flatMap((p) => p.phmPlayerIds));
-  for (const pl of players) {
-    const ids = new Set(pl.phmPlayerIds);
-    // PHM sometimes creates a second record for the same person — report same-name records we do not map.
-    const names = new Set([pl.name, ...(pl.phmNames ?? [])].map(norm));
-    for (const ph of phases) for (const p of [...ph.players, ...ph.goalies]) {
-      if (!knownIds.has(p.PlayerId) && names.has(norm(`${p.FirstName} ${p.LastName}`))) console.log(`phm: note — unmapped PHM record "${p.FirstName} ${p.LastName}" (${p.Team}, id ${p.PlayerId}) has the name of ${pl.slug}; add the id to phm.json if it is the same player`);
-    }
-    const rows = buildRows(cfg, phases, ids);
-    if (!rows.length) continue;
-    const bySeason = Map.groupBy(rows, (r) => r.season);
-    /** @type {ExternalPerson} */
-    const person = external[pl.slug] ?? { name: pl.name, entries: [], sources: [] };
-    let entries = person.entries ?? [];
-    for (const [season, seasonRows] of bySeason) entries = mergeSeasonRows(cfg, entries, season, seasonRows);
-    if (JSON.stringify(entries) === JSON.stringify(person.entries ?? [])) continue;
-    const sources = [...(person.sources ?? [])];
-    for (const e of entries) for (const u of e.sources ?? []) if (!sources.includes(u)) sources.push(u);
-    external[pl.slug] = { ...person, entries, sources, checkedAt: today };
-    changed++;
-    console.log(`phm: ${pl.slug} — ${rows.map((r) => `${r.season} ${r.club} (${r.league}) ${r.gp} GP ${r.g ?? "-"}+${r.a ?? "-"}`).join("; ")}`);
-  }
-
-  if (dryRun) { console.log(`phm: dry run, ${changed} player(s) would change`); return; }
-  if (changed) { writeJson(EXTERNAL, external); console.log(`phm: updated ${changed} player(s) in data/players/external.json (${seasonsDone.join(", ")})`); }
-  else console.log(`phm: no changes (${seasonsDone.join(", ")})`);
-  writeJson(STATE, { lastSuccess: new Date().toISOString(), seasons: seasonsDone, playersChanged: changed });
-};
-
-if (isMain(import.meta.url)) {
-  process.on("unhandledRejection", (e) => { console.warn(`phm: warning — ${errorMessage(e)}`); process.exit(0); });
-  main().catch((e) => { console.warn(`phm: warning — update skipped: ${errorMessage(e)}`); process.exitCode = 0; });
-}

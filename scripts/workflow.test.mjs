@@ -1,6 +1,6 @@
 // @ts-check
-// The "Update data" workflow runs these scripts on bare Node 22 before (or without) `npm ci`
-// (.github/workflows/update.yml), so nothing they import, directly or through other modules, may
+// The "Careers refresh" workflow runs this script on bare Node without `npm ci`
+// (.github/workflows/careers.yml), so nothing it imports, directly or through other modules, may
 // come from node_modules: only Node built-ins (node:…) and the repository's own files.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
-const ENTRIES = ["gate.mjs", "media/due.mjs", "media/update.mjs", "phm/update.mjs", "data-changed.mjs"];
+const ENTRIES = ["careers/update.mjs"];
 
 /** Static and dynamic import specifiers of a module (type-only JSDoc imports are comments and do not count). */
 const importsOf = (/** @type {string} */ file) => {
@@ -34,13 +34,12 @@ const packagesFrom = (/** @type {string} */ entry) => {
   return [...packages];
 };
 
-describe("scripts the data workflow runs without npm ci", () => {
+describe("scripts the careers workflow runs without npm ci", () => {
   it.each(ENTRIES)("%s imports only Node built-ins and repository files", (entry) => {
     expect(packagesFrom(entry).filter((p) => !p.startsWith("node:"))).toEqual([]);
   });
 
   it("would notice a package import", () => {
-    expect(packagesFrom("gamestats/images.mjs")).toContain("sharp");
-    expect(packagesFrom("update.mjs")).toContain("sharp");
+    expect(packagesFrom("import/photos.mjs")).toContain("sharp");
   });
 });

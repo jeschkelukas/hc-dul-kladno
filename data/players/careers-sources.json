@@ -1,0 +1,80 @@
+{
+  "_comment": "Sources of the daily careers refresh (scripts/careers/update.mjs, npm run careers:update). Only the current season's rows that come from these sources are rewritten in data/players/careers.json; older seasons and rows from other sources are never touched, and numbers within a season never go down (scripts/lib/external-rows.mjs). Players are listed only when their identity is confirmed (research/careers, notes/DECISIONS.md). The PHM and RHML settings and ids are the ones hc-lany-web uses for the same players.",
+  "timeoutMs": 15000,
+  "minIntervalHours": 20,
+  "currentSeason": null,
+  "hclany": {
+    "snapshotUrl": "https://hclany.cz/data/snapshot.json",
+    "team": "HC Lány",
+    "statsPage": "https://hclany.cz/statistiky/",
+    "players": [
+      {
+        "slug": "marek-hoffmann",
+        "gamestatsId": "1a18e2fbe066719930788"
+      },
+      {
+        "slug": "lukas-jeschke",
+        "gamestatsId": "1a18e329c0a2202977231"
+      },
+      {
+        "slug": "jaroslav-stechmiler",
+        "gamestatsId": "1a18e44a97742ece74c5a"
+      },
+      {
+        "slug": "petr-ungrman",
+        "gamestatsId": "1a18e463366064b8b9938"
+      },
+      {
+        "slug": "radek-pokorny",
+        "gamestatsId": "1a18e3e611103f3e7de14"
+      },
+      {
+        "slug": "ivan-hauf",
+        "gamestatsId": "1a18e2da1cda414b97eac"
+      },
+      {
+        "slug": "jan-braun",
+        "gamestatsId": "1a18e27fa238ac460294d"
+      }
+    ]
+  },
+  "phm": {
+    "apiBase": "https://api.prod.hms.wootera.net/public",
+    "embedBase": "https://prod.hms.wootera.net/embed",
+    "competitionName": "PHM Cup",
+    "competitionIds": [
+      "C7C0BB15-5D29-415D-851E-5D777C6CC621"
+    ],
+    "currentSeasonId": null,
+    "players": [
+      {
+        "slug": "lukas-jeschke",
+        "name": "Lukáš Jeschke",
+        "phmPlayerIds": [
+          "1764FEDE-E942-4F1D-8298-044E1E83E1C5"
+        ]
+      },
+      {
+        "slug": "radek-pokorny",
+        "name": "Radek Pokorný",
+        "phmPlayerIds": [
+          "93A56E30-D06F-47FE-8FFE-F79E36A9F814"
+        ]
+      }
+    ]
+  },
+  "rhml": {
+    "site": "https://rhml.cz",
+    "apiBase": "https://rhml.cz/wp-json/sportspress/v2",
+    "leagues": {
+      "5": "RHML – Regionální hokejová mělnická liga"
+    },
+    "players": [
+      {
+        "slug": "vaclav-chysky",
+        "name": "Václav Chýský",
+        "rhmlId": 1831
+      }
+    ]
+  }
+}

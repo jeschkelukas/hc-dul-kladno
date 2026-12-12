@@ -1,13 +1,7 @@
-# Cloudflare Pages project for the website (static Astro build + Pages Functions in functions/).
-# Nothing here needs an account to run locally: `npm run build && npm run cf:dev` serves dist/ with
-# the functions on http://localhost:8788. Deployed through the Cloudflare Pages Git integration
-# (docs/architecture.md "Hosting"): build command `npm run build`, output directory `dist`. Data come from git
-# (committed by the GitHub Actions workflow "Update data"); there is no cron worker and no KV.
-name = "hc-lany"
+# Cloudflare Pages project for the website (static Astro build, no functions). Nothing here needs an
+# account to run locally: `npm run build && npm run cf:dev` serves dist/ on http://localhost:8788 with
+# the _headers and _redirects rules. Deployed through the Cloudflare Pages Git integration
+# (docs/architecture.md "Hosting"): build command `npm run build`, output directory `dist`.
+name = "hc-dul-kladno"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
-
-[vars]
-# The public GameStats league the live endpoint reads.
-GAMESTATS_URL = "https://mini.gamestats.cz/i/bnb-cup"
-

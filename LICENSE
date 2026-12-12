@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 HC Lány website contributors
+Copyright (c) 2026 HC Důl Kladno website contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,8 +23,9 @@ SOFTWARE.
 ---
 
 The MIT license above covers the source code only. The content of this
-repository – texts, photographs, the club logo, documents and club data in
-src/content/, src/assets/, data/, public/dokumenty/ and design-system/assets/ –
-is © Hokejový klub Lány, z.s., all rights reserved. Player photos and team
-logos taken from GameStats belong to their respective owners. Contact the club
-(hclany@seznam.cz) before reusing any of it.
+repository – texts, match reports, photographs, the club crest and club data in
+src/content/, src/assets/, data/ and public/ – belongs to HC Důl Kladno and the
+authors of the reports and photos, all rights reserved. Texts and photos quoted
+from other sources (Facebook, Kladenský deník, vysledky.com, hclany.cz) belong
+to their respective owners. Ask through the club's Facebook page
+(https://www.facebook.com/profile.php?id=100043525062194) before reusing any of it.

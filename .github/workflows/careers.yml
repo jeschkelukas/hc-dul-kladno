@@ -1,0 +1,41 @@
+name: Careers refresh
+
+# Once a day: the current season of former players who still play (HC Lány, PHM Cup, RHML), from
+# public sources only – no login, no secrets (scripts/careers/update.mjs). Only
+# data/players/careers.json can change; a commit is made only when a row actually changed, and a data
+# commit to main is built and deployed by Cloudflare Pages (Git integration).
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: careers
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      # Plain Node, no npm ci needed (scripts/workflow.test.mjs keeps it that way). A source that
+      # cannot be read only warns and nothing is written.
+      - run: node scripts/careers/update.mjs --force
+      - name: Commit real changes
+        run: |
+          if git diff --quiet -- data/players/careers.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/players/careers.json
+          git commit -m "chore(data): refresh careers of former players"
+          git push

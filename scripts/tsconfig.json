@@ -1,8 +1,8 @@
 {
-  // Node scripts stay plain .mjs with JSDoc types (docs/architecture.md → "TypeScript"): the data
-  // workflow runs them on bare Node 22 before `npm ci`, so they cannot depend on a TypeScript loader.
-  // scripts/migrate/ and the migration's archive tools are one-off code and are not checked. The unit
-  // tests of the scripts (*.test.mjs, vitest) are JavaScript too and are checked here with them.
+  // Node scripts stay plain .mjs with JSDoc types (docs/architecture.md → "TypeScript"): the careers
+  // workflow runs its script on bare Node without `npm ci`, so they cannot depend on a TypeScript
+  // loader. The one-off import (scripts/import/), which ran once against the research files, is not
+  // checked. The unit tests of the scripts (*.test.mjs, vitest) are JavaScript too.
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["ES2024"],
@@ -19,22 +19,14 @@
     "skipLibCheck": true
   },
   "include": [
-    "gamestats/**/*.mjs",
-    "media/**/*.mjs",
-    "phm/**/*.mjs",
-    "bench/*.mjs",
-    "update.mjs",
-    "gate.mjs",
-    "data-changed.mjs",
+    "careers/**/*.mjs",
     "lib/**/*.mjs",
     "*.test.mjs",
     "sitemap.mjs",
-    "news-duplicates.mjs",
     "check-links.mjs",
     "a11y.mjs",
-    "players.mjs",
     "i18n-routes.mjs",
     "tokens.mjs",
-    "../src/lib/*.mjs"
+    "brand.mjs"
   ]
 }

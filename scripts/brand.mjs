@@ -10,6 +10,7 @@ const inner = mark.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "")
 /** Crest at (x, y) with width w; `ring` draws the light outline. */
 const crest = (x = 0, y = 0, w = 232, ring = false) =>
   `<g transform="translate(${x} ${y}) scale(${w / 232})">${inner}${ring ? '<rect x="0" y="0" width="232" height="214" fill="none" stroke="#B9B4AA" stroke-width="6"/>' : ""}</g>`;
+/** @param {number} w @param {number} h @param {string} body */
 const svg = (w, h, body, bg = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bg}${body}</svg>`;
 
 // favicon.svg: the crest on a transparent square (light tab bars), outlined for dark ones.

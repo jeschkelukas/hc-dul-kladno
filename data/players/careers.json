@@ -130,7 +130,8 @@
         "a": 7,
         "pts": 13,
         "pim": 1.75,
-        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2"
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2",
+        "inProgress": true
       },
       {
         "season": "2026/27",
@@ -776,7 +777,8 @@
         "a": 3,
         "pts": 7,
         "pim": 0,
-        "source": "https://rhml.cz/player/chysky-vaclav/"
+        "source": "https://rhml.cz/player/chysky-vaclav/",
+        "inProgress": true
       },
       {
         "season": "2025/26",
@@ -997,7 +999,8 @@
         "a": 0,
         "pts": 0,
         "pim": 0,
-        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=81E70590-869B-11F1-BDD5-8958B510B6A2&phaseId=BE6BEC00-869C-11F1-BDD5-8958B510B6A2"
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=81E70590-869B-11F1-BDD5-8958B510B6A2&phaseId=BE6BEC00-869C-11F1-BDD5-8958B510B6A2",
+        "inProgress": true
       },
       {
         "season": "2025/26",

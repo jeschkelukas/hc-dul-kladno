@@ -1,29 +1,17 @@
 name: CI
 
 # Type check, unit tests with coverage thresholds, the full build and an axe accessibility check of the
-# built pages for every code change. The data commits of the "Update data" workflow (every 15 minutes,
-# `chore(data): …`) touch only the paths below and are built by Cloudflare Pages anyway, so they do not
-# start this workflow.
+# built pages for every code change. The daily commits of the "Careers refresh" workflow
+# (`chore(data): …`) touch only data/players/careers.json and are built by Cloudflare Pages anyway, so
+# they do not start this workflow.
 on:
   push:
     branches: [main]
     paths-ignore:
-      - "data/gamestats/**"
-      - "data/players/**"
-      - "data/gallery/**"
-      - "src/assets/gamestats/**"
-      - "src/assets/gallery/external/**"
-      - "src/content/news/**"
-      - "src/content/news-en/**"
+      - "data/players/careers.json"
   pull_request:
     paths-ignore:
-      - "data/gamestats/**"
-      - "data/players/**"
-      - "data/gallery/**"
-      - "src/assets/gamestats/**"
-      - "src/assets/gallery/external/**"
-      - "src/content/news/**"
-      - "src/content/news-en/**"
+      - "data/players/careers.json"
 
 permissions:
   contents: read
