@@ -16,6 +16,7 @@ const ITEMS: NavItem[] = [
 ];
 export const nav = () => ITEMS.map((i) => ({ ...i, label: dict().nav[i.key] }));
 
-/** Cloudflare Web Analytics beacon token. Empty = no beacon (the owner adds it after creating the
- *  site in the Cloudflare dashboard; it can also come from the build env CF_BEACON_TOKEN). */
-export const CF_BEACON_TOKEN: string = import.meta.env.CF_BEACON_TOKEN ?? "";
+/** Public Cloudflare Web Analytics beacon token (site "hc-dul-kladno.pages.dev" in the Cloudflare
+ *  dashboard; it counts every hostname the page is served on). The build env CF_BEACON_TOKEN overrides it;
+ *  an empty value disables the beacon. */
+export const CF_BEACON_TOKEN: string = import.meta.env.CF_BEACON_TOKEN ?? "48ed6d881eec474487cb9bc423db3ed2";
