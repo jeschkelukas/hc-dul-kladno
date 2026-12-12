@@ -1,188 +1,92 @@
 ---
-// Club page: history (full text of the club's own chronicle) with old team photos (the former
-// gallery album "Trocha historie", src/lib/gallery.ts), documents, minutes of meetings,
-// partners and links. Contact and committee have their own page (/kontakt/). Data comes from data/club/ (migrated from the old website).
+// Klub: people, colours and crest, competition, venues, partner, the old website and links.
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
+import Crest from "../../components/Crest.astro";
+import PlayerFace from "../../components/PlayerFace.astro";
 import Icon from "../../components/Icon.astro";
-import PhotoGrid from "../../components/PhotoGrid.astro";
-import { historyAlbum, HISTORY_ANCHOR } from "../../lib/gallery";
-import { marked } from "../../lib/markdown";
-import { documents, links, minutes, partners } from "../../lib/club";
-import { decimal, formatDateLong } from "../../lib/format";
-import { useI18n, tx } from "../../i18n";
-import docsEn from "../../../data/club/documents.en.json";
-
+import action from "../../assets/site/action-obecnice.jpg";
+import { club, L } from "../../lib/data";
+import { asset } from "../../lib/images";
+import { useI18n } from "../../i18n";
 const { t, locale } = useI18n();
-const C = t.club;
-// English page: data/club/historie.en.md, document titles and committee roles from the *.en.json maps.
-const historyFiles = import.meta.glob<string>("../../../data/club/historie*.md", { eager: true, query: "?raw", import: "default" });
-const historyRaw = (locale === "en" ? historyFiles["../../../data/club/historie.en.md"] : undefined) ?? historyFiles["../../../data/club/historie.md"] ?? "";
-const EN_DOCS: Record<string, string> = locale === "en" ? docsEn : {};
-const docT = (s: string | null | undefined) => (s ? EN_DOCS[s] ?? s : s);
-// "## Heading" splits the chronicle into decades; the text before the first heading is the founding.
-const [founding, ...rest] = historyRaw.split(/^## /m);
-const footnote = /\n\s*((?:Čerpáno z|Compiled from)[^\n]*)\s*$/;
-const decades = rest.map((chunk, i) => {
-  const [title, ...body] = chunk.split("\n");
-  let text = body.join("\n").trim();
-  const note = i === rest.length - 1 ? footnote.exec(text)?.[1] : undefined;
-  if (note) text = text.replace(footnote, "").trim();
-  return { id: `historie-${i + 1}`, title: (title ?? "").trim(), text, note };
-});
-const historyNote = decades.at(-1)?.note;
-
-const sizeOf = (bytes: number) => (bytes >= 1_048_576 ? `${decimal(bytes / 1_048_576, 1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} kB`);
-const extOf = (file: string) => file.split(".").pop()?.toUpperCase() ?? "";
-const docGroups = [...new Set(documents.map((d) => d.group ?? C.clubDocs))].map((g) => ({ label: docT(g), items: documents.filter((d) => (d.group ?? C.clubDocs) === g) }));
-const minutesByYear = [...new Set(minutes.map((m) => m.date?.slice(0, 4) ?? C.noDate))].sort().reverse()
-  .map((y) => ({ year: y, items: minutes.filter((m) => (m.date?.slice(0, 4) ?? C.noDate) === y).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")) }));
-const toc = [
-  { id: "historie", label: C.history },
-  ...(historyAlbum ? [{ id: HISTORY_ANCHOR, label: C.historyPhotosShort }] : []),
-  ...(documents.length ? [{ id: "dokumenty", label: C.documents }] : []),
-  ...(minutes.length ? [{ id: "zapisy", label: C.minutes }] : []),
-  { id: "partneri", label: C.partners },
-  ...(links.length ? [{ id: "odkazy", label: C.links }] : []),
-];
+const K = t.club;
+const en = locale === "en";
 ---
-<BaseLayout title={C.title} description={C.description}>
-  <div class="hl-container club">
-    <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">{C.eyebrow}</span><h1 class="hl-h1">{C.title}</h1></div>
-    </div>
-    <nav class="hl-chips" aria-label={C.toc}>{toc.map((x) => <a class="hl-chip" href={`#${x.id}`}>{x.label}</a>)}<a class="hl-chip" href="/kontakt/">{t.nav.kontakt}<Icon name="arrow" size={16} /></a><a class="hl-chip" href="/sezony/">{t.nav.sezony}<Icon name="arrow" size={16} /></a></nav>
-
-    <section id="historie" class="part" aria-labelledby="h-historie">
-      <h2 class="hl-h2" id="h-historie">{C.history}</h2>
-      <div class="history">
-        <ol class="decades" aria-label={C.decades}>
-          <li><a href="#historie-zalozeni"><span class="yr">1934</span> {C.founding}</a></li>
-          {decades.map((d) => <li><a href={`#${d.id}`}>{d.title}</a></li>)}
-        </ol>
-        <div class="hl-prose chronicle">
-          <div id="historie-zalozeni" class="decade" set:html={marked(founding)} />
-          {decades.map((d) => (
-            <div class="decade" id={d.id}>
-              <h3>{d.title}</h3>
-              <Fragment set:html={marked(d.text)} />
+<BaseLayout title={K.title} description={K.lead}>
+  <PageHead title={K.title} lead={K.lead} crumbs={[{ label: K.title }]} />
+  <div class="dk-container">
+    <section aria-labelledby="people-h">
+      <h2 class="dk-h2 dk-bar" id="people-h">{K.people}</h2>
+      <ul class="dk-grid dk-plain" style="--min: 280px">
+        {club.people.map((p) => (
+          <li class="dk-person dk-face-host">
+            {p.player ? <PlayerFace id={p.player} width={72} height={90} /> : p.photo ? <span class="dk-face" style="width:72px;height:90px"><Image src={asset(p.photo)} alt="" width={144} /></span> : <span class="dk-numtile" style="width:72px;height:90px" aria-hidden="true"><span>?</span></span>}
+            <div>
+              <h3 class="dk-person__name">{p.player ? <a href={`/hrac/${p.player}/`}>{p.name}</a> : p.name}</h3>
+              {p.nickname && <span class="dk-muted">„{p.nickname}“</span>}
+              <p class="dk-person__role">{en ? p.roleEn : p.role}</p>
+              {p.note && <p class="dk-small dk-muted">{en ? p.noteEn : p.note}</p>}
             </div>
-          ))}
-          {historyNote && <p class="hl-table-note">{historyNote}.</p>}
-          <a class="hl-btn hl-btn--secondary past" href="/sezony/">{C.pastLink}<Icon name="arrow" /></a>
-        </div>
-      </div>
-    </section>
-
-    {historyAlbum && (
-      <section id={HISTORY_ANCHOR} class="part" aria-labelledby={`h-${HISTORY_ANCHOR}`}>
-        <h2 class="hl-h2" id={`h-${HISTORY_ANCHOR}`}>{C.historyPhotos}</h2>
-        <p class="hl-muted history-photos__text">{C.historyPhotosText}</p>
-        <PhotoGrid images={historyAlbum.images} title={C.historyPhotos} eager={0} />
-      </section>
-    )}
-
-    {documents.length > 0 && (
-      <section id="dokumenty" class="part" aria-labelledby="h-dokumenty">
-        <h2 class="hl-h2" id="h-dokumenty">{C.documents}</h2>
-        {docGroups.map((g) => (
-          <div class="docs">
-            {docGroups.length > 1 && <h3 class="hl-h3">{g.label}</h3>}
-            <ul class="doc-list">
-              {g.items.map((d) => (
-                <li><a class="doc" href={d.file} download>
-                  <Icon name="file" size={22} />
-                  <span class="doc__title">{docT(d.title)}{d.note && <span class="hl-muted"> · {docT(d.note)}</span>}{C.inCzech && <span class="hl-muted"> {C.inCzech}</span>}</span>
-                  <span class="hl-muted doc__meta">{extOf(d.file)}, {sizeOf(d.bytes)}</span>
-                </a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-    )}
-
-    {minutes.length > 0 && (
-      <section id="zapisy" class="part" aria-labelledby="h-zapisy">
-        <h2 class="hl-h2" id="h-zapisy">{C.minutes}</h2>
-        {minutesByYear.map((y) => (
-          <div class="docs">
-            <h3 class="hl-h3">{y.year}</h3>
-            <ul class="doc-list">
-              {y.items.map((m) => (
-                <li>
-                  {m.withheld ? (
-                    <div class="doc doc--withheld"><Icon name="file" size={22} /><span class="doc__title">{tx(m.title)}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""} · {C.withheld}</span></div>
-                  ) : m.file ? (
-                    <a class="doc" href={m.file} download><Icon name="file" size={22} /><span class="doc__title">{tx(m.title)}{C.inCzech && <span class="hl-muted"> {C.inCzech}</span>}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""}</span></a>
-                  ) : (
-                    <details class="minutes">
-                      <summary><span class="doc__title">{tx(m.title)}</span>{m.date && <span class="hl-muted doc__meta">{formatDateLong(m.date)}</span>}</summary>
-                      <div class="hl-prose" set:html={marked(m.body ?? "")} />
-                    </details>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-    )}
-
-    <section id="partneri" class="part" aria-labelledby="h-partneri">
-      <h2 class="hl-h2" id="h-partneri">{C.partners}</h2>
-      <p class="hl-muted">{C.partnersText}</p>
-      <ul class="partners">
-        {partners.map((p) => (
-          <li class:list={["partner hl-panel", { "partner--main": p.main }]}>
-            {p.main && <span class="hl-eyebrow">{C.mainPartner}</span>}
-            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<Icon name="external" size={14} label={t.site.newTab} /></a> : <span lang={t.lang.htmlLang === "cs" ? undefined : "cs"}>{p.name}</span>}
           </li>
         ))}
       </ul>
     </section>
 
-    {links.length > 0 && (
-      <section id="odkazy" class="part" aria-labelledby="h-odkazy">
-        <h2 class="hl-h2" id="h-odkazy">{C.links}</h2>
-        <ul class="link-list">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}<Icon name="external" size={14} label={t.site.newTab} /></a></li>)}</ul>
+    <div class="dk-cols dk-section">
+      <section aria-labelledby="brand-h">
+        <h2 class="dk-h2 dk-bar" id="brand-h">{K.brand}</h2>
+        <div class="dk-brand">
+          <Crest size={120} outline="dark" label={t.site.crestAlt} />
+          <p>{K.brandText}</p>
+        </div>
+        <h2 class="dk-h2 dk-bar dk-section" id="comp-h">{K.competition}</h2>
+        <p>{L(club.competition)}</p>
+        <h2 class="dk-h2 dk-bar dk-section" id="venue-h">{K.venue}</h2>
+        <p>{L(club.venues)}</p>
       </section>
-    )}
+      <figure class="dk-club-photo">
+        <Image src={action} alt={K.photoAlt} widths={[480, 800]} sizes="(min-width: 900px) 400px, 100vw" />
+        <figcaption>{K.photoCaption}</figcaption>
+      </figure>
+    </div>
+
+    <section class="dk-section" aria-labelledby="sp-h">
+      <h2 class="dk-h2 dk-bar" id="sp-h">{K.sponsors}</h2>
+      <ul class="dk-plain dk-sponsors">
+        {club.sponsors.map((s) => <li><strong>{s.name}</strong> <span class="dk-muted">– {en ? s.noteEn : s.note}</span></li>)}
+      </ul>
+      <p class="dk-note">{K.sponsorsNote}</p>
+    </section>
+
+    <section class="dk-section" aria-labelledby="web-h">
+      <h2 class="dk-h2 dk-bar" id="web-h">{K.websites}</h2>
+      <p>{K.websitesLead}</p>
+      <ul>
+        {club.websites.map((w) => <li><a href={w.url} rel="noopener">hcdulkladno.cz {w.period}</a> – {L(w)} <span class="dk-muted">({t.common.archived})</span></li>)}
+      </ul>
+      <ul class="dk-plain dk-club-links">
+        <li><a class="dk-btn dk-btn--primary" href={club.facebook} rel="noopener">{t.footer.facebook} <Icon name="external" size={16} /></a></li>
+        <li><a class="dk-btn dk-btn--secondary" href={club.wikipedia} rel="noopener">{K.wikipedia} <Icon name="external" size={16} /></a></li>
+        <li><a class="dk-btn dk-btn--secondary" href="/kontakt/">{t.nav.kontakt}</a></li>
+      </ul>
+    </section>
   </div>
 </BaseLayout>
 <style>
-  .club { padding-bottom: var(--space-7); }
-  .part { margin-top: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 90px; }
-  .history { display: grid; gap: var(--space-5); }
-  .decades { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
-  .decades a { color: var(--link); }
-  .yr { color: var(--ink-muted); margin-right: 4px; }
-  .decade { scroll-margin-top: 90px; }
-  .chronicle :global(h3) { margin-top: var(--space-6); }
-  /* Seasons are bold in the chronicle (as on the original page); each season starts a paragraph. */
-  .chronicle :global(strong) { font-family: var(--font-display); font-weight: 700; font-size: 1.12em; letter-spacing: .01em; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .chronicle :global(#historie-zalozeni strong) { white-space: normal; }
-  @media (min-width: 900px) {
-    .history { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
-    .decades { flex-direction: column; position: sticky; top: 96px; border-left: 3px solid var(--accent); padding-left: var(--space-4); }
-  }
-  .history-photos__text { margin: 0; max-width: 70ch; }
-  .past { margin-top: var(--space-5); white-space: normal; }
-  .docs { display: flex; flex-direction: column; gap: var(--space-3); }
-  .doc-list { border-top: 1px solid var(--line); }
-  .doc-list > li { border-bottom: 1px solid var(--line); }
-  .doc, .minutes summary { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-2); min-height: 48px; color: var(--ink); text-decoration: none; cursor: pointer; flex-wrap: wrap; }
-  .doc:hover .doc__title, .minutes summary:hover .doc__title { text-decoration: underline; }
-  .doc--withheld { cursor: default; color: var(--ink-muted, var(--ink)); }
-  .doc--withheld:hover .doc__title { text-decoration: none; }
-  .doc :global(svg) { color: var(--primary); flex: none; }
-  .doc__title { flex: 1 1 14rem; min-width: 0; font-weight: 600; }
-  .doc__meta { font-size: 14px; }
-  .minutes .hl-prose { padding: 0 var(--space-2) var(--space-4); }
-  .partners { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
-  .partner { display: flex; flex-direction: column; gap: var(--space-1); justify-content: center; font-family: var(--font-display); font-weight: 600; font-size: 18px; }
-  .partner a { color: var(--ink); }
-  .partner :global(svg) { margin-left: 4px; vertical-align: -1px; color: var(--ink-muted); }
-  .partner--main { border-color: var(--accent); grid-column: 1 / -1; }
-  .link-list { display: flex; flex-direction: column; gap: var(--space-2); }
-  .link-list :global(svg) { margin-left: 4px; vertical-align: -1px; }
+  .dk-plain { list-style: none; margin: 0; padding: 0; }
+  .dk-person { display: flex; gap: var(--space-3); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3); }
+  .dk-person :global(.dk-face), .dk-person :global(.dk-numtile) { flex: none; border-radius: var(--radius-md); font-size: 32px; }
+  .dk-person__name { font-family: var(--font-text); font-size: 17px; font-weight: 800; }
+  .dk-person__name a { color: var(--ink); }
+  .dk-person__role { margin: 2px 0 0; font-weight: 600; }
+  .dk-person p.dk-small { margin: var(--space-1) 0 0; }
+  .dk-brand { display: flex; gap: var(--space-4); align-items: center; }
+  .dk-brand p { margin: 0; }
+  .dk-club-photo { margin: 0; }
+  .dk-club-photo :global(img) { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; }
+  .dk-club-photo figcaption { font-size: 13px; color: var(--ink-muted); margin-top: var(--space-2); }
+  .dk-sponsors li { padding-block: var(--space-1); }
+  .dk-club-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 </style>

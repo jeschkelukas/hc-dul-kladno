@@ -1,0 +1,60 @@
+---
+// Skaters' scoring of one season (columns of the old website: #, Z, G, A, B, Tmin) plus V, R, P
+// computed from marked game-sheet line-ups when the season has them. Sortable by column.
+import type { Game, SkaterStat } from "../lib/types";
+import PlayerFace from "./PlayerFace.astro";
+import { playerById } from "../lib/data";
+import { skaterRecord } from "../lib/derive";
+import { playerHref } from "../lib/view";
+import { useI18n } from "../i18n";
+interface Props { rows: SkaterStat[]; games?: Game[]; record?: boolean; caption: string; seasons?: boolean }
+const { rows, games = [], record = false, caption } = Astro.props;
+const { t } = useI18n();
+const C = t.stats.cols, T = t.stats.colTitles;
+const sorted = [...rows].sort((a, b) => (b.pts ?? 0) - (a.pts ?? 0) || (b.g ?? 0) - (a.g ?? 0) || (a.gp ?? 0) - (b.gp ?? 0));
+---
+<div class="dk-table-wrap">
+  <table class="dk-table" data-sortable>
+    <caption>{caption}</caption>
+    <thead><tr>
+      <th scope="col" class="dk-c"><abbr title={T.num}>{C.num}</abbr></th>
+      <th scope="col" class="dk-l">{C.name}</th>
+      <th scope="col" class="dk-c">{C.pos}</th>
+      <th scope="col"><button type="button"><abbr title={T.gp}>{C.gp}</abbr></button></th>
+      <th scope="col"><button type="button"><abbr title={T.g}>{C.g}</abbr></button></th>
+      <th scope="col"><button type="button"><abbr title={T.a}>{C.a}</abbr></button></th>
+      <th scope="col" aria-sort="descending"><button type="button"><abbr title={T.pts}>{C.pts}</abbr></button></th>
+      <th scope="col"><button type="button"><abbr title={T.pim}>{C.pim}</abbr></button></th>
+      {record && <th scope="col"><button type="button"><abbr title={T.w}>{C.w}</abbr></button></th>}
+      {record && <th scope="col"><button type="button"><abbr title={T.d}>{C.d}</abbr></button></th>}
+      {record && <th scope="col"><button type="button"><abbr title={T.l}>{C.l}</abbr></button></th>}
+    </tr></thead>
+    <tbody>
+      {sorted.map((r) => {
+        const p = playerById(r.id);
+        const href = playerHref(r.id);
+        const rec = record && r.id ? skaterRecord(games, r.id) : null;
+        return (
+          <tr class="dk-face-host">
+            <td class="dk-c dk-num">{r.number ?? "–"}</td>
+            <td class="dk-l">
+              <span class="dk-who">
+                {r.id && <PlayerFace id={r.id} number={r.number} width={24} height={30} />}
+                {href ? <a href={href}>{r.name}</a> : r.name}
+              </span>
+            </td>
+            <td class="dk-c">{p?.position ? t.posShort[p.position] : "–"}</td>
+            <td>{r.gp ?? "–"}</td><td>{r.g ?? "–"}</td><td>{r.a ?? "–"}</td>
+            <td class="dk-strong">{r.pts ?? "–"}</td><td>{r.pim ?? "–"}</td>
+            {rec && <td>{rec.w}</td>}{rec && <td>{rec.d}</td>}{rec && <td>{rec.l}</td>}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<style>
+  .dk-who { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .dk-who :global(.dk-face), .dk-who :global(.dk-numtile) { border-radius: 3px; }
+</style>
+<script>import "../scripts/sortable";</script>

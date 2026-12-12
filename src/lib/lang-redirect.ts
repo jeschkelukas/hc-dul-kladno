@@ -1,6 +1,6 @@
 // Language preference on entry. The language switch stores the visitor's explicit choice
-// (localStorage "hl-lang"); an explicit URL always wins over it. The only page that is not an
-// explicit choice of language is the bare domain (hclany.cz = the Czech home page, where typed
+// (localStorage "dk-lang"); an explicit URL always wins over it. The only page that is not an
+// explicit choice of language is the bare domain (hcdulkladno.cz = the Czech home page, where typed
 // addresses, bookmarks of the domain and search results land), so a visitor who chose English is
 // sent from there to /en/ when they arrive from outside the site. Nothing else is redirected: not
 // /en/ (whoever opens it asked for English), and never a deep link in either language.

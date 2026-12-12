@@ -1,59 +1,47 @@
 ---
-// Page shell: <head> with the no-flash theme script, header, main, partner wall and footer.
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
-import "@fontsource/barlow-condensed/800.css";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/500.css";
-import "@fontsource/barlow/600.css";
-import "@fontsource/barlow/700.css";
+// Page shell: <head> with the no-flash theme script, header, main and footer.
+import "@fontsource/montserrat/800.css";
+import "@fontsource/montserrat/900.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "../styles/global.css";
-// Same file (and so the same hashed URL) as in the @font-face of barlow-condensed/800.css above.
-import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
+// Same file (and so the same hashed URL) as in the @font-face of montserrat/900.css above.
+import headingFont from "@fontsource/montserrat/files/montserrat-latin-900-normal.woff2?url";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import Tooltip from "../components/Tooltip.astro";
-import PartnerWall from "../components/PartnerWall.astro";
-import { getImage } from "astro:assets";
-import shareImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
-import { BUILD_TODAY } from "../lib/site";
 import { langRedirect } from "../lib/lang-redirect";
+import { CF_BEACON_TOKEN } from "../lib/nav";
 import { useI18n, dict } from "../i18n";
 import { seoPaths } from "../i18n/routes";
 
 interface Props {
   title: string;
   description?: string;
-  ticker?: boolean;
-  partners?: boolean;
+  /** Absolute or root-relative URL of the link-preview image (default: the crest). */
   image?: string;
   type?: "website" | "article";
-  /** False for a page without an English version (a Czech-only article): one canonical URL, the
-   * Czech one, and no hreflang alternates on either language URL. */
+  /** False for a page shown in Czech on its English URL too: one canonical URL, no alternates. */
   translated?: boolean;
 }
 const { t, locale } = useI18n();
-const { title, description = t.site.defaultDescription, ticker = false, partners = true, image, type = "website", translated = true } = Astro.props;
-const fullTitle = title === "HC Lány" ? t.site.homeTitle : `${title} | HC Lány`;
+const { title, description = t.site.defaultDescription, image, type = "website", translated = true } = Astro.props;
+const fullTitle = title === t.site.name ? t.site.homeTitle : `${title} | ${t.site.name}`;
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
-// The same page in both languages (hreflang); 404 has no alternates, an untranslated page neither
-// (its English URL is canonical at the Czech one, see seoPaths).
 const seo = seoPaths(Astro.url.pathname, translated);
 const canonical = Astro.site ? abs(seo.canonical) : undefined;
 const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const alternates = is404 ? [] : seo.alternates.map((a) => ({ l: a.lang, href: abs(a.path) }));
-// Link previews (Facebook, WhatsApp, Messenger…) need an absolute image URL; pages without a photo of
-// their own share the team photo from the home page, 1200 px wide.
-const defaultShare = await getImage({ src: shareImage, width: 1200, format: "jpg" });
-const ogImage = abs(image ?? defaultShare.src);
+const ogImage = abs(image ?? "/og/default.png");
 ---
 <!doctype html>
 <html lang={t.lang.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Headings use Barlow Condensed 800: fetch its Latin subset before the CSS asks for it. Font
-         preloads need crossorigin even on the same origin, or the browser downloads the file twice. -->
+    <!-- Headings use Montserrat 900: fetch its Latin subset before the CSS asks for it. Font preloads
+         need crossorigin even on the same origin, or the browser downloads the file twice. -->
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -66,31 +54,31 @@ const ogImage = abs(image ?? defaultShare.src);
     <meta property="og:locale" content={t.lang.ogLocale} />
     {translated && <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />}
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="HC Lány" />
+    <meta property="og:site_name" content="HC Důl Kladno" />
     {canonical && !is404 && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#2e2d6e" />
+    <meta name="theme-color" content="#0E0E10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
+    <link data-keep-path rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
     <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
          to prefers-color-scheme. Inline on purpose, so the page never flashes the wrong colours. -->
     <script is:inline set:html={langRedirect.toString()} />
     <script is:inline>
       (function () {
         try {
-          var t = localStorage.getItem("hl-theme");
+          var t = localStorage.getItem("dk-theme");
           if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
           // Language preference: only the bare home page, only from outside (src/lib/lang-redirect.ts).
-          var to = langRedirect(location.pathname, localStorage.getItem("hl-lang"), document.referrer, location.origin);
+          var to = langRedirect(location.pathname, localStorage.getItem("dk-lang"), document.referrer, location.origin);
           if (to) location.replace(to);
         } catch (e) {}
-        // Images fade in once loaded (on a neutral surface, no coloured skeletons). Without JS they
-        // simply show; load/error events are caught from the start, finished images marked later.
-        var d = document, root = d.documentElement;
-        root.classList.add("js");
+        // Lazy images fade in once loaded. Without JS they simply show.
+        var d = document;
+        d.documentElement.classList.add("js");
         var done = function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-loaded"); };
         d.addEventListener("load", done, true);
         d.addEventListener("error", done, true);
@@ -100,29 +88,17 @@ const ogImage = abs(image ?? defaultShare.src);
       })();
     </script>
   </head>
-  <body data-today={BUILD_TODAY} data-lang={locale}>
+  <body data-lang={locale}>
     <a class="skip-link" href="#obsah">{t.site.skip}</a>
-    <SiteHeader ticker={ticker} />
+    <SiteHeader />
     <main id="obsah">
       <slot />
     </main>
-    {partners && <div class="hl-container hl-section"><PartnerWall /></div>}
     <SiteFooter />
-    <Tooltip />
     <script>
-      // Countdowns ("za 13 dní", "dnes") are recomputed in the browser, so a page built days ago
-      // still counts from today.
-      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-      document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((el) => {
-        const days = Math.round((Date.parse(`${el.dataset.countdown}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
-        el.textContent = document.body.dataset.lang === "en"
-          ? days < 0 ? "" : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`
-          : days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
-      });
-
       // A table or chart that scrolls sideways and has nothing focusable inside gets a tab stop and a
       // name (its caption), so keyboard users can scroll it too. Rechecked when the width changes.
-      const scrollers = [...document.querySelectorAll<HTMLElement>(".hl-table-wrap, [data-scroll-label]")];
+      const scrollers = [...document.querySelectorAll<HTMLElement>(".dk-table-wrap, [data-scroll-label]")];
       const markScrollers = () => scrollers.forEach((el) => {
         const label = el.dataset.scrollLabel ?? el.querySelector("caption")?.textContent?.trim();
         const needsStop = el.scrollWidth > el.clientWidth + 1 && !el.querySelector("a[href], button, select, input, [tabindex]") && !!label;
@@ -139,5 +115,6 @@ const ogImage = abs(image ?? defaultShare.src);
       markScrollers();
       new ResizeObserver(markScrollers).observe(document.documentElement);
     </script>
+    {CF_BEACON_TOKEN && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>}
   </body>
 </html>

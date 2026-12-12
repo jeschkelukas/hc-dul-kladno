@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { langRedirect } from "./lang-redirect";
 
-const ORIGIN = "https://hclany.cz";
+const ORIGIN = "https://hcdulkladno.cz";
 
 describe("langRedirect", () => {
   it("sends a visitor who chose English from the bare home page to /en/ when arriving from outside", () => {
     expect(langRedirect("/", "en", "", ORIGIN)).toBe("/en/");
     expect(langRedirect("/", "en", "https://www.google.com/", ORIGIN)).toBe("/en/");
-    expect(langRedirect("/", "en", "https://www.facebook.com/hclany", ORIGIN)).toBe("/en/");
+    expect(langRedirect("/", "en", "https://www.facebook.com/hcdulkladno", ORIGIN)).toBe("/en/");
   });
 
   it("never redirects a deep link, in either language", () => {
@@ -29,11 +29,11 @@ describe("langRedirect", () => {
   });
 
   it("does nothing when the visitor came from a page of this site (e.g. the logo or the switch)", () => {
-    expect(langRedirect("/", "en", "https://hclany.cz/en/news/", ORIGIN)).toBeNull();
-    expect(langRedirect("/", "en", "https://hclany.cz/", ORIGIN)).toBeNull();
+    expect(langRedirect("/", "en", "https://hcdulkladno.cz/en/news/", ORIGIN)).toBeNull();
+    expect(langRedirect("/", "en", "https://hcdulkladno.cz/", ORIGIN)).toBeNull();
   });
 
   it("does not take a look-alike domain for this site", () => {
-    expect(langRedirect("/", "en", "https://hclany.cz.example.com/", ORIGIN)).toBe("/en/");
+    expect(langRedirect("/", "en", "https://hcdulkladno.cz.example.com/", ORIGIN)).toBe("/en/");
   });
 });

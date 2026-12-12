@@ -15,19 +15,20 @@ const SECTIONS: Record<string, string> = {
   aktuality: "news",
   galerie: "gallery",
   klub: "club",
-  sezony: "past-seasons",
+  sezony: "seasons",
+  kronika: "chronicle",
   kontakt: "contact",
   soukromi: "privacy",
 };
 /** Further segments inside a section (news filters and pagination). */
-const SEGMENTS: Record<string, string> = { reporty: "reports", klub: "club", akce: "events", strana: "page" };
+const SEGMENTS: Record<string, string> = { reporty: "reports", klub: "club" };
 
 const invert = (o: Record<string, string>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
 const SECTIONS_CS = invert(SECTIONS);
 const SEGMENTS_CS = invert(SEGMENTS);
 
 /** Paths that are files or data, the same in both languages. */
-const SHARED = /^\/(_astro|dokumenty|api|data|favicon|apple-touch-icon|live\.js|build\.json|sitemap|robots)/;
+const SHARED = /^\/(_astro|favicon|apple-touch-icon|og|sitemap|robots)/;
 
 /** "/a/b/?x#y" → ["/a/b/", "?x#y"]: the path and its query string / fragment. */
 export const splitPath = (path: string): [string, string] => {

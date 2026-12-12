@@ -1,0 +1,70 @@
+{
+  "name": "HC Důl Kladno",
+  "founded": 1994,
+  "ended": "2016-08-11",
+  "history": {
+    "title": "O týmu",
+    "titleEn": "About the team",
+    "paragraphs": [
+      "Mužstvo bylo založeno roku 1994 z odborářských mužstev zbylých dolů.",
+      "První sezonu 1994-95 jsme obsadili páté místo ze sedmi aktérů.",
+      "Od své první sezony jsme pravidelným účastníkem okresní soutěže. Umisťovali jsme se v dolní polovině tabulky.",
+      "V sezoně 2003-04, po angažování posil z H.C.Hvězda Kladno a částečném omlazení, jsme skončili druzí. Do té doby největší úspěch.",
+      "Sezona 2004-05 byla rovněž velmi dobrá. Umístili jsme se na třetím místě i přes odchod hráčů z H.C.Hvězda.",
+      "Sezona 2005-06 se nesla ve znamení krásného druhého místa.",
+      "V sezonách 2006-07 a 2007-08 jsme získali titul okresního přeborníka.",
+      "Od sezony 2008-09 jsme účastníkem meziokresní soutěže okresů Beroun, Příbram, Kladno a od sezony 2010-11 se připojila i Praha-západ.",
+      "Sezonu 2010-11 jsme ozdobili třetím místem ze čtrnácti účastníků.",
+      "Po vyhraném play-out jsme se umístili v sezóně 2012-13 na 9. místě v MOP.",
+      "Po postupu do play-off se náš tým umístil v sezóně 2013-14 na krásném 6. místě v MOP."
+    ],
+    "paragraphsEn": [
+      "The team was founded in 1994 from the trade-union teams of the remaining coal mines.",
+      "In our first season, 1994-95, we finished fifth of seven.",
+      "Since that first season we have been regulars in the district league, usually in the lower half of the table.",
+      "In 2003-04, after signing players from H.C. Hvězda Kladno and bringing in some younger ones, we finished second – the best result until then.",
+      "The 2004-05 season was very good too: we finished third despite the departure of the H.C. Hvězda players.",
+      "The 2005-06 season brought a fine second place.",
+      "In 2006-07 and 2007-08 we won the district championship.",
+      "Since 2008-09 we have played the inter-district league of the Beroun, Příbram and Kladno districts, joined by Prague-West from 2010-11.",
+      "We crowned the 2010-11 season with third place out of fourteen.",
+      "After winning the play-out we finished ninth in the inter-district league in 2012-13.",
+      "After reaching the play-off our team finished a fine sixth in the inter-district league in 2013-14."
+    ],
+    "source": { "label": "starý web hcdulkladno.cz – O týmu", "labelEn": "old hcdulkladno.cz website – About the team", "url": "https://web.archive.org/web/20140912213114/http://hcdulkladno.cz/homepage/about" }
+  },
+  "end": {
+    "post": "Bohužel je to tak a bude se to týkat i dalších sezón. Tým HC DŮL KLADNO končí s definitivní platností v MOP. Děkujeme všem, od fanoušků až po rodiny hráčů... manželky a přítelkyně... (to hlavně 🙂 ). Byla to jízda.",
+    "postEn": "Sadly, that's how it is, and it will apply to the coming seasons too. HC DŮL KLADNO is leaving the inter-district league for good. Thank you all, from the fans to the players' families... wives and girlfriends... (them above all 🙂 ). It was a ride.",
+    "postDate": "2016-08-11",
+    "postUrl": "https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933",
+    "summary": "Na začátku listopadu 2015, po dvou kolech sezóny 2015/16, HC Důl Kladno odstoupil z meziokresního přeboru. Kladenský deník (Jiří Nagy, „Hokejový Důl končí, nemá hráče“) psal o nečekaných omluvenkách mladších hráčů těsně před začátkem soutěže a o dlouhodobých zraněních; s úzkým kádrem by tým podle vedoucího Rostislava Hellera nebyl důstojným soupeřem. Poslední zápas skončil remízou 7:7 v Novém Strašecí. Výsledky obou zápasů byly anulovány a v srpnu 2016 klub oznámil, že končí definitivně.",
+    "summaryEn": "In early November 2015, two rounds into the 2015/16 season, HC Důl Kladno withdrew from the inter-district league. Kladenský deník (Jiří Nagy, “Hokejový Důl končí, nemá hráče” – The mine team ends, it has no players) reported last-minute cancellations by younger players and long-term injuries; with such a thin squad, team manager Rostislav Heller said, the team would not have been a worthy opponent. The last game was a 7:7 draw in Nové Strašecí. Both results were annulled, and in August 2016 the club announced it was ending for good.",
+    "articleNote": "Výstřižek článku je přiložen k příspěvku klubu na Facebooku; celý článek zde nepřetiskujeme (autorská práva deníku).",
+    "articleNoteEn": "A clipping of the article is attached to the club's Facebook post; the full article is not reprinted here (the newspaper's copyright)."
+  },
+  "people": [
+    { "role": "předseda oddílu, trenér", "roleEn": "chairman, coach", "name": "František Dykast", "nickname": "Franta", "photo": "players/frantisek-dykast.jpg", "player": null, "note": "Jeden ze zakládajících členů klubu (Kladenský deník, 2015).", "noteEn": "One of the club's founding members (Kladenský deník, 2015)." },
+    { "role": "vedoucí týmu, kapitán", "roleEn": "team manager, captain", "name": "Rostislav Heller", "nickname": "Rosťa", "photo": null, "player": "rostislav-heller", "note": "Organizační věci převzal kolem roku 2012.", "noteEn": "Took over the organisation around 2012." },
+    { "role": "asistent kapitána", "roleEn": "alternate captain", "name": "Marek Hoffmann", "nickname": "Mára", "photo": null, "player": "marek-hoffmann", "note": null, "noteEn": null },
+    { "role": "asistent kapitána", "roleEn": "alternate captain", "name": "Jaroslav Štechmiler", "nickname": "Jarda", "photo": null, "player": "jaroslav-stechmiler", "note": null, "noteEn": null },
+    { "role": "správce webu", "roleEn": "webmaster", "name": "Lukáš Jeschke", "nickname": "Ježour", "photo": null, "player": "lukas-jeschke", "note": "Autor starého webu hcdulkladno.cz (2012–2015) i tohoto archivu.", "noteEn": "Author of the old hcdulkladno.cz website (2012–2015) and of this archive." }
+  ],
+  "sponsors": [
+    { "name": "Schubert", "note": "Nápis na dresech na týmových fotkách sezóny 2012/13.", "noteEn": "Name on the jerseys in the 2012/13 team photos." }
+  ],
+  "competition": {
+    "cs": "Okresní přebor mužů (Kladno) do sezóny 2007/08, od 2008/09 meziokresní přebor mužů (MOP) okresů Beroun, Příbram a Kladno, od 2010/11 i Praha-západ.",
+    "en": "The Kladno district men's championship until 2007/08, from 2008/09 the inter-district men's championship (MOP) of the Beroun, Příbram and Kladno districts, joined by Prague-West from 2010/11."
+  },
+  "venues": {
+    "cs": "Domácí zápasy na zimním stadionu v Kladně (1. a 2. plocha), venku mj. v Černošicích, Hořovicích a Příbrami.",
+    "en": "Home games at the Kladno ice stadium (rinks 1 and 2); away games in Černošice, Hořovice and Příbram, among others."
+  },
+  "websites": [
+    { "period": "2012–2013", "cs": "První verze webu hcdulkladno.cz (PHP).", "en": "The first version of hcdulkladno.cz (PHP).", "url": "https://web.archive.org/web/20130722023356/http://hcdulkladno.cz" },
+    { "period": "2013–2016", "cs": "Druhá verze (Nette), poslední zápas 7. 3. 2015, statistiky z 23. 3. 2015. Web zanikl v říjnu 2016.", "en": "The second version (Nette); last game 7 March 2015, statistics of 23 March 2015. The site went offline in October 2016.", "url": "https://web.archive.org/web/20160116233218/http://hcdulkladno.cz/stats/" }
+  ],
+  "facebook": "https://www.facebook.com/profile.php?id=100043525062194",
+  "wikipedia": "https://cs.wikipedia.org/wiki/HC_D%C5%AFl_Kladno"
+}

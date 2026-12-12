@@ -1,148 +1,19 @@
 ---
-// Gallery, top to bottom: the newest album that is both here and on Rajče (one block, links to
-// both), Instagram, Rajče albums, YouTube videos, then albums from the old club website (stored
-// locally; club events and archive first, the A, B and youth team albums last). Order: src/lib/gallery.ts.
-import { Image } from "astro:assets";
+// Galerie: all albums, newest first.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Card from "../../components/Card.astro";
-import Icon from "../../components/Icon.astro";
-import { albumSections, featuredAlbum, latestVideoGames, listedAlbums, rajceAlbums, rajceProfile, youtubeLists } from "../../lib/gallery";
-import { LINKS } from "../../lib/nav";
-import { formatDate, count } from "../../lib/format";
-
-const photos = (n: number) => count(n, ["fotka", "fotky", "fotek"], ["photo", "photos"]);
-const videos = (n: number) => count(n, ["video", "videa", "videí"], ["video", "videos"]);
-const rajce = rajceAlbums;
-const feat = featuredAlbum;
-import { useI18n, tx, locale } from "../../i18n";
+import PageHead from "../../components/PageHead.astro";
+import AlbumCard from "../../components/AlbumCard.astro";
+import { albums, photoCount } from "../../lib/gallery";
+import { useI18n } from "../../i18n";
 const { t } = useI18n();
 const G = t.gallery;
-// Rajče and YouTube titles are written in Czech on those services; marked as such on English pages.
-const ext = locale() === "en" ? "cs" : undefined;
-const featTitle = feat ? tx(feat.album.title) : "";
-const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
 ---
-<BaseLayout title={G.title} description={G.description}>
-  <div class="hl-container gallery">
-    <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">{G.eyebrow}</span><h1 class="hl-h1">{G.title}</h1></div>
-    </div>
-    <nav class="hl-chips" aria-label={G.parts}>
-      {feat && <a class="hl-chip" href="#nejnovejsi">{featTitle}</a>}
-      <a class="hl-chip" href="#instagram">Instagram</a>
-      <a class="hl-chip" href="#rajce">Rajče</a>
-      <a class="hl-chip" href="#videa">{G.videos}</a>
-      {listedAlbums.length > 0 && <a class="hl-chip" href="#alba">{G.albums}</a>}
-    </nav>
-
-    {feat && (
-      <section id="nejnovejsi" class="part" aria-labelledby="h-nejnovejsi">
-        <div class="feature">
-          <a class="feature__media" href={featHref} tabindex="-1" aria-hidden="true">
-            {feat.album.cover && <Image src={feat.album.cover} alt="" widths={[480, 760, 1100]} sizes="(min-width: 900px) 640px, 100vw" loading="eager" />}
-          </a>
-          <div class="feature__body">
-            <span class="hl-eyebrow">{[G.featured, feat.album.date && formatDate(feat.album.date, { weekday: false })].filter(Boolean).join(" · ")}</span>
-            <h2 class="hl-h2" id="h-nejnovejsi">{featTitle}</h2>
-            <p class="hl-muted">{G.featuredText(feat.album.images.length)}</p>
-            <ul class="feature__thumbs">
-              {feat.previews.map((p) => (
-                <li><a href={featHref} tabindex="-1" aria-hidden="true"><Image src={p.image} alt="" widths={[160, 240]} sizes="120px" /></a></li>
-              ))}
-            </ul>
-            <div class="feature__actions">
-              <a class="hl-btn hl-btn--primary" href={featHref}>{G.featuredPhotos(feat.album.images.length)}<Icon name="arrow" size={18} /></a>
-              <a class="hl-btn hl-btn--secondary" href={feat.rajce.url} target="_blank" rel="noopener">{G.featuredRajce}<Icon name="external" size={16} label={t.site.newTab} /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-    )}
-
-    <section id="instagram" class="part" aria-labelledby="h-instagram">
-      <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-instagram">Instagram</h2>
-        <a class="hl-btn hl-btn--ghost" href={LINKS.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} />@hc.lany<Icon name="external" size={16} label={t.site.newTab} /></a>
-      </div>
-      <p class="hl-muted">{G.instagramText} <span class="thanks">{G.instagramThanks}</span></p>
-    </section>
-    <section id="rajce" class="part" aria-labelledby="h-rajce">
-      <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-rajce">{G.rajce}</h2>
-        <a class="hl-btn hl-btn--ghost" href={rajceProfile?.url ?? LINKS.rajce} target="_blank" rel="noopener">{G.allAlbums}{rajceProfile?.count ? ` (${rajceProfile.count})` : ""}<Icon name="external" size={16} label={t.site.newTab} /></a>
-      </div>
-      {rajce.length > 0 ? (
-        <div class="hl-grid" style="--min: 240px">
-          {rajce.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
-        </div>
-      ) : <p class="hl-empty">{G.rajceEmpty} <a href={LINKS.rajce} target="_blank" rel="noopener">{G.rajceName}</a>.</p>}
-    </section>
-
-    <section id="videa" class="part" aria-labelledby="h-videa">
-      <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-videa">{G.games}</h2>
-        <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">{G.channel}<Icon name="external" size={16} label={t.site.newTab} /></a>
-      </div>
-      {latestVideoGames.length > 0 && (
-        <Fragment>
-          <h3 class="hl-h3">{G.latest}</h3>
-          <div class="hl-grid" style="--min: 240px">
-            {latestVideoGames.map((v) => <Card href={v.url} titleLang={ext} title={v.title} eyebrow={[v.date ? formatDate(v.date, { weekday: false }) : null, v.count > 1 ? videos(v.count) : G.video].filter(Boolean).join(" · ")} image={v.image} kind="video" source="YouTube" />)}
-          </div>
-          <h3 class="hl-h3">{G.playlists}</h3>
-        </Fragment>
-      )}
-      {youtubeLists.length > 0 ? (
-        <div class="hl-grid" style="--min: 240px">
-          {youtubeLists.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}
-        </div>
-      ) : <p class="hl-empty">{G.ytEmpty} <a href={LINKS.youtube} target="_blank" rel="noopener">YouTube</a>.</p>}
-    </section>
-
-    {listedAlbums.length > 0 && (
-      <section id="alba" class="part" aria-labelledby="h-alba">
-        <h2 class="hl-h2" id="h-alba">{G.clubAlbums}</h2>
-        <p class="hl-muted">{G.albumsText(listedAlbums.length, listedAlbums.reduce((s, a) => s + a.images.length, 0))}</p>
-        <nav class="hl-chips sections" aria-label={G.sections}>
-          {albumSections.map((s) => <a class="hl-chip" href={`#sekce-${s.slug}`}>{tx(s.title)}</a>)}
-        </nav>
-        {albumSections.map((s) => (
-          <section class="section" aria-labelledby={`sekce-${s.slug}`}>
-            <h3 class="hl-h3" id={`sekce-${s.slug}`}>{tx(s.title)} <span class="hl-muted count">{photos(s.albums.reduce((n, a) => n + a.images.length, 0))}</span></h3>
-            <div class="hl-grid" style="--min: 240px">
-              {s.albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.slug === s.slug || a.title === s.title ? G.intro(tx(a.title)) : tx(a.title)} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description && tx(a.description)} image={a.cover} kind="album" />)}
-            </div>
-          </section>
-        ))}
-      </section>
-    )}
-
+<BaseLayout title={G.title} description={G.lead}>
+  <PageHead title={G.title} lead={G.lead} crumbs={[{ label: G.title }]} />
+  <div class="dk-container">
+    <p>{G.count(albums.length, photoCount)}</p>
+    <ul class="dk-grid dk-plain" style="--min: 260px">{albums.map((a, i) => <li><AlbumCard album={a} eager={i < 3} /></li>)}</ul>
+    <p class="dk-note dk-section">{G.videos}</p>
   </div>
 </BaseLayout>
-<style>
-  .thanks { display: block; margin-top: var(--space-1); color: var(--ink); font-weight: 600; }
-  .gallery { padding-bottom: var(--space-7); }
-  .part { margin-top: var(--space-7); scroll-margin-top: 90px; display: flex; flex-direction: column; gap: var(--space-4); }
-  .part .hl-section-head { margin-bottom: 0; }
-  .section { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
-  .section .count { font-family: var(--font-text); font-size: 14px; font-weight: 500; text-transform: none; letter-spacing: 0; }
-  .sections { margin-top: var(--space-2); }
-  /* Featured album: photo and links to the album here and on Rajče in one block. */
-  .feature { display: grid; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
-  .feature__media { display: block; position: relative; }
-  .feature__media :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
-  .feature__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); min-width: 0; }
-  .feature__body .hl-muted { margin: 0; }
-  .feature__thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
-  .feature__thumbs a { display: block; border-radius: var(--radius-md); overflow: hidden; }
-  .feature__thumbs :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  .feature__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
-  .feature__actions .hl-btn { white-space: normal; text-align: center; }
-  @media (max-width: 479px) { .feature__actions .hl-btn { flex: 1 1 100%; } }
-  @media (min-width: 900px) {
-    .feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-    .feature__media { min-height: 340px; }
-    .feature__media :global(img) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-    .feature__body { padding: var(--space-5); }
-  }
-</style>
+<style>.dk-plain { list-style: none; margin: 0; padding: 0; }</style>

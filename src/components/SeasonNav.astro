@@ -1,0 +1,14 @@
+---
+// Links to the same view in other seasons (chips), the current one marked.
+import { seasonLabel } from "../lib/view";
+import { useI18n } from "../i18n";
+interface Props { base: string; ids: string[]; current?: string | null; label?: string }
+const { base, ids, current, label } = Astro.props;
+const { t } = useI18n();
+---
+<nav class="dk-season-nav" aria-label={label ?? t.games.otherSeasons}>
+  <ul class="dk-chips">
+    {ids.map((id) => <li><a class="dk-chip" href={`${base}${id}/`} aria-current={id === current ? "page" : undefined}>{seasonLabel(id)}</a></li>)}
+  </ul>
+</nav>
+<style>.dk-season-nav { margin-bottom: var(--space-5); }</style>

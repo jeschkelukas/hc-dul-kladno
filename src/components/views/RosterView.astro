@@ -1,0 +1,43 @@
+---
+// Soupiska of one season, grouped by position (goalies, defence, forwards), numbers and captains.
+import type { Season } from "../../lib/types";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../PageHead.astro";
+import PlayerCard from "../PlayerCard.astro";
+import SourceList from "../SourceList.astro";
+import { seasonsWithRoster, playerById, L } from "../../lib/data";
+import { useI18n } from "../../i18n";
+interface Props { season: Season }
+const { season } = Astro.props;
+const { t } = useI18n();
+const R = t.roster;
+const roster = season.roster!;
+const groups = (["G", "D", "F", null] as const).map((pos) => ({
+  pos,
+  list: roster.filter((r) => (r.position ?? playerById(r.id)?.position ?? null) === pos).sort((a, b) => (a.number ?? 999) - (b.number ?? 999)),
+})).filter((g) => g.list.length > 0);
+const badge = (c: string | null) => (c === "C" ? R.captain : c === "A" ? R.assistant : undefined);
+---
+<BaseLayout title={R.seasonTitle(season.label)} description={R.seasonLead(season.label)}>
+  <PageHead title={R.seasonTitle(season.label)} eyebrow={L(season.competition)} lead={R.seasonLead(season.label)} crumbs={[{ href: "/soupiska/", label: R.title }, { label: season.label }]} />
+  <div class="dk-container">
+    <nav class="dk-season-nav" aria-label={R.bySeason}>
+      <ul class="dk-chips">
+        <li><a class="dk-chip" href="/soupiska/">{R.allPlayers}</a></li>
+        {seasonsWithRoster.map((s) => <li><a class="dk-chip" href={`/soupiska/${s.id}/`} aria-current={s.id === season.id ? "page" : undefined}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+    {groups.map((g) => (
+      <section class="dk-section" aria-labelledby={`pos-${g.pos ?? "x"}`}>
+        <h2 class="dk-h2 dk-bar" id={`pos-${g.pos ?? "x"}`}>{g.pos ? t.posPlural[g.pos] : R.positionUnknown}</h2>
+        <ul class="dk-grid dk-plain" style="--min: 260px">
+          {g.list.map((r) => (
+            <li><PlayerCard id={r.id} number={r.number} badge={badge(r.captain)} detail={r.leftDuringSeason ? R.left : r.sheetOnly ? R.sheetOnly : undefined} /></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <SourceList sources={season.sources} />
+  </div>
+</BaseLayout>
+<style>.dk-plain { list-style: none; margin: 0; padding: 0; }</style>

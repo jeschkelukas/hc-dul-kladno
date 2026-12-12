@@ -1,0 +1,31 @@
+---
+// Tabulky of one season: every table that survived (regular season, groups, play-off overview),
+// HC Důl Kladno highlighted, the source under each, then play-off/play-out in words.
+import type { Season } from "../../lib/types";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../PageHead.astro";
+import SeasonNav from "../SeasonNav.astro";
+import StandingsTable from "../StandingsTable.astro";
+import NoteList from "../NoteList.astro";
+import { seasonsWithTables, L } from "../../lib/data";
+import { useI18n } from "../../i18n";
+interface Props { season: Season }
+const { season } = Astro.props;
+const { t } = useI18n();
+const ids = seasonsWithTables.map((s) => s.id);
+---
+<BaseLayout title={`${t.tables.title} ${season.label}`} description={`${t.tables.title} ${season.label}: ${L(season.competition)}. ${L(season.placement)}.`}>
+  <PageHead title={`${t.tables.title} ${season.label}`} eyebrow={L(season.competition)} lead={t.tables.lead} crumbs={[{ href: "/tabulka/", label: t.tables.title }, { label: season.label }]} />
+  <div class="dk-container">
+    <SeasonNav base="/tabulka/" ids={ids} current={season.id} />
+    <p><strong>{L(season.placement)}</strong></p>
+    {season.tables.map((tb) => <StandingsTable table={tb} />)}
+    {season.phases.length > 0 && (
+      <section aria-labelledby="phases-h">
+        <h2 class="dk-h3" id="phases-h">{t.tables.phases}</h2>
+        <NoteList notes={season.phases} />
+      </section>
+    )}
+    <p class="dk-small"><a class="dk-link" href={`/sezony/${season.id}/`}>{t.common.seasonOf(season.label)}</a></p>
+  </div>
+</BaseLayout>

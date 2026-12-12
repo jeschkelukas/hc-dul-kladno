@@ -1,12 +1,54 @@
 ---
-// /statistiky/ — the current season (GameStats).
+// Statistiky: all-time scoring of the seasons with statistics (2012/13–2014/15) and links to each.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import StatsView from "../../components/pages/StatsView.astro";
-import { seasons } from "../../lib/archive";
-const season = seasons.find((s) => s.status === "current")!;
+import PageHead from "../../components/PageHead.astro";
+import StatsLegend from "../../components/StatsLegend.astro";
+import PlayerFace from "../../components/PlayerFace.astro";
+import { seasons, seasonsWithStats, playerById } from "../../lib/data";
+import { allTimeScoring } from "../../lib/derive";
 import { useI18n } from "../../i18n";
 const { t } = useI18n();
+const S = t.stats, C = S.cols, T = S.colTitles;
+const rows = allTimeScoring(seasons);
 ---
-<BaseLayout title={t.stats.title} description={t.stats.description(season.label)}>
-  <div class="hl-container"><StatsView season={season} /></div>
+<BaseLayout title={S.title} description={S.allTimeLead}>
+  <PageHead title={S.allTime} eyebrow={S.title} lead={S.allTimeLead} crumbs={[{ label: S.title }]} />
+  <div class="dk-container">
+    <nav class="dk-season-nav" aria-label={t.games.otherSeasons}>
+      <ul class="dk-chips">
+        <li><a class="dk-chip" href="/statistiky/" aria-current="page">{S.allTime}</a></li>
+        {seasonsWithStats.map((s) => <li><a class="dk-chip" href={`/statistiky/${s.id}/`}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="dk-table-wrap">
+      <table class="dk-table" data-sortable>
+        <caption>{S.allTime}</caption>
+        <thead><tr>
+          <th scope="col" class="dk-c">#</th><th scope="col" class="dk-l">{C.name}</th>
+          <th scope="col"><button type="button"><abbr title={T.seasons}>{C.seasons}</abbr></button></th>
+          <th scope="col"><button type="button"><abbr title={T.gp}>{C.gp}</abbr></button></th>
+          <th scope="col"><button type="button"><abbr title={T.g}>{C.g}</abbr></button></th>
+          <th scope="col"><button type="button"><abbr title={T.a}>{C.a}</abbr></button></th>
+          <th scope="col" aria-sort="descending"><button type="button"><abbr title={T.pts}>{C.pts}</abbr></button></th>
+          <th scope="col"><button type="button"><abbr title={T.pim}>{C.pim}</abbr></button></th>
+        </tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr class="dk-face-host">
+              <td class="dk-c">{i + 1}.</td>
+              <td class="dk-l"><span class="dk-who"><PlayerFace id={r.id} width={24} height={30} />{playerById(r.id) ? <a href={`/hrac/${r.id}/`}>{r.name}</a> : r.name}</span></td>
+              <td>{r.seasons}</td><td>{r.gp}</td><td>{r.g}</td><td>{r.a}</td><td class="dk-strong">{r.pts}</td><td>{r.pim}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="dk-note">{S.allTimeNote}</p>
+    <div class="dk-section"><StatsLegend /></div>
+  </div>
 </BaseLayout>
+<style>
+  .dk-who { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .dk-who :global(.dk-face), .dk-who :global(.dk-numtile) { border-radius: 3px; }
+</style>
+<script>import "../../scripts/sortable";</script>

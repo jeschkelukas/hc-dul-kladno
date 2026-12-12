@@ -1,0 +1,32 @@
+---
+// An article in a list: date, topic, title, a short excerpt and, for a report, the split score box.
+import type { NewsEntry } from "../lib/news";
+import ScoreBox from "./ScoreBox.astro";
+import { excerpt } from "../lib/news";
+import { gameBySlug } from "../lib/data";
+import { formatDate } from "../lib/format";
+import { useI18n } from "../i18n";
+interface Props { entry: NewsEntry; headingLevel?: 2 | 3 }
+const { entry, headingLevel = 3 } = Astro.props;
+const { t, locale } = useI18n();
+const game = entry.data.game ? gameBySlug(entry.data.game) : undefined;
+const H = `h${headingLevel}` as "h2" | "h3";
+---
+<article class="dk-news" lang={locale === "en" ? "cs" : undefined}>
+  <div class="dk-news__meta">
+    <span class="dk-eyebrow" lang={locale === "en" ? "en" : undefined}>{formatDate(entry.data.date)} · {t.news.topics[entry.data.topic]}</span>
+    {game && <ScoreBox score={game.score} annulled={game.annulled} size="s" />}
+  </div>
+  <H class="dk-news__title"><a href={`/aktuality/${entry.id}/`}>{entry.data.title}</a></H>
+  <p class="dk-news__text">{excerpt(entry.body)}</p>
+</article>
+<style>
+  .dk-news { position: relative; display: flex; flex-direction: column; gap: var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); height: 100%; }
+  .dk-news:hover { border-color: var(--ink); }
+  .dk-news__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .dk-news__title { font-size: 18px; line-height: 1.25; }
+  .dk-news__title a { color: var(--ink); text-decoration: none; }
+  .dk-news__title a::after { content: ""; position: absolute; inset: 0; }
+  .dk-news__title a:hover { text-decoration: underline; }
+  .dk-news__text { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 23px; }
+</style>

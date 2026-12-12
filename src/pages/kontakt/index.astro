@@ -1,86 +1,25 @@
 ---
-// Contact: the club's address, phone, e-mail, social networks and venues, then the committee.
-import { Image } from "astro:assets";
+// Kontakt: the club's Facebook page only (no personal contacts; the old e-mail no longer works).
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SocialLinks from "../../components/SocialLinks.astro";
+import PageHead from "../../components/PageHead.astro";
 import Icon from "../../components/Icon.astro";
-import Crest from "../../components/Crest.astro";
-import { committee, contact, VENUES } from "../../lib/club";
-import { assetOrNull } from "../../lib/images";
-import { initials } from "../../lib/format";
-import { useI18n, tx } from "../../i18n";
-import clubEn from "../../../data/club/club.en.json";
-
-const { t, locale } = useI18n();
-const C = t.club;
-const EN_CLUB: Record<string, string> = locale === "en" ? clubEn : {};
+import { club } from "../../lib/data";
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
+const K = t.contact;
 ---
-<BaseLayout title={C.contactTitle} description={C.contactDescription}>
-  <div class="hl-container club">
-    <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">{C.eyebrow}</span><h1 class="hl-h1">{C.contactTitle}</h1></div>
-    </div>
-    <section id="kontakt" class="part" aria-label={C.contact}>
-      <div class="contact">
-        <div class="hl-panel card">
-          <Crest team="HC Lány" size={64} />
-          <address>
-            <strong>{contact.legalName}</strong><br />
-            {contact.address}<br />
-            {contact.ico && <>{C.ico} {contact.ico}<br /></>}
-            {contact.bank && <>{C.bank} {contact.bank}<br /></>}
-          </address>
-          <ul class="ways">
-            <li><Icon name="phone" size={18} /><a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
-            <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
-          </ul>
-          <h2 class="hl-h3">{t.site.followUs}</h2>
-          <SocialLinks />
-        </div>
-        <div class="hl-panel card">
-          <h2 class="hl-h3">{C.findUs}</h2>
-          <ul class="ways">
-            {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{tx(v.name)}<Icon name="external" size={14} label={C.mapNewTab} /></a></li>)}
-          </ul>
-          <p class="hl-muted">{C.venuesText}</p>
-        </div>
-      </div>
+<BaseLayout title={K.title} description={K.lead}>
+  <PageHead title={K.title} lead={K.lead} crumbs={[{ label: K.title }]} />
+  <div class="dk-container dk-contact">
+    <a class="dk-btn dk-btn--accent dk-contact__fb" href={club.facebook} rel="noopener">{K.facebook} <Icon name="external" size={18} /></a>
+    <section class="dk-section" aria-labelledby="corr-h">
+      <h2 class="dk-h2 dk-bar" id="corr-h">{K.corrections}</h2>
+      <p>{K.correctionsText}</p>
+      <p class="dk-note">{K.oldEmail}</p>
     </section>
-
-    {committee.length > 0 && (
-      <section id="vybor" class="part" aria-labelledby="h-vybor">
-        <h2 class="hl-h2" id="h-vybor">{C.committee}</h2>
-        <ul class="hl-grid committee" style="--min: 220px">
-          {committee.map((m) => {
-            const photo = assetOrNull(m.photo ? `club/committee/${m.photo}` : null);
-            return (
-              <li class="member hl-panel hl-duo-host">
-                {photo ? <span class="hl-duo face"><Image src={photo} alt="" width={128} height={128} /></span> : <span class="face face--ph" aria-hidden="true">{initials(m.name)}</span>}
-                <div><strong class="name">{m.name}</strong><span class="hl-muted roles">{m.roles.map((r) => EN_CLUB[r] ?? r).join(", ")}</span></div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    )}
   </div>
 </BaseLayout>
 <style>
-  .club { padding-bottom: var(--space-7); }
-  .part { margin-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 90px; }
-  .part:first-of-type { margin-top: var(--space-4); }
-  .committee { list-style: none; margin: 0; padding: 0; }
-  .member { display: flex; align-items: center; gap: var(--space-4); }
-  .member :global(.face), .face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
-  .face--ph { display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); font-family: var(--font-display); font-weight: 700; font-size: 22px; }
-  .name { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.15; }
-  .roles { display: block; font-size: 15px; }
-  .doc-list, .link-list, .ways, .partners { list-style: none; margin: 0; padding: 0; }
-  .contact { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .card { display: flex; flex-direction: column; gap: var(--space-3); }
-  address { font-style: normal; line-height: 1.6; }
-  .ways { display: flex; flex-direction: column; gap: var(--space-2); }
-  .ways li { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; }
-  .ways :global(svg) { flex: none; color: var(--primary); }
+  .dk-contact { max-width: 72ch; }
+  .dk-contact__fb { margin-top: var(--space-2); }
 </style>

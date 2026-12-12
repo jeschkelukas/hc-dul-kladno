@@ -20,7 +20,7 @@ import { chromium } from "playwright";
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 // The theme switch (ThemeSwitch.astro) defaults to "system", which follows prefers-color-scheme;
-// an explicit choice is stored as localStorage "hl-theme" and set as data-theme before first paint.
+// an explicit choice is stored as localStorage "dk-theme" and set as data-theme before first paint.
 // tokens.css and the components repeat the dark colours for both, so both dark paths are checked.
 /** @type {{ name: string, colorScheme: "light" | "dark", theme?: "dark" }[]} */
 const MODES = [
@@ -76,14 +76,14 @@ const firstItem = async (list, section, skip = []) => {
 // The same set in both languages; the English items are picked from the English lists, because not
 // every Czech item (an article) has an English version.
 const czech = [
-  "/", "/zapasy/", "/tabulka/", "/statistiky/", "/soupiska/",
-  await firstItem("/soupiska/", "/hrac/"),
-  await firstItem("/zapasy/", "/zapas/"),
+  "/", "/zapasy/", "/zapasy/2012-13/", "/tabulka/", "/statistiky/", "/statistiky/2014-15/", "/soupiska/", "/soupiska/2013-14/",
+  await firstItem("/soupiska/", "/hrac/"), "/hrac/lukas-jeschke/",
+  await firstItem("/zapasy/", "/zapas/"), "/zapas/2013-12-21-hc-1988-kladno/",
   "/aktuality/",
-  await firstItem("/aktuality/", "/aktuality/", ["akce", "klub", "reporty", "strana"]),
+  await firstItem("/aktuality/", "/aktuality/", ["klub", "reporty"]),
   "/galerie/",
   await firstItem("/galerie/", "/galerie/"),
-  "/klub/", "/kontakt/", "/soukromi/", "/sezony/",
+  "/kronika/", "/klub/", "/kontakt/", "/soukromi/", "/sezony/", "/sezony/1994-95/",
   await firstItem("/sezony/", "/sezony/"),
 ];
 const english = [
@@ -91,11 +91,11 @@ const english = [
   await firstItem("/en/roster/", "/en/player/"),
   await firstItem("/en/games/", "/en/game/"),
   "/en/news/",
-  await firstItem("/en/news/", "/en/news/", ["events", "club", "reports", "page"]),
+  await firstItem("/en/news/", "/en/news/", ["club", "reports"]),
   "/en/gallery/",
   await firstItem("/en/gallery/", "/en/gallery/"),
-  "/en/club/", "/en/contact/", "/en/privacy/", "/en/past-seasons/",
-  await firstItem("/en/past-seasons/", "/en/past-seasons/"),
+  "/en/chronicle/", "/en/club/", "/en/contact/", "/en/privacy/", "/en/seasons/",
+  await firstItem("/en/seasons/", "/en/seasons/"),
 ];
 // A renamed route must not silently turn into a check of the 404 page.
 await Promise.all([...czech, ...english].map(htmlOf));
@@ -132,7 +132,7 @@ const browser = await chromium.launch();
 try {
   for (const { name: mode, colorScheme, theme } of MODES) {
     const context = await browser.newContext({ colorScheme, viewport: { width: 1280, height: 900 } });
-    if (theme) await context.addInitScript(`localStorage.setItem("hl-theme", ${JSON.stringify(theme)})`);
+    if (theme) await context.addInitScript(`localStorage.setItem("dk-theme", ${JSON.stringify(theme)})`);
     const queue = [...pages];
     const worker = async () => {
       for (let path = queue.shift(); path !== undefined; path = queue.shift()) {

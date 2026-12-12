@@ -1,0 +1,8 @@
+---
+// Notes on a season, a table or a game ({ cs, en } pairs from the data).
+import type { Text } from "../lib/types";
+import { L } from "../lib/data";
+interface Props { notes: (Text | null | undefined)[] }
+const list = Astro.props.notes.filter((n): n is Text => !!n);
+---
+{list.length > 0 && <ul class="dk-notes">{list.map((n) => <li>{L(n)}</li>)}</ul>}

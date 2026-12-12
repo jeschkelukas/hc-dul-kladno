@@ -1,0 +1,17 @@
+---
+// The split score box: home goals on the coal half, away goals on the yellow half. Annulled results
+// are struck through; a game without a score shows "–:–".
+import type { Pair } from "../lib/types";
+import { useI18n } from "../i18n";
+interface Props { score: Pair | null; annulled?: boolean; size?: "s" | "m" | "l"; label?: string }
+const { score, annulled = false, size = "m", label } = Astro.props;
+const { t } = useI18n();
+const aria = label ?? (score ? `${score[0]}:${score[1]}${annulled ? ` (${t.common.annulled})` : ""}` : t.common.unknown);
+---
+<span class:list={["dk-score", `dk-score--${size}`, { "dk-score--annulled": annulled, "dk-score--none": !score }]} role="img" aria-label={aria}>
+  <span aria-hidden="true">{score ? score[0] : "–"}</span><span aria-hidden="true">{score ? score[1] : "–"}</span>
+</span>
+<style>
+  .dk-score--s { min-width: 56px; height: 28px; font-size: 15px; }
+  .dk-score--l { min-width: 120px; height: 64px; font-size: 36px; border-radius: var(--radius-lg); }
+</style>

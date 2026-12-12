@@ -1,39 +1,57 @@
 ---
-// Goalies: Z, V/R/P, OG (goals against), Ø (per game, decimal comma), ČK (shutouts).
-// GameStats records neither shots nor ice time, so there is no save percentage; the club archive's
-// records of past seasons have it (Úsp. column, shown only then). Portraits as in scoring.
-import { decimal } from "../lib/format";
+// Goalies of one season with the old website's columns: #, Min, Ink, Z, V, R, P, PR, SO (+ A, Tmin).
+import type { GoalieStat } from "../lib/types";
 import PlayerFace from "./PlayerFace.astro";
-import type { GoalieRow } from "../lib/stats";
+import { gaa } from "../lib/derive";
+import { decimal } from "../lib/format";
+import { playerHref } from "../lib/view";
 import { useI18n } from "../i18n";
+interface Props { rows: GoalieStat[]; caption: string }
+const { rows, caption } = Astro.props;
 const { t } = useI18n();
-interface Props { rows: GoalieRow[]; caption: string; fromClub?: boolean }
-const { rows, caption, fromClub = false } = Astro.props;
-const n = (v: number | null) => (v == null ? "–" : v);
-const hasWdl = rows.some((r) => r.w != null);
-const hasSvp = rows.some((r) => r.svp != null);
+const C = t.stats.cols, T = t.stats.colTitles;
+const withA = rows.some((r) => r.a != null);
+const withPim = rows.some((r) => r.pim != null);
+const sorted = [...rows].sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
 ---
-<div class="hl-table-wrap">
-  <table class="hl-table" data-sortable>
-    <caption class="visually-hidden">{caption}</caption>
+<div class="dk-table-wrap">
+  <table class="dk-table">
+    <caption>{caption}</caption>
     <thead><tr>
-      <th scope="col" class="hl-l">{t.goalie.head}</th><th scope="col" title={t.table.cols.gp![1]}><button type="button">{t.table.cols.gp![0]}</button></th>
-      {hasWdl && <Fragment><th scope="col" title={t.table.cols.w![1]}><button type="button">{t.table.cols.w![0]}</button></th><th scope="col" title={t.table.cols.d![1]}><button type="button">{t.table.cols.d![0]}</button></th><th scope="col" title={t.table.cols.l![1]}><button type="button">{t.table.cols.l![0]}</button></th></Fragment>}
-      <th scope="col" title={t.goalie.ga[1]}><button type="button">{t.goalie.ga[0]}</button></th><th scope="col" title={t.goalie.gaa[1]}><button type="button">{t.goalie.gaa[0]}</button></th><th scope="col" title={t.goalie.so[1]}><button type="button">{t.goalie.so[0]}</button></th>
-      {hasSvp && <th scope="col" title={t.goalie.svp[1]}><button type="button">{t.goalie.svp[0]}</button></th>}
+      <th scope="col" class="dk-c"><abbr title={T.num}>{C.num}</abbr></th>
+      <th scope="col" class="dk-l">{C.name}</th>
+      <th scope="col"><abbr title={T.min}>{C.min}</abbr></th>
+      <th scope="col"><abbr title={T.ga}>{C.ga}</abbr></th>
+      <th scope="col"><abbr title={T.gp}>{C.gp}</abbr></th>
+      <th scope="col"><abbr title={T.w}>{C.w}</abbr></th>
+      <th scope="col"><abbr title={T.d}>{C.d}</abbr></th>
+      <th scope="col"><abbr title={T.l}>{C.l}</abbr></th>
+      <th scope="col"><abbr title={T.gaa}>{C.gaa}</abbr></th>
+      <th scope="col"><abbr title={T.so}>{C.so}</abbr></th>
+      {withA && <th scope="col"><abbr title={T.a}>{C.a}</abbr></th>}
+      {withPim && <th scope="col"><abbr title={T.pim}>{C.pim}</abbr></th>}
     </tr></thead>
     <tbody>
-      {rows.map((r) => (
-        <tr class="hl-duo-host">
-          <td class="hl-l"><span class="hl-twho"><PlayerFace file={r.photo} width={21} height={28} class="hl-tface" />{r.href ? <a href={r.href}>{r.name}</a> : <span>{r.name}</span>}{r.number && <span class="hl-dim">#{r.number}</span>}</span></td>
-          <td>{n(r.gp)}</td>
-          {hasWdl && <Fragment><td>{n(r.w)}</td><td>{n(r.d)}</td><td>{n(r.l)}</td></Fragment>}
-          <td>{n(r.ga)}</td><td class="hl-strong" data-v={r.gaa ?? 99}>{r.gaa == null ? "–" : decimal(r.gaa)}</td><td>{n(r.so)}</td>
-          {hasSvp && <td data-v={r.svp ?? -1}>{r.svp == null ? "–" : decimal(r.svp, 1)}</td>}
-        </tr>
-      ))}
+      {sorted.map((r) => {
+        const href = playerHref(r.id);
+        const avg = gaa(r.min, r.ga);
+        return (
+          <tr class="dk-face-host">
+            <td class="dk-c dk-num">{r.number ?? "–"}</td>
+            <td class="dk-l"><span class="dk-who">{r.id && <PlayerFace id={r.id} number={r.number} width={24} height={30} />}{href ? <a href={href}>{r.name}</a> : r.name}</span></td>
+            <td>{r.min ?? "–"}</td><td>{r.ga ?? "–"}</td><td>{r.gp ?? "–"}</td>
+            <td>{r.w ?? "–"}</td><td>{r.d ?? "–"}</td><td>{r.l ?? "–"}</td>
+            <td class="dk-strong">{avg != null ? decimal(avg) : "–"}</td>
+            <td>{r.so ?? "–"}</td>
+            {withA && <td>{r.a ?? "–"}</td>}
+            {withPim && <td>{r.pim ?? "–"}</td>}
+          </tr>
+        );
+      })}
     </tbody>
   </table>
 </div>
-<p class="hl-table-note">{hasSvp || fromClub ? t.goalie.clubNote : t.goalie.note}</p>
-<script>import "../scripts/sortable";</script>
+<style>
+  .dk-who { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .dk-who :global(.dk-face), .dk-who :global(.dk-numtile) { border-radius: 3px; }
+</style>

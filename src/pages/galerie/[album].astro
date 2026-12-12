@@ -1,33 +1,32 @@
 ---
-// Photo album: thumbnail grid with a photo viewer (src/components/PhotoGrid.astro).
-import { getImage } from "astro:assets";
+// One album: the photo grid with the viewer, the game it is from and the source.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
 import PhotoGrid from "../../components/PhotoGrid.astro";
-import { albums, type AlbumView } from "../../lib/gallery";
-import { formatDateLong, count } from "../../lib/format";
-import { useI18n, tx } from "../../i18n";
-
+import ScoreBox from "../../components/ScoreBox.astro";
+import { albums } from "../../lib/gallery";
+import { gameBySlug } from "../../lib/data";
+import { formatDateLong } from "../../lib/format";
+import { useI18n } from "../../i18n";
 export const getStaticPaths = () => albums.map((album) => ({ params: { album: album.slug }, props: { album } }));
-interface Props { album: AlbumView }
 const { album } = Astro.props;
-const { t } = useI18n();
-const title = tx(album.title);
-const A = t.album;
-const share = album.images[0] ? await getImage({ src: album.images[0].image, width: Math.min(1600, album.images[0].image.width), format: "webp" }) : null;
+const { t, locale } = useI18n();
+const G = t.gallery;
+const title = locale === "en" ? album.titleEn : album.title;
+const game = album.game ? gameBySlug(album.game) : undefined;
 ---
-<BaseLayout title={title} description={A.description(title)} image={share?.src}>
-  <div class="hl-container album">
-    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/galerie/">{t.gallery.title}</a></li><li aria-current="page">{title}</li></ol></nav>
-    <div class="hl-page-head">
-      <div class="hl-page-head__text">
-        <span class="hl-eyebrow">{[album.date && formatDateLong(album.date), count(album.images.length, ["fotka", "fotky", "fotek"], ["photo", "photos"])].filter(Boolean).join(" · ")}</span>
-        <h1 class="hl-h1">{title}</h1>
-      </div>
-    </div>
-    {album.description && <p class="hl-prose">{tx(album.description)}</p>}
+<BaseLayout title={title} description={`${title} – ${t.common.photos(album.images.length)}.`}>
+  <PageHead title={title} eyebrow={`${formatDateLong(album.date)} · ${t.common.photos(album.images.length)}`} crumbs={[{ href: "/galerie/", label: G.title }, { label: title }]}>
+    {game && <a class="dk-album-game" href={`/zapas/${game.slug}/`}><ScoreBox score={game.score} /> <span>{G.fromGame}</span></a>}
+  </PageHead>
+  <div class="dk-container">
+    {album.note && <p class="dk-note">{G.archiveNote}</p>}
     <PhotoGrid images={album.images} title={title} />
+    <p class="dk-source">{t.common.source}: {album.source === "archiv klubu" ? G.sourceArchive : G.sourceOldWeb}</p>
+    <p><a class="dk-more" href="/galerie/">← {t.album.back}</a></p>
   </div>
 </BaseLayout>
 <style>
-  .album { padding-top: var(--space-4); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4); }
+  .dk-album-game { display: inline-flex; gap: var(--space-2); align-items: center; font-weight: 700; color: var(--link); text-decoration: none; }
+  .dk-album-game:hover span { text-decoration: underline; }
 </style>

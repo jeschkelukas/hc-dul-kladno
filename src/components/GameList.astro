@@ -1,0 +1,99 @@
+---
+// A season's games as a list: date, stage, teams (ours in bold), the split score box and the result
+// letter, plus markers for a report and photos. With `filters`, chips filter the list by result and
+// home/away (plain JS; without it every game shows).
+import type { Game } from "../lib/types";
+import ScoreBox from "./ScoreBox.astro";
+import ResultBadge from "./ResultBadge.astro";
+import Icon from "./Icon.astro";
+import { L } from "../lib/data";
+import { gameDate, gameHref } from "../lib/view";
+import { albumOfGame } from "../lib/gallery";
+import { useI18n } from "../i18n";
+interface Props { games: Game[]; filters?: boolean; id?: string; compact?: boolean }
+const { games, filters = false, id = "games", compact = false } = Astro.props;
+const { t } = useI18n();
+const F = t.games.filter;
+const chips = [["all", F.all], ["w", F.w], ["d", F.d], ["l", F.l], ["home", F.home], ["away", F.away]] as const;
+---
+<div class="dk-games" data-games={id}>
+  {filters && (
+    <div class="dk-games__filters" role="group" aria-label={t.games.filters}>
+      {chips.map(([k, label]) => <button type="button" class="dk-chip" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>)}
+    </div>
+  )}
+  <ol class:list={["dk-games__list", { "dk-games__list--compact": compact }]}>
+    {games.map((g) => {
+      const href = gameHref(g);
+      const album = g.slug ? albumOfGame(g.slug) : undefined;
+      const meta = [g.stage ? L(g.stage) : null, g.round ? t.games.round(g.round) : null].filter(Boolean).join(" · ");
+      return (
+        <li class="dk-game" data-result={g.annulled ? "x" : g.result ?? "x"} data-side={g.ours ?? ""}>
+          <div class="dk-game__when">
+            <span class="dk-game__date">{gameDate(g) || t.games.noDate}</span>
+            {g.time && <span class="dk-game__time">{g.time}</span>}
+          </div>
+          <div class="dk-game__teams">
+            {meta && <span class="dk-eyebrow">{meta}</span>}
+            {href
+              ? <a href={href} class="dk-game__link"><span class:list={{ ours: g.ours === "home" }}>{g.home}</span> – <span class:list={{ ours: g.ours === "away" }}>{g.away}</span></a>
+              : <span class="dk-game__link"><span class:list={{ ours: g.ours === "home" }}>{g.home}</span> – <span class:list={{ ours: g.ours === "away" }}>{g.away}</span></span>}
+            {(g.scoreNote || g.annulled) && <span class="dk-game__note">{g.annulled ? t.common.annulled : L(g.scoreNote)}</span>}
+          </div>
+          <div class="dk-game__score">
+            <ScoreBox score={g.score} annulled={g.annulled} size="s" />
+            <ResultBadge result={g.result} annulled={g.annulled} />
+          </div>
+          {!compact && (
+            <div class="dk-game__extras">
+              {g.report && <span title={t.games.report}><Icon name="file" size={16} label={t.games.report} /></span>}
+              {album && <span title={t.games.photos}><Icon name="image" size={16} label={t.games.photos} /></span>}
+              {g.goals && <span title={t.games.sheet}><Icon name="target" size={16} label={t.games.sheet} /></span>}
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+  {filters && <p class="dk-empty" data-games-empty hidden>{t.games.none}</p>}
+</div>
+<style>
+  .dk-games__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .dk-games__list { list-style: none; margin: 0; padding: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  .dk-game { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when score" "teams score" "teams extras"; gap: 2px var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); position: relative; }
+  .dk-game:first-child { border-top: 0; }
+  .dk-game:hover { background: var(--surface-sunken); }
+  .dk-game__when { grid-area: when; display: flex; gap: var(--space-2); font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .dk-game__teams { grid-area: teams; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dk-game__link { color: var(--ink); text-decoration: none; font-weight: 500; }
+  a.dk-game__link::after { content: ""; position: absolute; inset: 0; }
+  a.dk-game__link:hover { text-decoration: underline; }
+  .dk-game__link .ours { font-weight: 800; }
+  .dk-game__note { font-size: 13px; color: var(--ink-muted); }
+  .dk-game__score { grid-area: score; display: flex; gap: var(--space-2); align-items: center; }
+  .dk-game__extras { grid-area: extras; display: flex; gap: var(--space-2); justify-content: flex-end; color: var(--ink-muted); }
+  @media (min-width: 720px) {
+    .dk-game { grid-template-columns: 150px minmax(0, 1fr) auto 70px; grid-template-areas: "when teams score extras"; padding-block: var(--space-3); }
+    .dk-game__when { flex-direction: column; gap: 0; font-size: 14px; }
+    .dk-games__list--compact .dk-game { grid-template-columns: 130px minmax(0, 1fr) auto; grid-template-areas: "when teams score"; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-games]").forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    if (!buttons.length) return;
+    const rows = [...root.querySelectorAll<HTMLElement>(".dk-game")];
+    const empty = root.querySelector<HTMLElement>("[data-games-empty]");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      const f = b.dataset.filter ?? "all";
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = f === "all" || r.dataset.result === f || r.dataset.side === f;
+        r.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }));
+  });
+</script>

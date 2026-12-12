@@ -1,0 +1,36 @@
+---
+// Aktuality: all articles or one topic (Reportáže / Klub), newest first, with topic chips and RSS.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../PageHead.astro";
+import NewsCard from "../NewsCard.astro";
+import Icon from "../Icon.astro";
+import { allNews, TOPICS, type Topic } from "../../lib/news";
+import { useI18n } from "../../i18n";
+interface Props { topic?: Topic }
+const { topic } = Astro.props;
+const { t, locale } = useI18n();
+const N = t.news;
+const all = await allNews();
+const list = topic ? all.filter((n) => n.data.topic === topic) : all;
+const title = topic ? `${N.title}: ${N.topics[topic]}` : N.title;
+---
+<BaseLayout title={title} description={N.lead}>
+  <PageHead title={topic ? N.topics[topic] : N.title} eyebrow={topic ? N.title : undefined} lead={N.lead} crumbs={topic ? [{ href: "/aktuality/", label: N.title }, { label: N.topics[topic] }] : [{ label: N.title }]} />
+  <div class="dk-container">
+    <div class="dk-news-bar">
+      <nav aria-label={N.filter}>
+        <ul class="dk-chips">
+          <li><a class="dk-chip" href="/aktuality/" aria-current={!topic ? "page" : undefined}>{N.topics.all}</a></li>
+          {TOPICS.map((k) => <li><a class="dk-chip" href={`/aktuality/${k}/`} aria-current={topic === k ? "page" : undefined}>{N.topics[k]}</a></li>)}
+        </ul>
+      </nav>
+      <a data-keep-path class="dk-more" href="/aktuality/rss.xml"><Icon name="file" size={16} /> {N.rss}</a>
+    </div>
+    {locale === "en" && <p class="dk-note">{N.czechOnly}</p>}
+    <ul class="dk-grid dk-plain">{list.map((n) => <li><NewsCard entry={n} headingLevel={2} /></li>)}</ul>
+  </div>
+</BaseLayout>
+<style>
+  .dk-news-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; margin-bottom: var(--space-5); }
+  .dk-plain { list-style: none; margin: 0; padding: 0; }
+</style>

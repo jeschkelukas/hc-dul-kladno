@@ -1,118 +1,54 @@
 ---
-// Final place of the A team in every season (1st place on top) and, in seasons when it played
-// alongside, of the B team. Seasons without a table and 2020/21 (not played, covid-19) are gaps in
-// the line; an arrow next to a dot marks promotion or relegation after the season. A plain list of
-// the same data follows for screen readers.
-import { seasons, squadPlace } from "../lib/archive";
-import type { CompetitionSummary } from "../lib/archive-rules";
+// Final placing in every season (1st place on top). Seasons without a known placing are gaps; the
+// first two seasons' titles are yellow dots. A plain list of the same data follows for screen readers.
+import { seasonIndex, L } from "../lib/data";
 import { useI18n } from "../i18n";
 const { t } = useI18n();
-type Squad = "A" | "B";
-const SQUADS: Squad[] = ["A", "B"];
-const points = seasons.map((s) => ({ s, A: squadPlace(s, "A"), B: squadPlace(s, "B") }));
-const hasB = points.some((p) => p.B?.place);
-const hasMove = points.some((p) => p.A?.move || p.B?.move);
-const maxTeams = Math.max(4, ...points.flatMap((p) => SQUADS.map((q) => p[q]?.teams ?? p[q]?.place ?? 0)));
-const W = 44, H = 26, PAD_L = 34, PAD_T = 28, PAD_B = 56;
+const points = [...seasonIndex].reverse();
+const max = Math.max(...points.map((p) => p.placement.rank ?? 0), 10);
+const W = 46, H = 22, PAD_L = 36, PAD_T = 24, PAD_B = 44;
 const width = PAD_L + points.length * W + 8;
-const height = PAD_T + (maxTeams - 1) * H + PAD_B;
-const xOf = (i: number) => PAD_L + i * W + W / 2;
-const yOf = (place: number) => PAD_T + (place - 1) * H;
-// Consecutive seasons with a place form one line; a gap breaks it.
-const linesOf = (q: Squad) => {
-  const segments: { i: number; place: number }[][] = [[]];
-  points.forEach((p, i) => {
-    const place = p[q]?.place;
-    if (place) segments.at(-1)!.push({ i, place });
-    else if (segments.at(-1)!.length) segments.push([]);
-  });
-  return segments.filter((g) => g.length > 1).map((g) => g.map((x) => `${xOf(x.i)},${yOf(x.place)}`).join(" "));
-};
-// Label above the dot unless the other squad is better placed that season (its label takes the top)
-// or the dot is a valley in its own line (lines climb away on both sides and would cross the label).
-const placeAt = (q: Squad, i: number) => points[i]?.[q]?.place ?? null;
-const labelBelow = (q: Squad, i: number) => {
-  const mine = placeAt(q, i)!, other = placeAt(q === "A" ? "B" : "A", i);
-  if (other) return mine > other || (mine === other && q === "B");
-  const prev = placeAt(q, i - 1), next = placeAt(q, i + 1);
-  return !!prev && !!next && prev < mine && next < mine;
-};
-const ticks = [...new Set([1, Math.ceil(maxTeams / 2), maxTeams])];
+const height = PAD_T + (max - 1) * H + PAD_B;
+const x = (i: number) => PAD_L + i * W + W / 2;
+const y = (r: number) => PAD_T + (r - 1) * H;
+const segments: { i: number; r: number }[][] = [[]];
+points.forEach((p, i) => {
+  if (p.placement.rank) segments.at(-1)!.push({ i, r: p.placement.rank });
+  else if (segments.at(-1)!.length) segments.push([]);
+});
+const lines = segments.filter((s) => s.length > 1).map((s) => s.map((q) => `${x(q.i)},${y(q.r)}`).join(" "));
+const ticks = [1, 5, 10, max].filter((v, i, a) => a.indexOf(v) === i && v <= max);
 const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
-const describe = (x: CompetitionSummary) =>
-  `${t.summary.place(x.place!)}${x.teams ? t.summary.of(x.teams) : ""}${x.move ? ` (${t.summary.move[x.move]})` : ""}`;
 ---
-<figure class="chart">
-  <figcaption>
-    <span class="hl-eyebrow">{t.chart.caption}</span>
-    {(hasB || hasMove) && (
-      <ul class="legend" aria-hidden="true">
-        <li><svg width="26" height="12"><line x1="1" x2="25" y1="6" y2="6" class="line line--A" /><circle cx="13" cy="6" r="4" class="dot dot--A" /></svg>{t.chart.squad.A}</li>
-        {hasB && <li><svg width="26" height="12"><line x1="1" x2="25" y1="6" y2="6" class="line line--B" /><circle cx="13" cy="6" r="4" class="dot dot--B" /></svg>{t.chart.squad.B}</li>}
-        {hasMove && <li><span class="move move--up">▲</span>{t.summary.move.up}</li>}
-        {hasMove && <li><span class="move move--down">▼</span>{t.summary.move.down}</li>}
-      </ul>
-    )}
-  </figcaption>
-  <div class="chart__scroll" data-scroll-label={t.chart.caption}>
+<figure class="dk-chart">
+  <div class="dk-chart__scroll" data-scroll-label={t.seasons.placement}>
     <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${width}px`} role="img" aria-labelledby="place-chart-desc">
-      <desc id="place-chart-desc">{t.chart.desc}</desc>
-      {ticks.map((t) => <g><line x1={PAD_L - 6} x2={width - 4} y1={yOf(t)} y2={yOf(t)} class="grid" /><text x={PAD_L - 10} y={yOf(t) + 4} class="tick" text-anchor="end">{t}.</text></g>)}
-      {SQUADS.map((q) => linesOf(q).map((l) => <polyline points={l} class:list={["line", `line--${q}`]} />))}
+      <desc id="place-chart-desc">{t.seasons.chartDesc}</desc>
+      {ticks.map((v) => <g><line x1={PAD_L - 6} x2={width - 4} y1={y(v)} y2={y(v)} class="grid" /><text x={PAD_L - 10} y={y(v) + 4} class="tick" text-anchor="end">{v}.</text></g>)}
+      {lines.map((l) => <polyline points={l} class="line" />)}
       {points.map((p, i) => (
         <g>
-          {SQUADS.map((q) => {
-            const x = p[q];
-            if (!x?.place) return null;
-            const y = yOf(x.place);
-            return (
-              <g>
-                <circle cx={xOf(i)} cy={y} r={x.place === 1 ? 7 : 5} class:list={["dot", `dot--${q}`, { "dot--gold": x.place === 1, "dot--now": !x.final }]} />
-                <text x={xOf(i)} y={labelBelow(q, i) ? y + 20 : y - 10} class:list={["val", `val--${q}`]} text-anchor="middle">{x.place}.</text>
-                {x.move && <text x={xOf(i) + 10} y={y + 5} class:list={["move", `move--${x.move}`]}>{x.move === "up" ? "▲" : "▼"}</text>}
-                <title>{p.s.label}{hasB ? ` · ${t.chart.squad[q]}` : ""}: {x.final ? t.summary.final : t.summary.running} {describe(x)}</title>
-              </g>
-            );
-          })}
-          {!p.A?.place && !p.B?.place && <text x={xOf(i)} y={PAD_T + ((maxTeams - 1) * H) / 2} class="gap" text-anchor="middle">{p.s.status === "cancelled" ? "covid" : "–"}</text>}
-          <text x={xOf(i)} y={height - 24} class="season" text-anchor="middle">{short(p.s.id)}</text>
+          {p.placement.rank
+            ? <g><circle cx={x(i)} cy={y(p.placement.rank)} r={p.placement.rank === 1 ? 8 : 5.5} class:list={["dot", { "dot--gold": p.placement.rank === 1 }]} />
+                <text x={x(i)} y={y(p.placement.rank) - 12} class="val" text-anchor="middle">{p.placement.rank}.</text>
+                <title>{p.label}: {L(p.placement)}</title></g>
+            : <text x={x(i)} y={PAD_T + ((max - 1) * H) / 2} class="gap" text-anchor="middle">–<title>{p.label}: {L(p.placement)}</title></text>}
+          <text x={x(i)} y={height - 16} class="season" text-anchor="middle">{short(p.id)}</text>
         </g>
       ))}
     </svg>
   </div>
-  <ul class="visually-hidden">
-    {points.map((p) => {
-      const parts = SQUADS.filter((q) => p[q]?.place).map((q) => `${hasB ? `${t.chart.squad[q]} ` : ""}${describe(p[q]!)}`);
-      return <li>{p.s.label}: {parts.length ? parts.join("; ") : p.s.status === "cancelled" ? t.summary.notPlayed : t.summary.noTable}</li>;
-    })}
-  </ul>
+  <ul class="visually-hidden">{points.map((p) => <li>{p.label}: {L(p.placement)}</li>)}</ul>
 </figure>
 <style>
-  .chart { margin: 0 0 var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
-  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-  .legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink-muted); }
-  .legend li { display: inline-flex; align-items: center; gap: 6px; }
-  .legend svg { display: block; overflow: visible; }
-  .chart__scroll { overflow-x: auto; position: relative; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-2) 0; }
-  .chart__scroll svg { display: block; width: 100%; height: auto; max-width: none; font-family: var(--font-display); }
+  .dk-chart { margin: 0 0 var(--space-6); }
+  .dk-chart__scroll { overflow-x: auto; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-2) 0; }
+  .dk-chart svg { display: block; width: 100%; height: auto; max-width: none; font-family: var(--font-display); }
   .grid { stroke: var(--line); stroke-width: 1; }
-  .tick, .season { fill: var(--ink-muted); font-size: 13px; font-weight: 600; }
-  .gap { fill: var(--ink-muted); font-size: 12px; }
-  .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
-  .line--A { stroke: var(--jersey-blue); }
-  .line--B { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 5 4; }
-  :global([data-theme="dark"]) .line--A { stroke: var(--link); }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .line--A { stroke: var(--link); } }
-  .dot { fill: var(--surface-raised); stroke-width: 2.5; }
-  .dot--A { stroke: var(--jersey-blue); }
-  .dot--B { stroke: var(--line-strong); stroke-width: 2; }
-  :global([data-theme="dark"]) .dot--A { stroke: var(--link); }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dot--A { stroke: var(--link); } }
-  .dot--gold { fill: var(--accent); stroke: var(--accent); }
-  .dot--now { stroke-dasharray: 3 2; }
-  .val { fill: var(--ink); font-size: 13px; font-weight: 700; }
-  .val--B { fill: var(--ink-muted); font-weight: 600; }
-  .move { font-size: 11px; }
-  text.move--up, span.move--up { fill: var(--win); color: var(--win); }
-  text.move--down, span.move--down { fill: var(--loss); color: var(--loss); }
+  .tick, .season { fill: var(--ink-muted); font-size: 12px; font-weight: 800; }
+  .gap { fill: var(--ink-muted); font-size: 14px; }
+  .line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .dot { fill: var(--surface-raised); stroke: var(--ink); stroke-width: 2.5; }
+  .dot--gold { fill: var(--accent); }
+  .val { fill: var(--ink); font-size: 12px; font-weight: 900; }
 </style>

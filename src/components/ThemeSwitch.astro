@@ -1,5 +1,5 @@
 ---
-// Display mode: Systém (default) / Světlý / Tmavý, stored in localStorage ("hl-theme"). The inline
+// Display mode: Systém (default) / Světlý / Tmavý, stored in localStorage ("dk-theme"). The inline
 // script in BaseLayout applies the choice before first paint, so nothing flashes on load.
 import Icon from "./Icon.astro";
 import { useI18n } from "../i18n";
@@ -35,7 +35,7 @@ const options = [
 
 <script>
   // Every switch on the page stays in sync; "system" removes the stored choice.
-  const KEY = "hl-theme";
+  const KEY = "dk-theme";
   const apply = (value: string) => {
     if (value === "light" || value === "dark") document.documentElement.dataset.theme = value;
     else delete document.documentElement.dataset.theme;

@@ -1,12 +1,6 @@
 ---
-// /zapasy/ — the current season (GameStats).
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import MatchesView from "../../components/pages/MatchesView.astro";
-import { seasons } from "../../lib/archive";
-const season = seasons.find((s) => s.status === "current")!;
-import { useI18n } from "../../i18n";
-const { t } = useI18n();
+// Zápasy: the newest full season (2014/15); other seasons at /zapasy/<season>/.
+import GamesView from "../../components/views/GamesView.astro";
+import { lastFullSeason } from "../../lib/data";
 ---
-<BaseLayout title={t.matches.title} description={t.matches.description(season.label)} ticker>
-  <div class="hl-container"><MatchesView season={season} /></div>
-</BaseLayout>
+<GamesView season={lastFullSeason} />

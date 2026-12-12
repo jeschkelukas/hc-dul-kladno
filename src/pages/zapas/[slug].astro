@@ -1,74 +1,241 @@
 ---
-// Match detail: scoreboard, facts, timeline (Průběh), both line-ups (Sestavy), report and photos.
-// URL /zapas/YYYY-MM-DD-<opponent>/ as on the old widgets. Live games refresh from /api/live.
+// One game: the split score hero (home on coal, away on yellow), periods and penalties, the goal
+// timeline with times, assists and the running score, our line-up and the penalties from the game
+// sheet, the report verbatim with its author, photos, notes and sources.
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Scoreboard from "../../components/Scoreboard.astro";
-import FactPanel from "../../components/FactPanel.astro";
-import Timeline from "../../components/Timeline.astro";
-import Lineup from "../../components/Lineup.astro";
-import MatchReport from "../../components/MatchReport.astro";
+import ScoreBox from "../../components/ScoreBox.astro";
+import ResultBadge from "../../components/ResultBadge.astro";
+import NoteList from "../../components/NoteList.astro";
+import SourceList from "../../components/SourceList.astro";
 import Icon from "../../components/Icon.astro";
-import { detailMatches } from "../../lib/matches";
-import { formatDate, seasonLabel } from "../../lib/format";
-import { playerHref, playerName } from "../../lib/players";
-import { GAMESTATS_URL } from "../../lib/current";
-import type { MatchView } from "../../lib/model";
+import type { Goal, PersonRef } from "../../lib/types";
+import { gamesWithPage, seasonById, L } from "../../lib/data";
+import { albumOfGame } from "../../lib/gallery";
+import { formatDate } from "../../lib/format";
+import { gameHref, personName, playerHref, seasonLabel } from "../../lib/view";
+import { useI18n } from "../../i18n";
 
-export const getStaticPaths = () => detailMatches.map((match) => ({ params: { slug: match.slug! }, props: { match } }));
-interface Props { match: MatchView }
-const { match: m } = Astro.props;
-const title = `${m.home} – ${m.away}${m.score && m.status !== "upcoming" ? ` ${m.score[0]}:${m.score[1]}` : ""}`;
-const archiveHref = m.source === "archive" ? `/zapasy/${m.seasonId}/` : "/zapasy/";
-const followLive = m.source === "gamestats" && !m.exhibition && (m.status === "live" || m.status === "upcoming" || m.status === "played");
-import { useI18n, tx } from "../../i18n";
-const { t } = useI18n();
+export const getStaticPaths = () => gamesWithPage.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+const { game } = Astro.props;
+const { t, locale } = useI18n();
+const G = t.game;
+const season = seasonById(game.seasonId)!;
+const siblings = season.games.filter((g) => g.slug);
+const i = siblings.findIndex((g) => g.slug === game.slug);
+const prev = siblings[i - 1], next = siblings[i + 1];
+const entry = game.report ? await getEntry("news", game.report) : undefined;
+const Report = entry ? (await render(entry)).Content : null;
+const album = albumOfGame(game.slug!);
+const title = `${game.home} – ${game.away}${game.score ? ` ${game.score[0]}:${game.score[1]}` : ""}`;
+const meta = [formatDate(game.date!), game.time, game.venue].filter(Boolean).join(" · ");
+const stage = [L(game.stage), game.round ? t.games.round(game.round) : null].filter(Boolean).join(" · ");
+const anyUncertain = (game.goals ?? []).some((g) => g.uncertain) || (game.penalties ?? []).some((p) => p.uncertain);
+const who = (ref: PersonRef | null) => {
+  const name = personName(ref);
+  return { name, href: playerHref(ref?.id), number: ref?.number };
+};
+const periodOf = (g: Goal) => (g.period > 3 ? t.game.shootout : `${g.period}.`);
+const typeLabel = (x: string | null) => (x && G.type[x] ? G.type[x] : x);
+const lineup = game.lineup;
+const sorted = lineup ? [...lineup.players].sort((a, b) => Number(b.goalie) - Number(a.goalie) || (a.number ?? 999) - (b.number ?? 999)) : [];
+const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${game.venue}` : ""}. ${L(season.competition)} ${season.label}.`;
 ---
-<BaseLayout title={title} description={`${title}${m.date ? `, ${formatDate(m.date)}` : ""}. ${tx(m.competition)}.`}>
-  <div class="hl-container detail">
-    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/zapasy/">{t.nav.zapasy}</a></li>{m.source === "archive" && <li><a href={archiveHref}>{seasonLabel(m.seasonId)}</a></li>}<li aria-current="page">{m.home} – {m.away}</li></ol></nav>
-    <h1 class="visually-hidden">{title}</h1>
-    <Scoreboard match={m} />
-    {m.exhibition?.article && <p class="detail__event"><a class="hl-btn hl-btn--secondary" href={`/aktuality/${m.exhibition.article}/`}><Icon name="file" />{t.game.eventArticle}</a></p>}
-    {m.notes.slice(0, 2).map((n) => <FactPanel note={n} />)}
+<BaseLayout title={title} description={description} type="article">
+  <div class="dk-container">
+    <nav aria-label="Breadcrumb" class="dk-crumbs-wrap"><ol class="dk-crumbs">
+      <li><a href="/">{t.nav.home}</a></li><li><a href={`/zapasy/${season.id}/`}>{t.games.title} {season.label}</a></li><li aria-current="page">{game.home} – {game.away}</li>
+    </ol></nav>
+  </div>
 
-    <div class="detail__cols">
-      <section aria-labelledby="prubeh" data-live-section>
-        <h2 class="hl-h2" id="prubeh">{t.game.progress}</h2>
-        <div data-live-timeline>
-          {m.goals?.length ? <Timeline match={m} />
-            : m.scorers.length ? (
-              <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">{t.game.pointsCaption}</caption>
-                <thead><tr><th class="hl-l" scope="col">{t.lineup.player}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th></tr></thead>
-                <tbody>{m.scorers.map((s) => <tr><td class="hl-l">{playerHref(s.name) ? <a href={playerHref(s.name)!}>{playerName(s.name)}</a> : s.name}</td><td>{s.g}</td><td>{s.a}</td><td class="hl-strong">{s.pts}</td></tr>)}</tbody>
-              </table></div>
-            )
-            : <p class="hl-empty">{m.status === "upcoming" ? t.game.notYet : t.game.noProgress}</p>}
-        </div>
-      </section>
+  <section class="dk-split" aria-labelledby="game-h">
+    <div class="dk-split__home"><span class="dk-split__team">{game.home}</span></div>
+    <div class="dk-split__mid">
+      <span class="dk-eyebrow dk-split__stage">{stage || L(season.competition)}</span>
+      <ScoreBox score={game.score} annulled={game.annulled} size="l" />
+      <ResultBadge result={game.result} annulled={game.annulled} />
+    </div>
+    <div class="dk-split__away"><span class="dk-split__team">{game.away}</span></div>
+    <h1 id="game-h" class="visually-hidden">{title}</h1>
+  </section>
 
-      {m.lineups && m.lineups.length > 0 && (
-        <section aria-labelledby="sestavy">
-          <h2 class="hl-h2" id="sestavy">{t.game.lineups}</h2>
-          <div class="detail__lineups">{m.lineups.map((l) => <Lineup lineup={l} />)}</div>
+  <div class="dk-container">
+    <p class="dk-meta">{meta}</p>
+    {(game.scoreNote || game.annulled) && <p class="dk-meta dk-meta--note">{game.annulled ? t.common.annulled : L(game.scoreNote)}</p>}
+    <dl class="dk-facts dk-game-facts">
+      <div><dt>{G.periods}</dt><dd>{game.periods ? game.periods.map((p) => `${p[0]}:${p[1]}`).join(", ") : "–"}</dd></div>
+      {game.shootout && <div><dt>{G.shootout}</dt><dd>{game.shootout[0]}:{game.shootout[1]}</dd></div>}
+      {game.penaltiesCount && <div><dt>{G.penalties}</dt><dd>{game.penaltiesCount[0]}:{game.penaltiesCount[1]}</dd></div>}
+      {game.pim && <div><dt>{G.pim}</dt><dd>{game.pim[0]}:{game.pim[1]}</dd></div>}
+      {game.onIce && <div><dt>{t.common.forfeit}</dt><dd>{game.onIce[0]}:{game.onIce[1]}</dd></div>}
+    </dl>
+    <NoteList notes={game.notes} />
+
+    <div class="dk-cols dk-section">
+      <div class="dk-main">
+        <section aria-labelledby="goals-h">
+          <h2 class="dk-h2 dk-bar" id="goals-h">{G.goals}</h2>
+          {game.goals ? (
+            <ol class="dk-goals">
+              {game.goals.map((g) => {
+                const s = who(g.scorer);
+                return (
+                  <li class:list={["dk-goal", `dk-goal--${g.side}`, { "dk-goal--ours": g.ours }]}>
+                    <span class="dk-goal__time">{g.clock ?? "–"}<small>{periodOf(g)}</small></span>
+                    <span class="dk-goal__who">
+                      <span class="dk-goal__team">{g.side === "home" ? game.home : game.away}</span>
+                      <span class="dk-goal__scorer">{s.number != null && <span class="dk-num">#{s.number} </span>}{s.href ? <a href={s.href}>{s.name}</a> : s.name}{g.uncertain && <span title={t.common.uncertain}>*</span>}</span>
+                      {g.assists.length > 0 && <span class="dk-goal__assists">{g.assists.map((a, k) => { const x = who(a); return <>{k > 0 && ", "}{x.href ? <a href={x.href}>{x.name}</a> : x.name}</>; })}</span>}
+                      {g.type && <span class="dk-badge">{typeLabel(g.type)}</span>}
+                    </span>
+                    <span class="dk-goal__score dk-num">{g.score[0]}:{g.score[1]}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : game.scorers ? (
+            <div class="dk-scorer-cols">
+              {(["home", "away"] as const).map((side) => (
+                <div><h3 class="dk-h3">{side === "home" ? game.home : game.away}</h3>
+                  {game.scorers?.[side]?.length ? <ul class="dk-list">{game.scorers[side]!.map((s) => <li>{s.id && playerHref(s.id) ? <a href={playerHref(s.id)!}>{personName(s)}</a> : s.name ?? "?"}{s.goals > 1 && ` ${s.goals}×`}{s.note && <span class="dk-muted"> ({s.note})</span>}</li>)}</ul> : <p class="dk-muted">–</p>}
+                </div>
+              ))}
+            </div>
+          ) : <p class="dk-muted">{G.noGoalDetail}</p>}
+          {anyUncertain && <p class="dk-note">{G.uncertainMark}</p>}
         </section>
-      )}
+
+        {Report && entry && (
+          <section class="dk-section" aria-labelledby="report-h">
+            <h2 class="dk-h2 dk-bar" id="report-h">{entry.data.decision ? G.decision : G.report}</h2>
+            <div class="dk-prose" lang={locale === "en" ? "cs" : undefined}><Report /></div>
+            <p class="dk-note">{entry.data.author ? G.author(entry.data.author) : G.noAuthor}</p>
+            {game.stars && (
+              <div class="dk-stars"><h3 class="dk-h3">{G.stars}</h3>
+                <ol>{game.stars.map((s) => <li>{s.id ? <a href={`/hrac/${s.id}/`}>{s.name}</a> : s.name} <span class="dk-muted" lang="cs">– {s.note}</span></li>)}</ol>
+              </div>
+            )}
+          </section>
+        )}
+
+        {game.penalties && game.penalties.length > 0 && (
+          <section class="dk-section" aria-labelledby="pen-h">
+            <h2 class="dk-h2 dk-bar" id="pen-h">{G.penaltyList}</h2>
+            <div class="dk-table-wrap">
+              <table class="dk-table">
+                <caption class="visually-hidden">{G.penaltyList}</caption>
+                <thead><tr><th scope="col" class="dk-l">{G.time}</th><th scope="col" class="dk-l">{t.player.team}</th><th scope="col" class="dk-l">{t.stats.cols.name}</th><th scope="col">Min</th></tr></thead>
+                <tbody>
+                  {game.penalties.map((p) => { const x = who(p.player); return (
+                    <tr class:list={{ "dk-dim": !p.ours }}>
+                      <td class="dk-l dk-num">{p.clock ?? "–"}</td>
+                      <td class="dk-l">{p.side === "home" ? game.home : game.away}</td>
+                      <td class="dk-l">{x.number != null && `#${x.number} `}{x.href ? <a href={x.href}>{x.name}</a> : x.name}{p.uncertain && "*"}</td>
+                      <td>{p.minutes ?? "–"}</td>
+                    </tr>); })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="dk-aside">
+        {lineup && (
+          <section aria-labelledby="lineup-h">
+            <h2 class="dk-h3" id="lineup-h">{G.lineup}</h2>
+            <p class="dk-note">{lineup.marked ? G.lineupMarked : G.lineupUnmarked}</p>
+            <ul class="dk-lineup">
+              {sorted.map((p) => (
+                <li class:list={{ struck: p.struck }}>
+                  <span class="dk-num dk-lineup__n">{p.number ?? "–"}</span>
+                  <span>{p.id && playerHref(p.id) ? <a href={playerHref(p.id)!}>{p.name}</a> : p.name}{p.goalie && <span class="dk-muted"> ({t.posShort.G})</span>}{p.captain && <span class="dk-muted"> ({p.captain})</span>}{p.struck && <span class="visually-hidden"> – {G.struck}</span>}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {game.goalies && game.goalies.length > 0 && (
+          <section aria-labelledby="goalies-h">
+            <h2 class="dk-h3" id="goalies-h">{G.goalies}</h2>
+            <ul class="dk-list">
+              {game.goalies.map((k) => <li>{k.side === "home" ? game.home : game.away}: {k.number != null && `#${k.number} `}{k.id && playerHref(k.id) ? <a href={playerHref(k.id)!}>{personName(k)}</a> : k.name}{k.from && k.from !== "00:00" && <span class="dk-muted"> ({G.goalieFrom(k.from)})</span>}</li>)}
+            </ul>
+          </section>
+        )}
+        {album && (
+          <section aria-labelledby="photos-h">
+            <h2 class="dk-h3" id="photos-h">{G.photos}</h2>
+            <a href={`/galerie/${album.slug}/`} class="dk-album-teaser">
+              {album.cover && <Image src={album.cover} alt="" widths={[360, 560]} sizes="360px" />}
+              <span>{t.common.photos(album.images.length)} <Icon name="arrow" size={16} /></span>
+            </a>
+          </section>
+        )}
+        {game.links.length > 0 && (
+          <section aria-labelledby="links-h">
+            <h2 class="dk-h3" id="links-h">{G.links}</h2>
+            <ul class="dk-list">{game.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> <span class="dk-muted">{t.common.externalNote}</span></li>)}</ul>
+          </section>
+        )}
+        {game.sheet && <p class="dk-note"><strong>{G.sheet}:</strong> {G.sheetNote}</p>}
+        <SourceList sources={game.sources} />
+      </aside>
     </div>
 
-    <MatchReport match={m} />
-
-    <p class="detail__links">
-      <a class="hl-btn hl-btn--ghost" href={archiveHref}><Icon name="back" />{t.game.allGames}</a>
-      {m.gamestatsUrl && <a class="hl-btn hl-btn--ghost" href={m.gamestatsUrl} target="_blank" rel="noopener">{t.game.onGamestats}<Icon name="external" size={16} /></a>}
-    </p>
+    <nav class="dk-pager" aria-label={G.allGames(season.label)}>
+      {prev ? <a href={gameHref(prev)!} rel="prev"><small>{G.prev}</small>{prev.home} – {prev.away}</a> : <span></span>}
+      <a href={`/zapasy/${season.id}/`} class="dk-pager__all">{G.allGames(seasonLabel(season.id))}</a>
+      {next ? <a href={gameHref(next)!} rel="next"><small>{G.next}</small>{next.home} – {next.away}</a> : <span></span>}
+    </nav>
   </div>
-  {followLive && <script is:inline src="/live.js" defer data-live-follow={m.slug} data-date={m.date} data-status={m.status} data-ours={m.ours} data-labels={JSON.stringify({ playing: t.match.playingNow, periods: t.match.periodNames, note: t.game.liveNote, source: m.gamestatsUrl ?? GAMESTATS_URL, score: t.game.liveScore, goal: t.game.liveGoal })}></script>}
 </BaseLayout>
+
 <style>
-  .detail { display: flex; flex-direction: column; gap: var(--space-5); padding-top: var(--space-4); }
-  .detail__cols { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
-  .detail__cols section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-  .detail__lineups { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 720px) { .detail__lineups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .detail__event { margin: 0; display: flex; justify-content: center; }
-  .detail__links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
+  .dk-crumbs-wrap { padding-block: var(--space-4); }
+  .dk-split { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; background: linear-gradient(90deg, var(--coal) 0 50%, var(--mine-yellow) 50% 100%); min-height: 180px; }
+  .dk-split__home, .dk-split__away { display: flex; align-items: center; padding: var(--space-5) var(--space-4); }
+  .dk-split__home { justify-content: flex-end; color: #F4F2EC; text-align: right; }
+  .dk-split__away { justify-content: flex-start; color: var(--coal); }
+  .dk-split__team { font-family: var(--font-display); font-weight: 900; font-size: clamp(16px, 3.4vw, 32px); line-height: 1.05; text-transform: uppercase; max-width: 14ch; }
+  .dk-split__mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-2); }
+  .dk-split__mid :global(.dk-score) { box-shadow: 0 0 0 4px var(--surface-raised), var(--shadow-pop); }
+  .dk-split__stage { background: var(--surface-raised); color: var(--ink); padding: 3px 8px; border-radius: var(--radius-sm); text-align: center; max-width: 30ch; }
+  .dk-meta { margin: var(--space-4) 0 0; font-weight: 600; }
+  .dk-meta--note { margin-top: var(--space-1); color: var(--ink-muted); font-weight: 500; }
+  .dk-game-facts { margin-top: var(--space-4); }
+  .dk-main { min-width: 0; }
+  .dk-aside { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+  .dk-goals { list-style: none; margin: var(--space-4) 0 0; padding: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  .dk-goal { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+  .dk-goal:first-child { border-top: 0; }
+  .dk-goal--ours { box-shadow: inset 5px 0 0 var(--accent); }
+  .dk-goal__time { font-family: var(--font-display); font-weight: 900; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; line-height: 1.1; }
+  .dk-goal__time small { font-size: 11px; color: var(--ink-muted); font-weight: 800; }
+  .dk-goal__who { display: flex; flex-wrap: wrap; gap: 2px var(--space-2); align-items: baseline; min-width: 0; }
+  .dk-goal__team { flex-basis: 100%; font-size: 12px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .dk-goal__scorer { font-weight: 700; }
+  .dk-goal__assists { color: var(--ink-muted); font-size: 14px; }
+  .dk-goal__assists::before { content: "("; } .dk-goal__assists::after { content: ")"; }
+  .dk-goal__score { font-family: var(--font-display); font-weight: 900; font-size: 18px; }
+  .dk-goal a, .dk-lineup a, .dk-list a, .dk-stars a { color: inherit; }
+  .dk-scorer-cols { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-4); }
+  .dk-list { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .dk-lineup { list-style: none; margin: var(--space-3) 0 0; padding: 0; columns: 2 150px; column-gap: var(--space-4); font-size: 15px; }
+  .dk-lineup li { display: flex; gap: var(--space-2); padding-block: 3px; break-inside: avoid; }
+  .dk-lineup__n { min-width: 26px; text-align: right; font-weight: 700; color: var(--ink-muted); }
+  .dk-lineup li.struck { color: var(--ink-muted); text-decoration: line-through; }
+  .dk-stars { margin-top: var(--space-4); }
+  .dk-stars ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+  .dk-album-teaser { display: block; position: relative; border-radius: var(--radius-lg); overflow: hidden; color: var(--on-band); text-decoration: none; margin-top: var(--space-2); }
+  .dk-album-teaser :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+  .dk-album-teaser span { position: absolute; left: var(--space-3); bottom: var(--space-3); background: var(--coal); padding: 4px 10px; border-radius: var(--radius-sm); font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
+  .dk-pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: center; border-top: 1px solid var(--line); padding-top: var(--space-5); }
+  .dk-pager a { color: var(--ink); text-decoration: none; font-weight: 700; display: flex; flex-direction: column; }
+  .dk-pager a:hover { text-decoration: underline; }
+  .dk-pager small { color: var(--ink-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .dk-pager a[rel="next"] { text-align: right; }
+  .dk-pager__all { text-align: center; color: var(--link) !important; }
+  @media (max-width: 600px) { .dk-pager { grid-template-columns: 1fr 1fr; } .dk-pager__all { grid-column: 1 / -1; order: 3; } .dk-split { min-height: 150px; } }
 </style>

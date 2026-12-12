@@ -1,8 +1,12 @@
 ---
-// V/R/P from HC Lány's point of view, always with the letter (never colour alone).
-import { RESULT_LETTER, RESULT_WORD, type Result } from "../lib/model";
-interface Props { result: Result | null; note?: string | null; size?: "xs" | "s" | "m"; noTitle?: boolean }
-const { result, note, size = "m", noTitle = false } = Astro.props;
-const suffix = note && /pp|sn/i.test(note) ? ` ${note.toUpperCase()}` : "";
+// Result letter V / R / P (W / D / L) from HC Důl Kladno's side; annulled games show a dash.
+import type { Result } from "../lib/types";
+import { useI18n } from "../i18n";
+interface Props { result: Result | null; annulled?: boolean }
+const { result, annulled = false } = Astro.props;
+const { t } = useI18n();
 ---
-{result && <span class={`hl-result hl-result--${result}`} style={size === "s" ? "min-width:20px;height:20px;font-size:12px;line-height:1" : size === "xs" ? "min-width:17px;height:17px;font-size:11px;line-height:1;padding:0 3px" : undefined} title={noTitle ? undefined : `${RESULT_WORD[result]}${suffix ? ` (${note})` : ""}`}><span aria-hidden="true">{RESULT_LETTER[result]}{suffix}</span><span class="visually-hidden">{RESULT_WORD[result]}{suffix}</span></span>}
+{result && !annulled
+  ? <abbr class={`dk-result dk-result--${result}`} title={t.result.word[result]}>{t.result.letter[result]}</abbr>
+  : <span class="dk-result dk-result--x" title={annulled ? t.common.annulled : undefined}>–</span>}
+<style>abbr.dk-result { text-decoration: none; }</style>

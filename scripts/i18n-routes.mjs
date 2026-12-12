@@ -7,10 +7,10 @@ import { join, relative, dirname } from "node:path";
 
 const PAGES = new URL("../src/pages/", import.meta.url).pathname;
 /** @type {Record<string, string>} */
-const SECTIONS = { zapasy: "games", zapas: "game", tabulka: "standings", statistiky: "stats", soupiska: "roster", hrac: "player", aktuality: "news", galerie: "gallery", klub: "club", sezony: "past-seasons", kontakt: "contact", soukromi: "privacy" };
+const SECTIONS = { zapasy: "games", zapas: "game", tabulka: "standings", statistiky: "stats", soupiska: "roster", hrac: "player", aktuality: "news", galerie: "gallery", klub: "club", sezony: "seasons", kronika: "chronicle", kontakt: "contact", soukromi: "privacy" };
 /** @type {Record<string, string>} */
-const SEGMENTS = { reporty: "reports", klub: "club", akce: "events", strana: "page" };
-const SKIP = new Set(["build.json.ts", "data/snapshot.json.ts", "aktuality/rss.xml.ts"]);
+const SEGMENTS = { reporty: "reports", klub: "club" };
+const SKIP = new Set(["aktuality/rss.xml.ts"]);
 
 /** @param {string} dir @returns {string[]} */
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? (f === "en" && dir === PAGES ? [] : walk(join(dir, f))) : [join(dir, f)]));

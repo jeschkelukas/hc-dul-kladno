@@ -1,73 +1,33 @@
 ---
-// Roster of the current season grouped by position, then every player in the club's history A–Z.
+// Hráči: everyone with a profile, alphabetically by surname, with their seasons in the club.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
 import PlayerCard from "../../components/PlayerCard.astro";
-import RosterSwitcher from "../../components/RosterSwitcher.astro";
-import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL } from "../../lib/current";
-import { people } from "../../lib/people";
-import { playerHref } from "../../lib/players";
-import { seasonLabel } from "../../lib/format";
+import { playersWithSeasons, seasons, seasonsWithRoster } from "../../lib/data";
+import { playerSeasons } from "../../lib/derive";
 import { useI18n } from "../../i18n";
 const { t } = useI18n();
-
-const active = currentPlayers.filter((p) => (p.gp ?? 0) > 0 || p.number != null);
-const groups = [
-  { id: "brankari", label: t.roster.groups.goalies, players: active.filter((p) => p.position === GOALIE) },
-  { id: "obranci", label: t.roster.groups.defense, players: active.filter((p) => p.position === "Obránce") },
-  { id: "utocnici", label: t.roster.groups.forwards, players: active.filter((p) => p.position === "Útočník" || (p.position !== GOALIE && p.position !== "Obránce")) },
-].map((g) => ({ ...g, players: [...g.players].sort((a, b) => (a.number ?? 99) - (b.number ?? 99)) })).filter((g) => g.players.length);
-
-const history = people.map((p) => {
-  const ids = [...new Set([...p.career.map((c) => c.seasonId), ...(p.gsName ? ["2026-27"] : [])])].sort();
-  return { ...p, first: ids[0], last: ids.at(-1), count: ids.length };
-}).filter((p) => p.count > 0).sort((a, b) => a.name.split(" ").at(-1)!.localeCompare(b.name.split(" ").at(-1)!, "cs") || a.name.localeCompare(b.name, "cs"));
-const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(0).toUpperCase()))];
+const R = t.roster;
+const list = [...playersWithSeasons].sort((a, b) => a.last.localeCompare(b.last, "cs") || a.first.localeCompare(b.first, "cs")).map((p) => {
+  const lines = playerSeasons(seasons, p.slug);
+  const labels = lines.map((l) => l.season.label).reverse();
+  const span = labels.length > 2 ? `${labels[0]}–${labels.at(-1)}` : labels.join(", ");
+  return { p, number: lines[0]?.number ?? null, span };
+});
 ---
-<BaseLayout title={t.roster.title} description={t.roster.description(CURRENT_SEASON_LABEL)}>
-  <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(CURRENT_SEASON_LABEL)} · {LEAGUE_LABEL}</span><h1 class="hl-h1">{t.roster.title}</h1></div><RosterSwitcher current={CURRENT_SEASON_ID} /></div>
-    {groups.map((g) => (
-      <section class="pos" aria-labelledby={`pos-${g.id}`}>
-        <h2 class="hl-h2" id={`pos-${g.id}`}>{g.label}</h2>
-        <div class="roster">
-          {g.players.map((p) => (
-            <PlayerCard href={playerHref(p.name)} name={p.name} number={p.number} position={p.position} photo={p.photo} goalie={p.position === GOALIE}
-              stats={p.goalie ? { gp: p.goalie.gp, ga: p.goalie.ga, gaa: p.goalie.gaa } : { gp: p.gp, g: p.g, a: p.a, pts: p.pts }} />
-          ))}
-        </div>
-      </section>
-    ))}
-
-    <section class="history" aria-labelledby="history-title">
-      <h2 class="hl-h2" id="history-title">{t.roster.history}</h2>
-      <p class="hl-muted">{t.roster.historyText(history.length)}</p>
-      <nav class="history__letters" aria-label={t.roster.letters}>{letters.map((l) => <a href={`#pismeno-${l}`}>{l}</a>)}</nav>
-      {letters.map((l) => (
-        <div class="history__group" id={`pismeno-${l}`}>
-          <h3 class="hl-eyebrow">{l}</h3>
-          <ul>
-            {history.filter((p) => p.name.split(" ").at(-1)!.charAt(0).toUpperCase() === l).map((p) => (
-              <li><a href={`/hrac/${p.slug}/`}>{p.name}</a> <span class="hl-muted">{p.first === p.last ? seasonLabel(p.first!) : `${seasonLabel(p.first!)}–${seasonLabel(p.last!)}`}</span></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </section>
+<BaseLayout title={R.title} description={R.lead}>
+  <PageHead title={R.title} lead={R.lead} crumbs={[{ label: R.title }]} />
+  <div class="dk-container">
+    <nav class="dk-season-nav" aria-label={R.bySeason}>
+      <ul class="dk-chips">
+        <li><a class="dk-chip" href="/soupiska/" aria-current="page">{R.allPlayers}</a></li>
+        {seasonsWithRoster.map((s) => <li><a class="dk-chip" href={`/soupiska/${s.id}/`}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+    <p>{t.common.players(list.length)}</p>
+    <ul class="dk-grid dk-plain" style="--min: 260px">
+      {list.map(({ p, number, span }) => <li><PlayerCard id={p.slug} number={number} detail={span} /></li>)}
+    </ul>
   </div>
 </BaseLayout>
-<style>
-  .pos { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-7); }
-  .roster { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 600px) { .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } }
-  @media (min-width: 1100px) { .roster { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  .history { display: flex; flex-direction: column; gap: var(--space-4); }
-  .history__letters { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-  .history__letters a { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; border-radius: var(--radius-md); border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 700; }
-  .history__letters a:hover { background: var(--surface-sunken); }
-  .history__group ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; columns: 3 220px; column-gap: var(--space-5); }
-  .history__group li { break-inside: avoid; padding: 4px 0; }
-  .history__group a { color: var(--link); font-weight: 600; text-decoration: none; }
-  .history__group a:hover { text-decoration: underline; }
-  .history__group .hl-muted { font-size: 13px; }
-</style>
+<style>.dk-plain { list-style: none; margin: 0; padding: 0; }</style>

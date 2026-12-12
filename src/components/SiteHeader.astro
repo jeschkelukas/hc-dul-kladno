@@ -1,114 +1,90 @@
 ---
-// Site header: logo, main navigation, the crest tricolour and (on the home page and Zápasy) the
-// results ticker. A website, not an app: from 900 px the full navigation, below it a "Menu" button
-// opening a large list. Sticky at the top.
-import { Image } from "astro:assets";
-import logo from "../assets/brand/hc-lany-crest.png";
-import SocialLinks from "./SocialLinks.astro";
+// Site header. From 900 px a coal bar with the crest, wordmark and the full navigation (the theme and
+// language switches join it from 1200 px; below that they are in the menu and the footer). Below
+// 900 px a light bar (dark in the dark theme) with a "Menu" button that opens a large list. Sticky.
+import Crest from "./Crest.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
-import Ticker from "./Ticker.astro";
 import LangSwitch from "./LangSwitch.astro";
 import { nav } from "../lib/nav";
 import { useI18n, toCs } from "../i18n";
-import { nextMatch, ourStanding } from "../lib/site";
-import { formatDate } from "../lib/format";
 
-interface Props { ticker?: boolean }
-const { ticker = false } = Astro.props;
 const { t } = useI18n();
 const NAV = nav();
 const path = toCs(Astro.url.pathname);
-const isActive = (href: string, also: string[] = []) =>
-  href === "/" ? path === "/" : [href, ...also].some((p) => path.startsWith(p));
-const next = nextMatch();
-const standing = ourStanding();
-const context: Record<string, string> = {
-  "/zapasy/": next ? `${t.header.game(next.home, next.away)}, ${formatDate(next.date!, { year: false })}` : "",
-  "/tabulka/": standing?.rank ? t.header.place(standing.rank) : "",
-};
+const isActive = (href: string, also: string[] = []) => [href, ...also].some((p) => path.startsWith(p));
 ---
-<header class="hl-header" data-header>
-  <div class="hl-header__bar hl-container">
-    <a class="hl-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
-      <span class="hl-header__logo"><Image src={logo} alt="" width={80} height={91} loading="eager" /></span>
-      <span class="hl-header__name">HC Lány<small>{t.site.since}</small><span class="visually-hidden">, {t.site.homeSuffix}</span><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
+<header class="dk-header" data-header>
+  <div class="dk-header__bar dk-container">
+    <a class="dk-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
+      <Crest size={40} outline="never" class="dk-header__crest" />
+      <span class="dk-header__name">HC Důl Kladno<small>1994–2016</small><span class="visually-hidden">, {t.site.homeSuffix}</span></span>
     </a>
-    <nav class="hl-nav" aria-label={t.site.mainNav}>
+    <nav class="dk-nav" aria-label={t.site.mainNav}>
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
     </nav>
-    <SocialLinks variant="icons" class="hl-header__social" />
-    <LangSwitch class="hl-header__lang" />
-    <div class="hl-header__theme"><ThemeSwitch variant="band" /></div>
-    <button class="hl-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
+    <LangSwitch class="dk-header__lang" />
+    <div class="dk-header__theme"><ThemeSwitch variant="band" /></div>
+    <button class="dk-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
       <i aria-hidden="true"></i><span data-menu-label data-open={t.site.close} data-closed={t.site.menu}>{t.site.menu}</span>
     </button>
   </div>
-  <div class="hl-drawer" id="site-drawer" hidden data-drawer>
-    <nav class="hl-container" aria-label={t.site.mobileNav}>
-      {NAV.map((item) => (
-        <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>
-          {item.label}{context[item.href] && <small>{context[item.href]}</small>}
-        </a>
-      ))}
-      <div class="hl-drawer__theme"><span>{t.site.langSwitch}</span><LangSwitch /></div>
-      <div class="hl-drawer__theme"><span>{t.site.mode}</span><ThemeSwitch variant="band" /></div>
-      <div class="hl-drawer__social"><span>{t.site.followUs}</span><SocialLinks /></div>
+  <div class="dk-drawer" id="site-drawer" hidden data-drawer>
+    <nav class="dk-container" aria-label={t.site.mobileNav}>
+      {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
+      <div class="dk-drawer__row"><span>{t.site.langSwitch}</span><LangSwitch /></div>
+      <div class="dk-drawer__row"><span>{t.site.mode}</span><ThemeSwitch variant="band" /></div>
     </nav>
   </div>
-  {ticker && <Ticker />}
 </header>
 
 <style>
-  .hl-header { position: sticky; top: 0; z-index: 50; width: 100%; background: var(--surface-band); color: var(--on-band); }
-  .hl-header__bar { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding-block: var(--space-2); }
-  .hl-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--on-band); text-decoration: none; flex: none; }
-  .hl-header__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; display: grid; place-items: center; flex: none; }
-  .hl-header__logo img { width: 100%; height: 100%; object-fit: contain; }
-  /* Dark theme: the crest sits straight on the dark band with its own white rim, as on the dark jersey. */
-  :global([data-theme="dark"]) .hl-header__logo { background: none; padding: 0; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-header__logo { background: none; padding: 0; } }
-  .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
-  .hl-header__name small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--on-band-muted); margin-top: 2px; }
-  .hl-nav { display: none; gap: 2px; margin-left: auto; }
-  .hl-nav a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
-  .hl-nav a:hover { background: color-mix(in srgb, var(--on-band) 12%, transparent); }
-  .hl-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
-  .hl-nav a:focus-visible, .hl-drawer a:focus-visible, .hl-header__brand:focus-visible, .hl-menu-btn:focus-visible { outline-color: var(--accent); }
-  .hl-header__theme { display: none; }
-  .hl-header :global(.hl-header__lang) { display: none; }
-  .hl-header :global(.hl-header__social) { display: none; }
-  .hl-drawer__social { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
-  .hl-drawer .hl-drawer__social :global(a) { font-family: var(--font-text); font-size: 16px; font-weight: 600; text-transform: none; padding: 0; border: 0; color: var(--on-band); }
-  @media (min-width: 1480px) { .hl-header :global(.hl-header__social) { display: flex; } }
-  .hl-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .hl-header__theme :global(.theme button) { min-height: 32px; min-width: 32px; padding: 0 6px; }
-  .hl-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-3); gap: var(--space-2); align-items: center; border: 1px solid var(--on-band-muted); border-radius: var(--radius-md); background: transparent; color: var(--on-band); font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
-  .hl-menu-btn i { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
-  .hl-menu-btn i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; }
-  .hl-menu-btn[aria-expanded="true"] i { border-color: transparent; }
-  .hl-menu-btn[aria-expanded="true"] i::before, .hl-menu-btn[aria-expanded="true"] i::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid currentColor; transform: rotate(45deg); inset: 3px 0 auto; }
-  .hl-menu-btn[aria-expanded="true"] i::before { transform: rotate(-45deg); }
-  .hl-drawer { background: var(--surface-band); max-height: calc(100dvh - 68px); overflow-y: auto; }
-  .hl-drawer nav { display: flex; flex-direction: column; padding-block: var(--space-2) var(--space-5); }
-  .hl-drawer a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.1; text-transform: uppercase; padding: var(--space-3) 0; border-bottom: 1px solid color-mix(in srgb, var(--on-band) 14%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
-  .hl-drawer a[aria-current="page"] { color: var(--accent); }
-  .hl-drawer small { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: var(--on-band-muted); text-transform: none; text-align: right; }
-  .hl-drawer__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
-  /* The tricolour is a small accent under the club name; the header itself ends with a hairline. */
-  .hl-header { border-bottom: 1px solid rgb(255 255 255 / .08); }
-  .hl-header__tri { display: block; width: 40px; height: 3px; margin-top: 4px; }
-  @media (min-width: 1120px) {
-    .hl-nav { display: flex; }
-    .hl-menu-btn, .hl-drawer { display: none !important; }
-    .hl-header__theme { display: block; }
-    .hl-header :global(.hl-header__lang) { display: inline-flex; }
+  .dk-header { position: sticky; top: 0; z-index: 50; width: 100%; background: var(--surface-raised); color: var(--ink); border-bottom: 1px solid var(--line); --focus-ring: var(--ink); }
+  :global([data-theme="dark"]) .dk-header { --focus-ring: var(--accent); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dk-header { --focus-ring: var(--accent); } }
+  .dk-header__bar { display: flex; align-items: center; gap: var(--space-3); min-height: 60px; padding-block: var(--space-2); }
+  .dk-header__brand { display: flex; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; flex: none; min-width: 0; }
+  .dk-header__name { font-family: var(--font-display); font-weight: 900; font-size: 19px; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
+  .dk-header__name small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--ink-muted); margin-top: 3px; }
+  .dk-nav { display: none; gap: 2px; margin-left: auto; }
+  .dk-nav a { position: relative; color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 7px; white-space: nowrap; }
+  .dk-nav a::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 2px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
+  .dk-nav a:hover::after, .dk-nav a[aria-current="page"]::after { transform: scaleX(1); }
+  .dk-nav a[aria-current="page"] { color: var(--accent); }
+  .dk-header__theme { display: none; }
+  .dk-header :global(.dk-header__lang) { display: none; }
+  .dk-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dk-header__theme :global(.theme button) { min-height: 30px; min-width: 30px; padding: 0 6px; }
+  .dk-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-4); gap: var(--space-2); align-items: center; border: 0; border-radius: var(--radius-md); background: var(--primary); color: var(--on-primary); font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .dk-menu-btn i { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+  .dk-menu-btn i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; }
+  .dk-menu-btn[aria-expanded="true"] i { border-color: transparent; }
+  .dk-menu-btn[aria-expanded="true"] i::before, .dk-menu-btn[aria-expanded="true"] i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; transform: rotate(45deg); }
+  .dk-menu-btn[aria-expanded="true"] i::before { transform: rotate(-45deg); }
+  .dk-drawer { background: var(--surface-band); color: var(--on-band); max-height: calc(100dvh - 60px); overflow-y: auto; --focus-ring: var(--accent); }
+  .dk-drawer nav { display: flex; flex-direction: column; padding-block: var(--space-2) var(--space-5); }
+  .dk-drawer a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 900; font-size: 24px; line-height: 1.1; text-transform: uppercase; padding: var(--space-3) 0; border-bottom: 1px solid color-mix(in srgb, var(--on-band) 14%, transparent); }
+  .dk-drawer a[aria-current="page"] { color: var(--accent); }
+  .dk-drawer__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
+  .dk-drawer__row :global(.dk-lang a) { color: var(--on-band); }
+  /* The crest's coal half melts into dark bars: outline it in the dark theme and on the coal desktop bar. */
+  :global([data-theme="dark"]) .dk-header :global(.dk-crest__ring) { stroke: #B9B4AA; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dk-header :global(.dk-crest__ring) { stroke: #B9B4AA; } }
+  @media (min-width: 900px) {
+    .dk-header { background: var(--coal); color: var(--on-band); border-bottom-color: rgb(255 255 255 / .08); --focus-ring: var(--accent); }
+    .dk-header__name small { color: var(--on-band-muted); }
+    .dk-header :global(.dk-crest__ring) { stroke: #B9B4AA; }
+    .dk-nav { display: flex; }
+    .dk-menu-btn, .dk-drawer { display: none !important; }
   }
-  @media (min-width: 1120px) and (max-width: 1259px) {
-    .hl-header__name small { display: none; }
-    .hl-nav a { padding: 6px 6px; font-size: 15px; letter-spacing: .03em; }
+  @media (min-width: 900px) and (max-width: 1079px) {
+    .dk-header__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+  @media (min-width: 1200px) {
+    .dk-header__theme { display: block; }
+    .dk-header :global(.dk-header__lang) { display: inline-flex; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hl-drawer:not([hidden]) { animation: drawer .18s ease-out; }
+    .dk-drawer:not([hidden]) { animation: drawer .18s ease-out; }
     @keyframes drawer { from { opacity: 0; transform: translateY(-8px); } }
   }
 </style>
@@ -127,7 +103,7 @@ const context: Record<string, string> = {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
   });
-  matchMedia("(min-width: 1120px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) set(false); });
   // The open menu covers the page under the sticky header: tabbing out of it closes it, so the
   // focused element is never hidden behind it (WCAG 2.4.11).
   const header = document.querySelector<HTMLElement>("[data-header]");
@@ -135,7 +111,6 @@ const context: Record<string, string> = {
     const next = (e as FocusEvent).relatedTarget;
     if (btn?.getAttribute("aria-expanded") === "true" && next instanceof Node && !header.contains(next)) set(false);
   });
-  // Anchors and keyboard focus scroll clear of the sticky header (its height differs with the ticker).
   const padTop = () => {
     if (!header) return;
     const h = header.offsetHeight - (drawer && !drawer.hidden ? drawer.offsetHeight : 0);

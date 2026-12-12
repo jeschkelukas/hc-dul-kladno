@@ -1,0 +1,40 @@
+---
+// The season timeline: a vertical yellow line, a split coal | yellow square per season, the season,
+// the final placing and one key fact. Newest first; every season links to its page. `limit` shows
+// only the newest seasons (the home page links to the rest).
+import { seasonIndex, L } from "../lib/data";
+import { useI18n } from "../i18n";
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const { t } = useI18n();
+const list = limit ? seasonIndex.slice(0, limit) : seasonIndex;
+---
+<ol class="dk-tl">
+  {list.map((s) => (
+    <li class:list={["dk-tl__item", { "dk-tl__item--title": s.placement.rank === 1 }]}>
+      <span class="dk-tl__mark" aria-hidden="true"></span>
+      <a class="dk-tl__link" href={`/sezony/${s.id}/`}>
+        <span class="dk-tl__season">{s.label}</span>
+        <span class="dk-tl__place">{L(s.placement)}</span>
+      </a>
+      <p class="dk-tl__fact">{L(s.keyFact)}</p>
+      <p class="dk-tl__comp">{L(s.competition)}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .dk-tl { list-style: none; margin: 0; padding: 0 0 0 var(--space-6); position: relative; }
+  .dk-tl::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 4px; background: var(--accent); border-radius: 2px; }
+  .dk-tl__item { position: relative; padding-bottom: var(--space-5); }
+  .dk-tl__item:last-child { padding-bottom: 0; }
+  .dk-tl__mark { position: absolute; left: calc(-1 * var(--space-6)); top: 2px; width: 22px; height: 22px; border-radius: 4px; background: linear-gradient(90deg, var(--coal) 0 50%, var(--mine-yellow) 50% 100%); box-shadow: 0 0 0 3px var(--surface); }
+  :global([data-theme="dark"]) .dk-tl__mark { box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 1px var(--line-strong); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dk-tl__mark { box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 1px var(--line-strong); } }
+  .dk-tl__link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); color: var(--ink); text-decoration: none; }
+  .dk-tl__link:hover .dk-tl__season { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--accent); }
+  .dk-tl__season { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .dk-tl__place { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+  .dk-tl__item--title .dk-tl__place { background: var(--accent); color: var(--on-accent); padding: 2px 8px; border-radius: var(--radius-sm); }
+  .dk-tl__fact { margin: 4px 0 0; max-width: 60ch; }
+  .dk-tl__comp { margin: 0; font-size: 13px; color: var(--ink-muted); }
+</style>

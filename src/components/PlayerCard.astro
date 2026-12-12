@@ -1,55 +1,36 @@
 ---
-// Roster card: duotone photo (colour on hover), big jersey number in accent, first name and position
-// small, surname in capitals; season line Z G A B (goalies Z OG Ø). Without a photo the number sits on
-// a soft jersey-blue gradient with the crest as a watermark (PlayerFace variant "card").
+// A player in a roster grid: portrait (grayscale until hover) or number tile, number, name,
+// nickname, position and a line of detail (seasons or role).
 import PlayerFace from "./PlayerFace.astro";
-import { decimal, splitName } from "../lib/format";
-import { useI18n, tx } from "../i18n";
-const { t, locale } = useI18n();
-interface Props {
-  href: string | null; name: string; number: number | string | null; position: string | null; photo: string | null;
-  stats: { gp: number | null; g?: number; a?: number; pts?: number; ga?: number; gaa?: number | null } | null; goalie?: boolean;
-}
-const { href, name, number, position, photo, stats, goalie = false } = Astro.props;
-const { first, last } = splitName(name);
-const Tag = href ? "a" : "div";
-const v = (x: number | null | undefined) => (x == null ? "–" : x);
-const cells = goalie
-  ? [[t.table.cols.gp![0], v(stats?.gp)], [t.goalie.ga[0], v(stats?.ga)], [t.goalie.gaa[0], stats?.gaa == null ? "–" : decimal(stats.gaa)]]
-  : [[t.table.cols.gp![0], v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], [t.table.pts[0], v(stats?.pts)]];
+import { playerById } from "../lib/data";
+import { useI18n } from "../i18n";
+interface Props { id: string; number?: number | null; detail?: string; badge?: string }
+const { id, number = null, detail, badge } = Astro.props;
+const { t } = useI18n();
+const p = playerById(id)!;
 ---
-<Tag href={href ?? undefined} class="hl-player hl-duo-host">
-  <div class="hl-player__media">
-    <PlayerFace file={photo} number={photo ? null : number} width={240} height={260} class="hl-player__photo" alt="" variant="card" />
-    {photo && number != null && <span class="hl-player__number" aria-hidden="true">{number}</span>}
+<article class="dk-pcard dk-face-host">
+  <PlayerFace id={id} number={number} width={84} height={104} />
+  <div class="dk-pcard__body">
+    {number != null && <span class="dk-pcard__num">#{number}</span>}
+    <h3 class="dk-pcard__name"><a href={`/hrac/${id}/`}>{p.first} <strong>{p.last}</strong></a></h3>
+    {p.nickname && <span class="dk-pcard__nick">„{p.nickname}“</span>}
+    <span class="dk-pcard__meta">{p.position ? t.pos[p.position] : t.roster.positionUnknown}{detail && ` · ${detail}`}</span>
+    {badge && <span class="dk-badge">{badge}</span>}
   </div>
-  <div class="hl-player__body">
-    <span class="hl-player__first">{first}{position && ` · ${tx(position)}`}</span>
-    <span class="hl-player__last">{last}</span>
-    {number != null && <span class="visually-hidden">{locale === "en" ? "number" : "číslo"} {number}</span>}
-    <dl class="hl-player__stats" style={`grid-template-columns: repeat(${cells.length}, 1fr)`}>
-      {cells.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
-    </dl>
-  </div>
-</Tag>
+</article>
 <style>
-  .hl-player { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-card); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
-  a.hl-player:hover .hl-player__last { text-decoration: underline; text-underline-offset: 3px; }
-  .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--surface-sunken); overflow: hidden; }
-  .hl-player__media :global(.hl-player__photo) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; font-size: 96px !important; }
-  .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; -webkit-text-stroke: 2px var(--dark-jersey); paint-order: stroke fill; }
-  /* The navy outline keeps the yellow number readable on the light duotone photo (WCAG 1.4.3, 3:1). */
-  /* Dark theme: the photo is tinted jersey yellow, so the number turns jersey blue, as on the jersey. */
-  /* The number is drawn for the photo behind it: until the lazy photo has loaded, the card shows the
-     plain placeholder, on which the dark-theme blue number would be unreadable, so it waits for the photo. */
-  :global(.js) .hl-player__media:not(:has(img.is-loaded)) .hl-player__number { visibility: hidden; }
-  :global([data-theme="dark"]) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; } }
-  .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }
-  .hl-player__first { font-size: 14px; line-height: 18px; color: var(--ink-muted); }
-  .hl-player__last { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
-  .hl-player__stats { display: grid; margin: var(--space-3) 0 0; border-top: 1px solid var(--line); padding-top: var(--space-2); text-align: center; }
-  .hl-player__stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .hl-player__stats dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink-muted); order: 2; }
-  .hl-player__stats div { display: flex; flex-direction: column; }
+  .dk-pcard { position: relative; display: flex; gap: var(--space-3); align-items: center; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3); height: 100%; }
+  .dk-pcard:hover { border-color: var(--ink); }
+  .dk-pcard :global(.dk-face), .dk-pcard :global(.dk-numtile) { flex: none; border-radius: var(--radius-md); }
+  .dk-pcard__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dk-pcard__num { font-family: var(--font-display); font-weight: 900; font-size: 14px; color: var(--ink-muted); }
+  .dk-pcard__name { font-family: var(--font-text); font-size: 17px; font-weight: 500; line-height: 1.2; }
+  .dk-pcard__name strong { font-weight: 800; }
+  .dk-pcard__name a { color: var(--ink); text-decoration: none; }
+  .dk-pcard__name a::after { content: ""; position: absolute; inset: 0; }
+  .dk-pcard__name a:hover { text-decoration: underline; }
+  .dk-pcard__nick { font-size: 14px; color: var(--ink-muted); }
+  .dk-pcard__meta { font-size: 13px; color: var(--ink-muted); }
+  .dk-pcard .dk-badge { align-self: flex-start; margin-top: 2px; }
 </style>

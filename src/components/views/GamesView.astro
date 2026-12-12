@@ -1,0 +1,39 @@
+---
+// Zápasy of one season: record, the filterable game list, play-off/play-out in words and sources.
+import type { Season } from "../../lib/types";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../PageHead.astro";
+import SeasonNav from "../SeasonNav.astro";
+import GameList from "../GameList.astro";
+import NoteList from "../NoteList.astro";
+import SourceList from "../SourceList.astro";
+import { seasonsWithGames, L } from "../../lib/data";
+import { record } from "../../lib/derive";
+import { useI18n } from "../../i18n";
+interface Props { season: Season }
+const { season } = Astro.props;
+const { t } = useI18n();
+const r = record(season.games);
+const ids = seasonsWithGames.map((s) => s.id);
+---
+<BaseLayout title={`${t.games.title} ${season.label}`} description={t.games.lead(season.label)}>
+  <PageHead title={`${t.games.title} ${season.label}`} eyebrow={L(season.competition)} lead={t.games.lead(season.label)} crumbs={[{ href: "/zapasy/", label: t.games.title }, { label: season.label }]} />
+  <div class="dk-container">
+    <SeasonNav base="/zapasy/" ids={ids} current={season.id} />
+    <p class="dk-summary"><strong>{L(season.placement)}</strong>{r.gp > 0 && <> · {t.games.summary(r.gp, r.w, r.d, r.l, r.gf, r.ga)}</>}</p>
+    <NoteList notes={[season.gamesNote]} />
+    <div class="dk-gap"><GameList games={season.games} filters={season.games.length > 4} /></div>
+    {season.phases.length > 0 && (
+      <section class="dk-section" aria-labelledby="phases-h">
+        <h2 class="dk-h3" id="phases-h">{t.tables.phases}</h2>
+        <NoteList notes={season.phases} />
+      </section>
+    )}
+    <SourceList sources={season.sources} />
+    <p class="dk-small"><a class="dk-link" href={`/sezony/${season.id}/`}>{t.common.seasonOf(season.label)}</a></p>
+  </div>
+</BaseLayout>
+<style>
+  .dk-summary { margin: 0 0 var(--space-2); }
+  .dk-gap { margin-top: var(--space-5); }
+</style>

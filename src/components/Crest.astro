@@ -1,20 +1,23 @@
 ---
-// Team crest: our logo (always on white), a GameStats logo, or the team's initials in a filled,
-// ringed circle (hl-crest--initials) that reads on every surface and theme.
-import { Image } from "astro:assets";
-import clubLogo from "../assets/brand/hc-lany-logo.jpg";
-import { teamLogo } from "../lib/images";
-import { logoFileOf } from "../lib/current";
-import { TEAM, initials } from "../lib/format";
-interface Props { team: string; size?: number; class?: string }
-const { team, size = 32, class: cls } = Astro.props;
-const ours = team === TEAM || /^HC Lány\b/.test(team);
-const logo = ours ? clubLogo : teamLogo(logoFileOf(team));
-// One 128 px file per team for every crest size (24–64 px, sharp up to 2×): a page loads each logo
-// once and the browser reuses it on every other page. Crests are small and sit at the top of match
-// cards, so they load right away, without the lazy-image fade-in.
-const LOGO_PX = 128;
+// The club crest (src/assets/brand/mark.svg, viewBox 232×214): a shield split coal | yellow with a
+// crossed miner's hammer and pick. On coal bands and in the dark theme the coal half would melt into
+// the background, so the crest gets a thin light outline there (`outline`: "always" on bands, "dark"
+// = only in the dark theme, "never").
+interface Props { size?: number; outline?: "always" | "dark" | "never"; label?: string; class?: string }
+const { size = 48, outline = "dark", label, class: cls } = Astro.props;
+const height = Math.round((size * 214) / 232);
 ---
-<span class:list={["hl-crest", { "hl-crest--initials": !logo }, cls]} style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px`} aria-hidden="true">
-  {logo ? <Image src={logo} alt="" width={Math.min(LOGO_PX, logo.width)} height={Math.round((Math.min(LOGO_PX, logo.width) * logo.height) / logo.width)} loading="eager" decoding="async" /> : initials(team)}
-</span>
+<svg class:list={["dk-crest", `dk-crest--${outline}`, cls]} width={size} height={height} viewBox="-2 -2 236 218" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <rect width="117" height="214" fill="#0B0B0C" />
+  <rect x="117" width="115" height="214" fill="#FFB60F" />
+  <polygon fill="#FFB60F" points="23,80 93,21 115,47 100,61 117,83 117,126 65,188 44,172 100,105 78,79 46,107" />
+  <polygon fill="#0B0B0C" points="120,47 144,19 198,64 197,110 157,79 136,102 193,171 172,188 117,126 117,83 136,62" />
+  <rect class="dk-crest__ring" x="0" y="0" width="232" height="214" fill="none" stroke-width="4" />
+</svg>
+<style>
+  .dk-crest { display: block; flex: none; }
+  .dk-crest__ring { stroke: transparent; }
+  .dk-crest--always .dk-crest__ring { stroke: #B9B4AA; }
+  :global([data-theme="dark"]) .dk-crest--dark .dk-crest__ring { stroke: #B9B4AA; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dk-crest--dark .dk-crest__ring { stroke: #B9B4AA; } }
+</style>

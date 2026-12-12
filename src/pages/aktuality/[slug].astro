@@ -1,94 +1,62 @@
 ---
-// News article: title, date, category, cover, the original text, and – for match reports – the
-// linked game (score, report details, link to the match page). Original source linked at the end.
-import { render } from "astro:content";
-import { Image } from "astro:assets";
+// One article (a match report or a club item), in Czech on both language versions. Reports show the
+// game's score box and link to its page; the DK decision is marked as such.
+import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MatchReport from "../../components/MatchReport.astro";
-import ResultBadge from "../../components/ResultBadge.astro";
+import ScoreBox from "../../components/ScoreBox.astro";
 import Icon from "../../components/Icon.astro";
-import { allNews, bodyShowsCover, CATEGORY_LABEL, englishOf, excerptOf, newsTitle, type NewsEntry } from "../../lib/news";
+import { allNews } from "../../lib/news";
+import { gameBySlug } from "../../lib/data";
+import { formatDateLong } from "../../lib/format";
 import { useI18n } from "../../i18n";
-import { matchOfReport } from "../../lib/archive";
-import { allMatches } from "../../lib/matches";
-import { formatDate, formatDateLong, seasonLabel } from "../../lib/format";
-import { firstImageAlt } from "../../lib/markdown";
-import { reportMetaDescription } from "../../lib/news-preview";
-
-export const getStaticPaths = () => allNews.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, newer: allNews[i - 1] ?? null, older: allNews[i + 1] ?? null } }));
-interface Props { entry: NewsEntry; newer: NewsEntry | null; older: NewsEntry | null }
-const { entry, newer, older } = Astro.props;
+export const getStaticPaths = async () => (await getCollection("news")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+const { entry } = Astro.props;
 const { t, locale } = useI18n();
-// English page: the English version when there is one, otherwise the Czech text with a note.
-const translated = !!englishOf(entry.id);
-const en = locale === "en" ? englishOf(entry.id) : undefined;
-const czechOnly = locale === "en" && !translated;
-const { Content } = await render(en ?? entry);
-const d = entry.data;
-const title = newsTitle(entry);
-const cover = bodyShowsCover(en ?? entry) ? null : en?.data.cover ?? d.cover;
-const shareImage = en?.data.cover ?? d.cover;
-const coverAlt = en?.data.coverAlt ?? d.coverAlt;
-const L = t.article;
-const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slug === d.match) : undefined);
-// The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
-// the original text is kept verbatim.
+const N = t.news;
+const { Content } = await render(entry);
+const game = entry.data.game ? gameBySlug(entry.data.game) : undefined;
+const all = await allNews();
+const i = all.findIndex((n) => n.id === entry.id);
+const newer = all[i - 1], older = all[i + 1];
 ---
-<BaseLayout title={title} description={reportMetaDescription(entry) || excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={shareImage?.src} type="article" translated={translated}>
-  <article class="hl-container article">
-    <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
-    <header class="head">
-      <span class="hl-eyebrow">{CATEGORY_LABEL[d.category]} · <time datetime={d.date}>{formatDateLong(d.date)}</time></span>
-      <h1 class="hl-h1" lang={czechOnly ? "cs" : undefined}>{title}</h1>
-      {czechOnly && <p class="czech-only"><span class="hl-badge hl-badge--outline">{t.news.czechOnly}</span> {t.news.czechOnlyNote}</p>}
+<BaseLayout title={entry.data.title} description={entry.body?.slice(0, 160).replace(/\s+/g, " ")} type="article" translated={false}>
+  <article class="dk-container dk-article">
+    <nav aria-label="Breadcrumb"><ol class="dk-crumbs">
+      <li><a href="/">{t.nav.home}</a></li><li><a href="/aktuality/">{N.title}</a></li><li><a href={`/aktuality/${entry.data.topic}/`}>{N.topics[entry.data.topic]}</a></li>
+    </ol></nav>
+    <header class="dk-article__head">
+      <span class="dk-eyebrow">{formatDateLong(entry.data.date)} · {N.topics[entry.data.topic]}</span>
+      <h1 class="dk-h1" lang="cs">{entry.data.title}</h1>
+      {game && (
+        <a class="dk-article__game" href={`/zapas/${game.slug}/`}>
+          <ScoreBox score={game.score} annulled={game.annulled} />
+          <span>{N.game} <Icon name="arrow" size={16} /></span>
+        </a>
+      )}
     </header>
-    {cover && <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800, 1200]} sizes="(min-width: 900px) 860px, 100vw" class="cover" loading="eager" />}
-
-    {match && (
-      <aside class="match hl-panel" aria-label={L.about}>
-        <div class="match__row">
-          <span class="hl-eyebrow">{match.competition} · {seasonLabel(match.seasonId)}{match.date && ` · ${formatDate(match.date)}`}</span>
-          <div class="match__score">
-            <span class="team">{match.home}</span>
-            <strong class="score">{match.score ? `${match.score[0]}:${match.score[1]}` : "–:–"}</strong>
-            <span class="team">{match.away}</span>
-            {match.result && <ResultBadge result={match.result} />}
-          </div>
-        </div>
-        <div class="match__links">
-          {match.slug && <a class="hl-btn hl-btn--primary" href={`/zapas/${match.slug}/`}>{t.match.detail}<Icon name="arrow" /></a>}
-          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/sezony/${match.seasonId}/`}>{L.season} {seasonLabel(match.seasonId)}</a>}
-        </div>
-      </aside>
-    )}
-
-    <div class="hl-prose body" lang={czechOnly ? "cs" : undefined}><Content /></div>
-
-    {match?.report && <MatchReport match={match} headingLevel={2} showLink={false} />}
-
-
-    <nav class="pager" aria-label={L.more}>
-      {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> {t.news.newer}</span><span class="pager__title">{newsTitle(newer)}</span></a> : <span></span>}
-      {older ? <a class="pager__link pager__link--older" href={`/aktuality/${older.id}/`} rel="next"><span class="hl-eyebrow">{t.news.older} <Icon name="arrow" size={14} /></span><span class="pager__title">{newsTitle(older)}</span></a> : <span></span>}
+    {locale === "en" && <p class="dk-note">{N.czechOnly}</p>}
+    <div class="dk-prose" lang="cs"><Content /></div>
+    <footer class="dk-article__foot">
+      {entry.data.topic === "reporty" && <p>{entry.data.author ? N.author(entry.data.author) : N.unknownAuthor}</p>}
+      {entry.data.source && <p class="dk-source">{N.source}: {entry.data.sourceUrl ? <a href={entry.data.sourceUrl} rel="noopener">{entry.data.source}</a> : entry.data.source}</p>}
+    </footer>
+    <nav class="dk-article__pager" aria-label={N.title}>
+      {older ? <a href={`/aktuality/${older.id}/`} rel="prev"><small>{N.older}</small><span lang="cs">{older.data.title}</span></a> : <span></span>}
+      {newer ? <a href={`/aktuality/${newer.id}/`} rel="next"><small>{N.newer}</small><span lang="cs">{newer.data.title}</span></a> : <span></span>}
     </nav>
   </article>
 </BaseLayout>
 <style>
-  .article { max-width: 860px; padding-top: var(--space-4); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
-  .head { display: flex; flex-direction: column; gap: var(--space-2); }
-  .czech-only { margin: 0; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-  /* Whole photo, never cropped: wide team photos keep their edges, posters are letterboxed. */
-  .article :global(.cover) { width: 100%; height: auto; max-height: 75vh; border-radius: var(--radius-lg); object-fit: contain; background: var(--surface-sunken); }
-  .body { max-width: none; overflow-wrap: anywhere; }
-  .body :global(img) { max-width: 100%; height: auto; }
-  .match { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
-  .match__row { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-  .match__score { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.1; }
-  .score { font-size: 30px; font-variant-numeric: tabular-nums; }
-  .match__links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .pager { display: grid; gap: var(--space-3); grid-template-columns: 1fr; border-top: 1px solid var(--line); padding-top: var(--space-5); }
-  @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr; } .pager__link--older { text-align: right; align-items: flex-end; } }
-  .pager__link { display: flex; flex-direction: column; gap: var(--space-1); color: var(--ink); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
-  .pager__link:hover .pager__title { text-decoration: underline; }
-  .pager__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .dk-article { max-width: 780px; padding-top: var(--space-5); }
+  .dk-article__head { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-4) 0 var(--space-5); }
+  .dk-article__game { display: inline-flex; gap: var(--space-3); align-items: center; align-self: flex-start; color: var(--link); font-weight: 700; text-decoration: none; }
+  .dk-article__game:hover span { text-decoration: underline; }
+  .dk-article__game span { display: inline-flex; gap: 4px; align-items: center; }
+  .dk-article__foot { border-top: 1px solid var(--line); margin-top: var(--space-5); padding-top: var(--space-3); color: var(--ink-muted); font-size: 15px; }
+  .dk-article__foot p { margin: 0 0 var(--space-1); }
+  .dk-article__pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+  .dk-article__pager a { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .dk-article__pager a:hover span { text-decoration: underline; }
+  .dk-article__pager a[rel="next"] { text-align: right; }
+  .dk-article__pager small { color: var(--ink-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 </style>

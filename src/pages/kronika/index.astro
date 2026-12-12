@@ -1,0 +1,91 @@
+---
+// Kronika: the club's history as the old website told it (verbatim, English translation on the
+// English page), the seasons by decade and the end of the club with the farewell post verbatim.
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import teamPhoto from "../../assets/site/team-2011-12.jpg";
+import { club, seasonIndex, L } from "../../lib/data";
+import { decadeOf } from "../../lib/derive";
+import { formatDateLong } from "../../lib/format";
+import { useI18n } from "../../i18n";
+const { t, locale } = useI18n();
+const K = t.chronicle;
+const en = locale === "en";
+const history = en ? club.history.paragraphsEn : club.history.paragraphs;
+const decades = [...new Set(seasonIndex.map((s) => decadeOf(s.id)))].sort().map((d) => ({ d, seasons: seasonIndex.filter((s) => decadeOf(s.id) === d).reverse() }));
+---
+<BaseLayout title={K.title} description={K.lead}>
+  <PageHead title={K.title} lead={K.lead} crumbs={[{ label: K.title }]} />
+  <div class="dk-container">
+    <div class="dk-cols">
+      <section aria-labelledby="hist-h">
+        <h2 class="dk-h2 dk-bar" id="hist-h">{en ? club.history.titleEn : club.history.title}</h2>
+        <div class="dk-prose">{history.map((p) => <p>{p}</p>)}</div>
+        <p class="dk-note">{K.historyNote}</p>
+        {en && <details class="dk-original"><summary>{K.original}</summary><div class="dk-prose" lang="cs">{club.history.paragraphs.map((p) => <p>{p}</p>)}</div></details>}
+      </section>
+      <figure class="dk-chron-photo">
+        <Image src={teamPhoto} alt={K.photoAlt} widths={[480, 800]} sizes="(min-width: 900px) 400px, 100vw" />
+        <figcaption>{K.photoCaption}</figcaption>
+      </figure>
+    </div>
+
+    <section class="dk-section" aria-labelledby="dec-h">
+      <h2 class="dk-h2 dk-bar" id="dec-h">{K.decades}</h2>
+      <div class="dk-decades">
+        {decades.map(({ d, seasons }) => (
+          <section class="dk-decade" aria-labelledby={`d-${d}`}>
+            <h3 id={`d-${d}`} class="dk-decade__h">{K.decade(d)}</h3>
+            <ol>
+              {seasons.map((s) => (
+                <li class:list={{ gold: s.placement.rank === 1 }}>
+                  <a href={`/sezony/${s.id}/`}>{s.label}</a>
+                  <span>{L(s.placement)}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="dk-section dk-end" id="konec" aria-labelledby="end-h">
+      <h2 class="dk-h2 dk-bar" id="end-h">{K.end}</h2>
+      <h3 class="dk-h3">{K.summary}</h3>
+      <p>{en ? club.end.summaryEn : club.end.summary}</p>
+      <p class="dk-note">{en ? club.end.articleNoteEn : club.end.articleNote}</p>
+      <h3 class="dk-h3">{K.post}</h3>
+      <blockquote lang="cs"><p>{club.end.post}</p><footer>HC DŮL KLADNO, Facebook, {formatDateLong(club.end.postDate)}</footer></blockquote>
+      {en && <p class="dk-muted"><span class="visually-hidden">{K.translation}: </span>“{club.end.postEn}”</p>}
+      <ul class="dk-links">
+        <li><a href={club.end.postUrl} rel="noopener">{K.postLink} <Icon name="external" size={14} /></a></li>
+        <li><a href="/aktuality/2015-11-05-dul-odstupuje-ze-souteze/">{K.withdrawal}</a></li>
+        <li><a href="/sezony/2015-16/">{t.common.seasonOf("2015/16")}</a></li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .dk-chron-photo { margin: 0; }
+  .dk-chron-photo :global(img) { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; }
+  .dk-chron-photo figcaption { font-size: 13px; color: var(--ink-muted); margin-top: var(--space-2); }
+  .dk-original { margin-top: var(--space-4); }
+  .dk-original summary { cursor: pointer; font-weight: 700; }
+  .dk-decades { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .dk-decade { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  .dk-decade__h { background: var(--coal); color: #F4F2EC; padding: var(--space-3) var(--space-4); font-size: 22px; font-weight: 900; border-bottom: 6px solid var(--mine-yellow); }
+  .dk-decade ol { list-style: none; margin: 0; padding: var(--space-2) var(--space-4) var(--space-3); }
+  .dk-decade li { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: 6px; border-top: 1px solid var(--line); }
+  .dk-decade li:first-child { border-top: 0; }
+  .dk-decade li a { font-family: var(--font-display); font-weight: 800; color: var(--ink); }
+  .dk-decade li span { color: var(--ink-muted); font-size: 14px; text-align: right; }
+  .dk-decade li.gold span { background: var(--accent); color: var(--on-accent); padding: 0 6px; border-radius: var(--radius-sm); font-weight: 700; }
+  .dk-end { max-width: 76ch; }
+  .dk-end blockquote { margin: var(--space-3) 0; padding: var(--space-4) var(--space-5); background: var(--coal); color: #F4F2EC; border-radius: var(--radius-lg); border-left: 8px solid var(--mine-yellow); font-size: 19px; line-height: 29px; }
+  .dk-end blockquote p { margin: 0; }
+  .dk-end blockquote footer { margin-top: var(--space-2); font-size: 14px; color: #B9B4AA; }
+  .dk-links { padding-left: var(--space-5); }
+  .dk-links a { display: inline-flex; align-items: center; gap: 4px; }
+</style>

@@ -1,0 +1,22 @@
+---
+// Page heading: breadcrumbs, an eyebrow, the h1 and a lead. Extra content (a season switch) goes in
+// the slot next to it.
+import { useI18n } from "../i18n";
+interface Props { title: string; eyebrow?: string; lead?: string; crumbs?: { href?: string; label: string }[] }
+const { title, eyebrow, lead, crumbs } = Astro.props;
+const { t } = useI18n();
+const trail = crumbs ? [{ href: "/", label: t.nav.home }, ...crumbs] : null;
+---
+<div class="dk-container dk-page-head">
+  <div class="dk-page-head__text">
+    {trail && (
+      <nav aria-label="Breadcrumb"><ol class="dk-crumbs">
+        {trail.map((c, i) => (i === trail.length - 1 ? <li aria-current="page">{c.label}</li> : <li><a href={c.href}>{c.label}</a></li>))}
+      </ol></nav>
+    )}
+    {eyebrow && <span class="dk-eyebrow">{eyebrow}</span>}
+    <h1 class="dk-h1">{title}</h1>
+    {lead && <p class="dk-lead">{lead}</p>}
+  </div>
+  <slot />
+</div>

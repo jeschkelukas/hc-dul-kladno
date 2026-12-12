@@ -3,7 +3,7 @@
 
 import { locale } from "../i18n";
 
-export const TEAM = "HC Lány";
+export const TEAM = "HC Důl Kladno";
 const en = () => locale() === "en";
 const EN_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

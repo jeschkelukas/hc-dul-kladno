@@ -1,69 +1,47 @@
 ---
-// Archive: every season since 2004/05 (2004/05 and 2005/06 from the club archive, 2020/21 not played), with the competitions, our record and
-// final place; tournaments for the A. Bechyně challenge cup.
+// Sezóny: the placement chart and a card per season with its competition, placement, key fact and
+// links to whatever survived from it.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SeasonSummary from "../../components/SeasonSummary.astro";
+import PageHead from "../../components/PageHead.astro";
 import PlaceChart from "../../components/PlaceChart.astro";
-import NoteText from "../../components/NoteText.astro";
-import { seasons, seasonSummaries } from "../../lib/archive";
-import { TEAM } from "../../lib/format";
-
-const rows = [...seasons].reverse().map((s) => ({ s, comps: seasonSummaries(s) }));
-const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s, t })));
-import { useI18n, tx } from "../../i18n";
+import { seasonIndex, L } from "../../lib/data";
+import { useI18n } from "../../i18n";
 const { t } = useI18n();
 const S = t.seasons;
 ---
-<BaseLayout title={S.title} description={S.description}>
-  <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{S.eyebrow}</span><h1 class="hl-h1">{S.heading}</h1>
-      <p class="hl-lead">{S.lead} <a href="/klub/#historie">{S.leadLink}</a>.</p></div></div>
-    <PlaceChart />
-    <h2 class="hl-h2 list-title">{S.years}</h2>
-    <ol class="seasons">
-      {rows.map(({ s, comps }) => (
-        <li class:list={["season", `season--${s.status}`]}>
-          {s.status === "archived" || s.status === "current"
-            ? <a class="season__label" href={s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/`}>{s.label}</a>
-            : <span class="season__label">{s.label}</span>}
-          <div class="season__body">
-            {s.status === "current" && <span class="hl-badge hl-badge--accent">{S.current}</span>}
-            {s.status === "cancelled" && <p>{s.note ? <NoteText text={tx(s.note)} /> : S.cancelled}</p>}
-            {s.status === "missing" && <p class="hl-muted">{s.note ? <NoteText text={tx(s.note)} /> : S.missing}</p>}
-            {comps.length > 0 && (
-              <ul class="season__comps">
-                {comps.map((c) => <li><SeasonSummary summary={c} /></li>)}
-              </ul>
-            )}
-          </div>
+<BaseLayout title={S.title} description={S.lead}>
+  <PageHead title={S.title} lead={S.lead} crumbs={[{ label: S.title }]} />
+  <div class="dk-container">
+    <section aria-labelledby="chart-h">
+      <h2 class="dk-h2 dk-bar" id="chart-h">{S.placement}</h2>
+      <PlaceChart />
+    </section>
+    <ol class="dk-seasons">
+      {seasonIndex.map((s) => (
+        <li class:list={["dk-season", { "dk-season--title": s.placement.rank === 1 }]}>
+          <h2 class="dk-season__h"><a href={`/sezony/${s.id}/`}>{s.label}</a></h2>
+          <p class="dk-season__place">{L(s.placement)}</p>
+          <p class="dk-season__comp">{L(s.competition)}</p>
+          <p class="dk-season__fact">{L(s.keyFact)}</p>
+          <p class="dk-season__level">{S.level[s.level]}</p>
         </li>
       ))}
     </ol>
-
-    {tournaments.length > 0 && (
-      <section class="hl-section" aria-labelledby="turnaje">
-        <h2 class="hl-h2" id="turnaje">{S.tournaments}</h2>
-        <ul class="tour">
-          {tournaments.map(({ season, t }) => <li><a href={`/sezony/${season.id}/#turnaje`}>{t.title}</a> <span class="hl-muted">{season.label}</span></li>)}
-        </ul>
-      </section>
-    )}
-    <p class="hl-table-note">{S.note(TEAM)}</p>
   </div>
 </BaseLayout>
 <style>
-  .seasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 3px solid var(--jersey-blue); }
-  .season { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0 var(--space-3) var(--space-4); position: relative; }
-  .season::before { content: ""; position: absolute; left: -9px; top: 22px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
-  .season--cancelled::before, .season--missing::before { background: var(--line-strong); }
-  .season__label { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1.1; color: var(--link); text-decoration: none; font-variant-numeric: tabular-nums; }
-  a.season__label:hover { text-decoration: underline; }
-  span.season__label { color: var(--ink-muted); }
-  .season__body { display: flex; flex-direction: column; gap: var(--space-1); padding-top: 6px; }
-  .season__body p { margin: 0; }
-  .season__comps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-  .list-title { margin: var(--space-6) 0 var(--space-4); }
-  @media (max-width: 519px) { .season { grid-template-columns: 1fr; gap: 0; } }
-  .tour { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-  .tour a { color: var(--link); font-weight: 600; }
+  .dk-seasons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .dk-season { position: relative; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); border-left: 8px solid var(--coal); }
+  :global([data-theme="dark"]) .dk-season { border-left-color: var(--line-strong); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .dk-season { border-left-color: var(--line-strong); } }
+  .dk-season--title { border-left-color: var(--accent) !important; }
+  .dk-season:hover { border-color: var(--ink); }
+  .dk-season__h { font-size: 26px; font-weight: 900; }
+  .dk-season__h a { color: var(--ink); text-decoration: none; }
+  .dk-season__h a::after { content: ""; position: absolute; inset: 0; }
+  .dk-season__h a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+  .dk-season p { margin: var(--space-1) 0 0; }
+  .dk-season__place { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; }
+  .dk-season__comp, .dk-season__level { font-size: 13px; color: var(--ink-muted); }
+  .dk-season__fact { font-size: 15px; line-height: 22px; }
 </style>

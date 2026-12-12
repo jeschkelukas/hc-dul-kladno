@@ -1,65 +1,53 @@
 ---
-// Footer on the band: logo, contact, where we play, the club's channels (Instagram, YouTube, Rajče), GameStats.
-import { Image } from "astro:assets";
-import logo from "../assets/brand/hc-lany-logo.jpg";
-import { contact, VENUES } from "../lib/club";
-import { footerNav, LINKS } from "../lib/nav";
-import { useI18n, tx } from "../i18n";
-import { UPDATED_AT } from "../lib/current";
+// Footer on the coal band: crest and the club in one sentence, the navigation, Facebook, the data
+// sources, the theme and language switches (the header shows them only from 1200 px).
+import Crest from "./Crest.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
-import SocialLinks from "./SocialLinks.astro";
-const { t, intl } = useI18n();
-const FOOTER_NAV = footerNav();
-const updated = UPDATED_AT ? new Intl.DateTimeFormat(intl, { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
+import LangSwitch from "./LangSwitch.astro";
+import { nav } from "../lib/nav";
+import { club } from "../lib/data";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+const NAV = nav();
 ---
-<footer class="hl-footer">
-  <div class="hl-container hl-footer__grid">
-    <div class="hl-footer__brand">
-      <span class="hl-footer__logo"><Image src={logo} alt={t.footer.logoAlt} width={128} height={124} /></span>
-      <p><strong>{contact.legalName}</strong><br />{t.footer.since}</p>
+<footer class="dk-footer">
+  <div class="dk-container dk-footer__grid">
+    <div class="dk-footer__brand">
+      <Crest size={64} outline="always" label={t.site.crestAlt} />
+      <p><strong>HC Důl Kladno</strong> · 1994–2016<br />{t.footer.about}</p>
     </div>
-    <div>
-      <h2>{t.footer.contact}</h2>
-      <p>{contact.address}</p>
-      <a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      {contact.ico && <p>{t.footer.ico} {contact.ico}</p>}
-    </div>
-    <div>
-      <h2>{t.footer.where}</h2>
-      <a href={VENUES.rakovnik.map} target="_blank" rel="noopener">{tx(VENUES.rakovnik.name)}</a>
-      <p>{t.footer.allBnb}</p>
-      <a href={VENUES.dobris.map} target="_blank" rel="noopener">Winter Classic: {tx(VENUES.dobris.name)}</a>
-    </div>
-    <div>
-      <h2>{t.footer.web}</h2>
-      <nav aria-label={t.footer.footerNav} class="hl-footer__nav">
-        {FOOTER_NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-      </nav>
-    </div>
-    <div>
-      <h2>{t.site.followUs}</h2>
-      <SocialLinks />
-      <a href={LINKS.gamestats} target="_blank" rel="noopener">{t.footer.gamestats}</a>
+    <nav aria-label={t.footer.footerNav}>
+      <ul>
+        <li><a href="/">{t.nav.home}</a></li>
+        {NAV.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        <li><a href="/kontakt/">{t.nav.kontakt}</a></li>
+        <li><a href="/soukromi/">{t.nav.soukromi}</a></li>
+      </ul>
+    </nav>
+    <div class="dk-footer__side">
+      <a class="dk-footer__fb" href={club.facebook} rel="noopener">{t.footer.facebook}</a>
+      <div class="dk-footer__switch"><LangSwitch /><ThemeSwitch variant="band" /></div>
     </div>
   </div>
-  <div class="hl-container hl-footer__bottom">
-    <span>{t.footer.data} <a href={LINKS.gamestats} target="_blank" rel="noopener">GameStats</a>{updated && ` · ${t.footer.updated} ${updated}`} · <a href="/soukromi/">{t.footer.privacy}</a></span>
-    <ThemeSwitch variant="band" />
+  <div class="dk-container dk-footer__fine">
+    <p>{t.footer.sources}</p>
+    <p>{t.footer.code}</p>
   </div>
 </footer>
 <style>
-  .hl-footer { background: var(--surface-band); color: var(--on-band); padding-block: var(--space-6) var(--space-4); margin-top: var(--space-7); }
-  .hl-footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-5); }
-  .hl-footer h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  .hl-footer p, .hl-footer a { margin: 0; color: var(--on-band-muted); font-size: 14px; line-height: 22px; text-decoration: none; display: block; }
-  .hl-footer a { padding-block: 2px; }
-  .hl-footer a:hover { color: var(--on-band); text-decoration: underline; }
-  .hl-footer a:focus-visible { outline-color: var(--accent); }
-  .hl-footer strong { color: var(--on-band); }
-  .hl-footer__brand { display: flex; flex-direction: column; gap: var(--space-3); }
-  .hl-footer__logo { width: 72px; height: 72px; border-radius: 50%; background: #fff; padding: 4px; display: grid; place-items: center; }
-  .hl-footer__logo img { width: 100%; height: 100%; object-fit: contain; }
-  .hl-footer__nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
-  .hl-footer__bottom { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, var(--on-band) 16%, transparent); font-size: 13px; color: var(--on-band-muted); }
+  .dk-footer { background: var(--coal); color: var(--on-band); margin-top: var(--space-8); padding-block: var(--space-7) var(--space-5); border-top: 6px solid var(--accent); }
+  .dk-footer__grid { display: grid; gap: var(--space-6); }
+  @media (min-width: 900px) { .dk-footer__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; } }
+  .dk-footer__brand { display: flex; gap: var(--space-4); align-items: flex-start; }
+  .dk-footer__brand p { margin: 0; font-size: 14px; line-height: 21px; color: var(--on-band-muted); max-width: 52ch; }
+  .dk-footer__brand strong { color: var(--on-band); font-family: var(--font-display); font-weight: 900; text-transform: uppercase; }
+  .dk-footer ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-5); }
+  .dk-footer li { break-inside: avoid; }
+  .dk-footer a { color: var(--on-band); text-decoration: none; font-weight: 600; display: inline-block; padding-block: 5px; }
+  .dk-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .dk-footer__side { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .dk-footer__switch { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .dk-footer__switch :global(.dk-lang a) { padding-block: 0; }
+  .dk-footer__fine { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgb(255 255 255 / .12); font-size: 13px; line-height: 19px; color: var(--on-band-muted); }
+  .dk-footer__fine p { margin: 0 0 var(--space-1); }
 </style>

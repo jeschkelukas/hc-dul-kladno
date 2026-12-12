@@ -1,14 +1,7 @@
 ---
-// /zapasy/<season>/ — an archived season (old website data), e.g. /zapasy/2022-23/.
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import MatchesView from "../../components/pages/MatchesView.astro";
-import { playedSeasons, type SeasonView } from "../../lib/archive";
-export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
-interface Props { season: SeasonView }
+import GamesView from "../../components/views/GamesView.astro";
+import { seasonsWithGames } from "../../lib/data";
+export const getStaticPaths = () => seasonsWithGames.map((season) => ({ params: { season: season.id }, props: { season } }));
 const { season } = Astro.props;
-import { useI18n } from "../../i18n";
-const { t } = useI18n();
 ---
-<BaseLayout title={`${t.matches.title} ${season.label}`} description={t.matches.description(season.label)}>
-  <div class="hl-container"><MatchesView season={season} /></div>
-</BaseLayout>
+<GamesView season={season} />

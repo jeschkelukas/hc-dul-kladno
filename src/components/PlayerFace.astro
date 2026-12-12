@@ -1,31 +1,24 @@
 ---
-// A player's photo: the GameStats headshot in the blue duotone (colour on hover). It loads on a
-// neutral surface-sunken area and fades in (sizes are fixed, nothing jumps).
-// Without a photo nothing coloured or empty is shown:
-//   mini (lists, line-ups, timeline, facts) – a quiet silhouette on surface-sunken, as on the old site
-//   card (roster card, profile)             – the jersey number on a soft jersey-blue gradient with the
-//                                             club crest as a watermark (silhouette when no number)
+// A player's portrait (grayscale in lists, colour with `color` – the profile header) or, without a
+// photo, his jersey number on a coal tile.
 import { Image } from "astro:assets";
-import { playerPhoto } from "../lib/images";
-import clubLogo from "../assets/brand/hc-lany-logo.jpg";
-interface Props { file?: string | null; number?: number | string | null; width: number; height: number; class?: string; alt?: string; variant?: "mini" | "card"; fill?: boolean }
-const { file, number, width, height, class: cls, alt = "", fill = false } = Astro.props;
-const variant = Astro.props.variant ?? (height > 120 ? "card" : "mini");
-const photo = playerPhoto(file);
-const size = `${fill ? "" : `width:${width}px;height:${height}px;`}font-size:${Math.round(height * 0.42)}px`;
-const hasNumber = number != null && String(number).trim() !== "";
+import { assetOrNull } from "../lib/images";
+import { playerById } from "../lib/data";
+import { useI18n } from "../i18n";
+interface Props { id: string; number?: number | null; width?: number; height?: number; color?: boolean; alt?: string; eager?: boolean; class?: string }
+const { id, number = null, width = 56, height = Math.round(width * 1.3), color = false, alt, eager = false, class: cls } = Astro.props;
+const { t } = useI18n();
+const p = playerById(id);
+const photo = assetOrNull(p?.photo);
+const name = p ? `${p.first} ${p.last}` : id;
 ---
-{photo ? (
-  <span class:list={["hl-duo", cls]} style={size}>
-    <Image src={photo} alt={alt} width={Math.min(photo.width, width * 2)} height={Math.round((Math.min(photo.width, width * 2) * photo.height) / photo.width)} loading="lazy" decoding="async" />
-  </span>
-) : variant === "card" ? (
-  <span class:list={["hl-noface", "hl-noface--card", cls]} style={size} aria-hidden="true">
-    <img class="hl-noface__mark" src={clubLogo.src} alt="" width="200" height="200" loading="lazy" decoding="async" />
-    {hasNumber ? <span class="hl-noface__num">{number}</span> : <svg class="hl-noface__sil" viewBox="0 0 24 32"><circle cx="12" cy="12" r="5" /><path d="M3 32c0-6 4-10 9-10s9 4 9 10z" /></svg>}
-  </span>
-) : (
-  <span class:list={["hl-noface", cls]} style={size} aria-hidden="true">
-    <svg class="hl-noface__sil" viewBox="0 0 24 32" preserveAspectRatio="xMidYMax meet"><circle cx="12" cy="12" r="5" /><path d="M3 32c0-6 4-10 9-10s9 4 9 10z" /></svg>
-  </span>
-)}
+{photo
+  ? <span class:list={["dk-face", { "dk-face--color": color }, cls]} style={`width:${width}px;height:${height}px`}>
+      <Image src={photo} alt={alt ?? (color ? t.player.photoAlt(name) : "")} width={Math.min(photo.width, width * 2)} loading={eager ? "eager" : "lazy"} />
+    </span>
+  : <span class:list={["dk-numtile", cls]} style={`width:${width}px;height:${height}px;font-size:${Math.round(width * 0.46)}px`} aria-hidden={alt ? undefined : "true"} role={alt ? "img" : undefined} aria-label={alt}>
+      <span>{number ?? "?"}</span>
+    </span>}
+<style>
+  .dk-face--color :global(img) { filter: none; }
+</style>

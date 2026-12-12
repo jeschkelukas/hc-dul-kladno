@@ -1,0 +1,18 @@
+---
+// "Zdroj: …" line under a table or a block: public sources as links, the others as text.
+import type { Source } from "../lib/types";
+import { sourceLabel } from "../lib/view";
+import { useI18n } from "../i18n";
+interface Props { sources: (Source | null | undefined)[]; label?: string }
+const { sources, label } = Astro.props;
+const { t } = useI18n();
+const list = sources.filter((s): s is Source => !!s);
+---
+{list.length > 0 && (
+  <p class="dk-source">
+    {label ?? (list.length > 1 ? t.common.sources : t.common.source)}:{" "}
+    {list.map((s, i) => (
+      <>{i > 0 && ", "}{s.url ? <a href={s.url} rel="noopener">{sourceLabel(s)}</a> : sourceLabel(s)}</>
+    ))}
+  </p>
+)}

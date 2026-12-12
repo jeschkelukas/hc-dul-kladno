@@ -1,0 +1,62 @@
+---
+// Statistiky of one season: skaters (with V/R/P from marked line-ups when the season has them),
+// goalies, players missing from the final statistics, the legend, notes and source.
+import type { Season } from "../../lib/types";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../PageHead.astro";
+import SeasonNav from "../SeasonNav.astro";
+import SkaterTable from "../SkaterTable.astro";
+import GoalieTable from "../GoalieTable.astro";
+import StatsLegend from "../StatsLegend.astro";
+import NoteList from "../NoteList.astro";
+import SourceList from "../SourceList.astro";
+import { seasonsWithStats, L } from "../../lib/data";
+import { hasMarkedLineups } from "../../lib/derive";
+import { formatDate } from "../../lib/format";
+import { playerHref, sourceLabel } from "../../lib/view";
+import { useI18n } from "../../i18n";
+interface Props { season: Season }
+const { season } = Astro.props;
+const { t } = useI18n();
+const S = t.stats;
+const stats = season.stats!;
+const marked = hasMarkedLineups(season.games);
+const ids = seasonsWithStats.map((s) => s.id);
+// The old website printed "23.3.2015 9:10:20".
+const m = stats.published?.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+const publishedIso = m ? `${m[3]}-${m[2]!.padStart(2, "0")}-${m[1]!.padStart(2, "0")}` : null;
+---
+<BaseLayout title={`${S.title} ${season.label}`} description={S.lead(season.label)}>
+  <PageHead title={`${S.title} ${season.label}`} eyebrow={L(season.competition)} lead={S.lead(season.label)} crumbs={[{ href: "/statistiky/", label: S.title }, { label: season.label }]} />
+  <div class="dk-container">
+    <nav class="dk-season-nav" aria-label={t.games.otherSeasons}>
+      <ul class="dk-chips">
+        <li><a class="dk-chip" href="/statistiky/">{S.allTime}</a></li>
+        {ids.map((id) => <li><a class="dk-chip" href={`/statistiky/${id}/`} aria-current={id === season.id ? "page" : undefined}>{id.replace("-", "/")}</a></li>)}
+      </ul>
+    </nav>
+    <section class="dk-section" aria-labelledby="sk-h">
+      <h2 class="dk-h2 dk-bar" id="sk-h">{S.skaters}</h2>
+      <SkaterTable rows={stats.skaters} games={season.games} record={marked} caption={`${S.skaters} ${season.label}`} />
+      <p class="dk-note">{marked ? S.skaterRecord : S.noSkaterRecord}</p>
+    </section>
+    <section class="dk-section" aria-labelledby="gk-h">
+      <h2 class="dk-h2 dk-bar" id="gk-h">{S.goalies}</h2>
+      <GoalieTable rows={stats.goalies} caption={`${S.goalies} ${season.label}`} />
+    </section>
+    {stats.interim && stats.interim.length > 0 && (
+      <section class="dk-section" aria-labelledby="int-h">
+        <h2 class="dk-h3" id="int-h">{S.interim}</h2>
+        <ul>
+          {stats.interim.map((r) => (
+            <li>{playerHref(r.id) ? <a href={playerHref(r.id)!}>{r.name}</a> : r.name}: {t.common.games(r.gp ?? 0)}, {r.g ?? 0} G, {r.a ?? 0} A, {r.pts ?? 0} {S.cols.pts}, {r.pim ?? 0} {S.cols.pim} <span class="dk-muted">({S.interimNote(formatDate(r.asOf, { weekday: false }))}; <a href={r.source.url ?? undefined} rel="noopener">{sourceLabel(r.source)}</a>)</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <NoteList notes={stats.notes} />
+    <SourceList sources={[stats.source]} />
+    {publishedIso && <p class="dk-source">{S.published(formatDate(publishedIso, { weekday: false }))}</p>}
+    <div class="dk-section"><StatsLegend /></div>
+  </div>
+</BaseLayout>

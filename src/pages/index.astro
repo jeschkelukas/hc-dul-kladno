@@ -1,150 +1,161 @@
 ---
-// Home: the last result (or the live game) on the team photo (waving jersey), the next game with
-// both teams' form and the games after it, standings around HC Lány, top scorers, news,
-// Winter Classic, photos and videos, partners.
+// Home: the hero ("Kronika klubu"), key facts, the season timeline next to the featured game, the
+// last final table and the all-time scorers, the latest reports, the gallery and the end of the club.
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import LastMatchHero from "../components/LastMatchHero.astro";
-import NextMatch from "../components/NextMatch.astro";
-import UpcomingList from "../components/UpcomingList.astro";
+import SeasonTimeline from "../components/SeasonTimeline.astro";
+import ScoreBox from "../components/ScoreBox.astro";
 import StandingsTable from "../components/StandingsTable.astro";
-import ScorerList from "../components/ScorerList.astro";
-import Card from "../components/Card.astro";
+import PlayerFace from "../components/PlayerFace.astro";
+import NewsCard from "../components/NewsCard.astro";
+import AlbumCard from "../components/AlbumCard.astro";
 import Icon from "../components/Icon.astro";
-import heroImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
-import wcImage from "../assets/photos/winter-classic/tymove-foto-winter-classic.jpg";
-import rajceImage from "../assets/photos/winter-classic/akce-033.jpg";
-import ytImage from "../assets/photos/dark-jerseys/akce-tmave-021.jpg";
-import { currentMatches, currentStandings, CURRENT_LEAGUE, CURRENT_SEASON_LABEL } from "../lib/current";
-import { lastResult, liveMatch, nextMatch, upcomingMatches } from "../lib/site";
-import { currentScoring } from "../lib/stats";
-import { allNews, CATEGORY_LABEL } from "../lib/news";
-import { cardText, newsPreview } from "../lib/news-preview";
-import { albumHref } from "../lib/gallery";
+import hero from "../assets/site/team-2012-13.jpg";
+import { club, gameBySlug, seasonById, seasons, seasonIndex, playersWithSeasons, gamesWithPage, L } from "../lib/data";
+import { allTimeScoring } from "../lib/derive";
+import { allNews, excerpt } from "../lib/news";
+import { albums, albumOfGame } from "../lib/gallery";
 import { formatDate } from "../lib/format";
-import { HERO_FLUTTER, LINKS } from "../lib/nav";
-import { newsTitle } from "../lib/news";
-import { useI18n, tx } from "../i18n";
-const { t } = useI18n();
+import { useI18n } from "../i18n";
+
+const { t, locale } = useI18n();
 const H = t.home;
-
-const live = liveMatch();
-const next = nextMatch();
-const last = lastResult();
-// Headline: the game being played, else the last result; without either (season start) the next
-// game on the photo as before.
-const main = live ?? last;
-const upcoming = upcomingMatches(4);
-const featured = upcoming[0] ?? null;
-const later = upcoming.slice(1, 4);
-const winterClassic = currentMatches.find((m) => m.exhibition);
-
-const eyebrow = next
-  ? [next.exhibition ? tx(next.exhibition.label) : CURRENT_LEAGUE, tx(next.round), next.date && formatDate(next.date), next.time].filter(Boolean).join(" · ")
-  : H.season(CURRENT_SEASON_LABEL);
-const heroTitle = next ? `${next.home} – ${next.away}` : H.heroTitle;
-const heroText = next
-  ? next.exhibition
-    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}${next.exhibition.bus ? `, ${t.match.bus(next.exhibition.bus)}` : ""}.`
-    : `${tx(next.venue ?? "Zimní stadion Rakovník")}.`
-  : H.seasonOver;
-
-const ours = currentStandings.findIndex((t) => t.ours);
-const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
-const news = allNews.slice(0, 3);
-const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
-// Newest Winter Classic article (the invitation to the coming edition), e.g. /aktuality/winter-classic-2027/.
-const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
+const featured = gameBySlug("2013-12-21-hc-1988-kladno")!;
+const featuredAlbum = albumOfGame(featured.slug!);
+const news = await allNews();
+const featuredReport = news.find((n) => n.id === featured.report);
+const reports = news.filter((n) => n.data.topic === "reporty" && n.id !== featured.report).slice(0, 3);
+const lastSeason = seasonById("2014-15")!;
+const lastTable = lastSeason.tables[0]!;
+const scorers = allTimeScoring(seasons).slice(0, 6);
+const titles = seasonIndex.filter((s) => s.placement.rank === 1).length;
+const facts = [
+  [String(seasonIndex.length), H.facts.seasons],
+  [String(titles), H.facts.titles],
+  [String(gamesWithPage.length), H.facts.games],
+  [String(playersWithSeasons.length), H.facts.players],
+];
+const numberOf = (id: string) => lastSeason.roster?.find((r) => r.id === id)?.number ?? seasons.flatMap((s) => s.roster ?? []).find((r) => r.id === id)?.number ?? null;
 ---
-<BaseLayout title="HC Lány" ticker>
-  <div class="hl-container home">
-    {main ? (
-      <LastMatchHero match={main} image={heroImage} alt={H.heroAlt} flutter={HERO_FLUTTER} position="50% 75%"
-        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }} />
-    ) : (
-      <Hero image={heroImage} alt={H.heroAlt} eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
-        layout="below" position="50% 75%"
-        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }}>
-        <p>{heroText}</p>
-        <div class="home__cta">
-          {next?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${next.slug}/`}>{t.match.detail}</a>}
-          <a class="hl-btn hl-btn--on-band" href="/zapasy/">{H.schedule}</a>
-        </div>
-      </Hero>
-    )}
+<BaseLayout title={t.site.name}>
+  <section class="dk-hero">
+    <Image src={hero} alt={H.heroAlt} widths={[800, 1200, 1800]} sizes="100vw" loading="eager" fetchpriority="high" class="dk-hero__img" />
+    <div class="dk-container dk-hero__inner">
+      <span class="dk-tag">{H.tag}</span>
+      <h1 class="dk-hero__title">{H.title}</h1>
+      <p class="dk-hero__lead">{H.lead}</p>
+      <div class="dk-hero__cta">
+        <a class="dk-btn dk-btn--accent" href="/kronika/">{H.ctaChronicle}</a>
+        <a class="dk-btn dk-btn--on-band" href="/sezony/">{H.ctaSeasons}</a>
+      </div>
+    </div>
+  </section>
 
-    {(main || later.length > 0) && (
-      <section class="hl-section home__games" aria-labelledby="match-center">
-        <div class="hl-section-head"><h2 class="hl-h2" id="match-center">{H.games}</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">{H.fullSchedule}<Icon name="arrow" size={18} /></a></div>
-        <div class="mc">
-          {main && featured && <NextMatch match={featured} />}
-          <UpcomingList matches={later} titleId="upcoming-title" />
-        </div>
-      </section>
-    )}
+  <div class="dk-container">
+    <dl class="dk-facts-strip">
+      {facts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
+    </dl>
 
-    <div class="home__two hl-section">
-      <section aria-labelledby="tabulka-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="tabulka-title">{H.table}</h2><a class="hl-btn hl-btn--ghost" href="/tabulka/">{H.fullTable}<Icon name="arrow" size={18} /></a></div>
-        <StandingsTable rows={slice} caption={H.tableCaption(CURRENT_LEAGUE)} compact sortable={false} />
+    <div class="dk-cols dk-section">
+      <section aria-labelledby="timeline-h">
+        <div class="dk-section-head">
+          <h2 class="dk-h2 dk-bar" id="timeline-h">{H.timeline}</h2>
+          <p>{H.timelineLead}</p>
+        </div>
+        <SeasonTimeline />
       </section>
-      <section aria-labelledby="strelci-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="strelci-title">{H.topScorers}</h2><a class="hl-btn hl-btn--ghost" href="/statistiky/">{H.stats}<Icon name="arrow" size={18} /></a></div>
-        {currentScoring.length ? <ScorerList rows={currentScoring.slice(0, 3)} /> : <p class="hl-empty">{H.notStarted}</p>}
-      </section>
+
+      <div class="dk-side">
+        <section aria-labelledby="featured-h" class="dk-featured">
+          <h2 class="dk-eyebrow" id="featured-h">{H.featured}</h2>
+          <div class="dk-featured__score">
+            <span class="dk-featured__team">{featured.home}</span>
+            <ScoreBox score={featured.score} size="l" />
+            <span class="dk-featured__team">{featured.away}</span>
+          </div>
+          <p class="dk-small dk-muted">{formatDate(featured.date!)} · {L(featured.stage)} · {featured.venue}</p>
+          {featuredReport && <p class="dk-featured__text" lang={locale === "en" ? "cs" : undefined}>{excerpt(featuredReport.body?.split(/\n\s*\n/).slice(1).join("\n\n"), 200)}</p>}
+          <a class="dk-more" href={`/zapas/${featured.slug}/`}>{t.news.game} <Icon name="arrow" /></a>
+          {featuredAlbum && <a class="dk-more" href={`/galerie/${featuredAlbum.slug}/`}>{t.game.photos} ({featuredAlbum.images.length}) <Icon name="arrow" /></a>}
+        </section>
+
+        <section aria-labelledby="table-h">
+          <div class="dk-section-head"><h2 class="dk-h2 dk-bar" id="table-h">{H.lastTable(lastSeason.label)}</h2></div>
+          <StandingsTable table={lastTable} caption={L(lastSeason.competition)} compact />
+          <a class="dk-more" href="/tabulka/2014-15/">{t.tables.title} {lastSeason.label} <Icon name="arrow" /></a>
+        </section>
+
+        <section aria-labelledby="scorers-h">
+          <div class="dk-section-head"><h2 class="dk-h2 dk-bar" id="scorers-h">{H.scorers}</h2><p>{H.scorersLead}</p></div>
+          <ol class="dk-scorers">
+            {scorers.map((s) => (
+              <li class="dk-face-host">
+                <PlayerFace id={s.id} number={numberOf(s.id)} width={56} height={56} />
+                <span class="dk-scorers__num" aria-hidden="true">{numberOf(s.id) ?? ""}</span>
+                <span class="dk-scorers__name"><a href={`/hrac/${s.id}/`}>{s.name}</a><small>{t.common.games(s.gp)} · {s.g} G · {s.a} A</small></span>
+                <span class="dk-scorers__pts">{s.pts}<small> {t.stats.cols.pts}</small></span>
+              </li>
+            ))}
+          </ol>
+          <a class="dk-more" href="/statistiky/">{t.stats.allTime} <Icon name="arrow" /></a>
+        </section>
+      </div>
     </div>
 
-    {winterClassic && (
-      <section class="hl-section wc" aria-labelledby="wc-title">
-        <div class="wc__text">
-          <span class="hl-eyebrow">{H.friendlyAt(tx(winterClassic.exhibition!.venue))}</span>
-          <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
-          <p>{H.wcText} {winterClassic.date && H.wcNext(formatDate(winterClassic.date), winterClassic.exhibition?.ice ?? null)}</p>
-          <div class="home__cta">
-            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>{H.aboutGame}</a>}
-            {wcArticle && <a class="hl-btn hl-btn--on-band" href={`/aktuality/${wcArticle.id}/`}>{H.wcInvite}</a>}
-            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>{H.wcPhotos}</a>
-          </div>
-        </div>
-        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow={H.photoGallery} image={wcImage} imageAlt={H.wcAlt} kind="album" /></div>
-      </section>
-    )}
+    <section class="dk-section" aria-labelledby="reports-h">
+      <div class="dk-section-head"><h2 class="dk-h2 dk-bar" id="reports-h">{H.reports}</h2><a class="dk-more" href="/aktuality/reporty/">{t.news.title} <Icon name="arrow" /></a></div>
+      <ul class="dk-grid dk-plain">{reports.map((n) => <li><NewsCard entry={n} /></li>)}</ul>
+    </section>
 
-    {news.length > 0 && (
-      <section class="hl-section" aria-labelledby="aktuality-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">{H.news}</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">{H.allNews}<Icon name="arrow" size={18} /></a></div>
-        <div class="hl-grid home__news">
-          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={newsTitle(n)} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
-        </div>
-      </section>
-    )}
+    <section class="dk-section" aria-labelledby="gallery-h">
+      <div class="dk-section-head"><h2 class="dk-h2 dk-bar" id="gallery-h">{H.gallery}</h2><a class="dk-more" href="/galerie/">{t.gallery.title} <Icon name="arrow" /></a></div>
+      <ul class="dk-grid dk-plain" style="--min: 220px">{albums.slice(0, 4).map((a) => <li><AlbumCard album={a} /></li>)}</ul>
+    </section>
 
-
-    <section class="hl-section" aria-labelledby="media-title">
-      <div class="hl-section-head"><h2 class="hl-h2" id="media-title">{H.media}</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">{H.gallery}<Icon name="arrow" size={18} /></a></div>
-      <div class="hl-grid home__media">
-        <Card href={LINKS.rajce} title={H.rajceTitle} eyebrow={H.photoGallery} text={H.rajceText} image={rajceImage} imageAlt={H.rajceAlt} kind="album" source="Rajče" />
-        <Card href={LINKS.youtube} title={H.ytTitle} eyebrow="YouTube" text={H.ytText} image={ytImage} imageAlt={H.ytAlt} kind="video" source="YouTube" />
-        <Card href="/sezony/" title={H.pastTitle} eyebrow={H.pastEyebrow} text={H.pastText} kind="link" />
-      </div>
+    <section class="dk-section dk-end" aria-labelledby="end-h">
+      <h2 class="dk-h2 dk-bar" id="end-h">{H.end}</h2>
+      <p>{H.endLead}</p>
+      <blockquote lang="cs"><p>„{club.end.post}“</p></blockquote>
+      {locale === "en" && <p class="dk-small dk-muted">“{club.end.postEn}”</p>}
+      <a class="dk-more" href="/kronika/#konec">{t.chronicle.end} <Icon name="arrow" /></a>
     </section>
   </div>
 </BaseLayout>
+
 <style>
-  .home { padding-top: var(--space-4); }
-  .home__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-  .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
-  .home__news { --min: 260px; }
-  /* Three fixed cards: auto-fit stretches them over the row instead of leaving an empty 4th track. */
-  .home__media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-  /* Next game (highlighted, on the left) and the games after it. */
-  .mc { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
-  @media (min-width: 900px) { .mc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); } }
-  .wc { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); }
-  @media (min-width: 720px) { .wc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: var(--space-6); align-items: center; } }
-  .wc__text { display: flex; flex-direction: column; gap: var(--space-3); }
-  .wc .hl-eyebrow { color: var(--accent); }
-  .wc p { color: var(--on-band-muted); font-size: 17px; line-height: 26px; margin: 0; }
-  .wc :global(.hl-btn:focus-visible) { outline-color: var(--accent); }
+  .dk-hero { position: relative; isolation: isolate; background: var(--coal); color: var(--on-band); overflow: hidden; }
+  .dk-hero :global(.dk-hero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: -2; }
+  .dk-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(14 14 16 / .94) 0%, rgb(14 14 16 / .82) 45%, rgb(14 14 16 / .35) 100%), linear-gradient(0deg, rgb(14 14 16 / .7), transparent 50%); }
+  .dk-hero__inner { padding-block: clamp(56px, 12vw, 128px) clamp(40px, 8vw, 88px); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .dk-hero__title { font-weight: 900; font-size: clamp(40px, 9vw, 76px); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; max-width: 12ch; }
+  .dk-hero__lead { font-size: 18px; line-height: 28px; max-width: 56ch; color: #E9E6DF; margin: 0; }
+  .dk-hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+  .dk-facts-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: calc(-1 * var(--space-5)) 0 0; position: relative; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+  @media (min-width: 720px) { .dk-facts-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dk-facts-strip div { background: var(--surface-raised); padding: var(--space-4); display: flex; flex-direction: column-reverse; gap: 2px; }
+  .dk-facts-strip dd { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 36px; line-height: 1; }
+  .dk-facts-strip dt { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
+  .dk-side { display: flex; flex-direction: column; gap: var(--space-7); }
+  .dk-featured { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-raised); border: 1px solid var(--line); border-top: 6px solid var(--accent); }
+  .dk-featured__score { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: center; }
+  .dk-featured__team { font-family: var(--font-display); font-weight: 900; font-size: 16px; line-height: 1.15; }
+  .dk-featured__team:last-child { text-align: right; }
+  .dk-featured p { margin: 0; }
+  .dk-featured__text { font-size: 15px; line-height: 23px; }
+  .dk-scorers { list-style: none; margin: 0 0 var(--space-3); padding: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .dk-scorers li { display: grid; grid-template-columns: 56px 44px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); position: relative; }
+  .dk-scorers li:first-child { border-top: 0; }
+  .dk-scorers__num { font-family: var(--font-display); font-weight: 900; font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; text-align: center; -webkit-text-stroke: 0; }
+  .dk-scorers li:first-child .dk-scorers__num { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); }
+  .dk-scorers__name { display: flex; flex-direction: column; min-width: 0; }
+  .dk-scorers__name a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .dk-scorers__name a::after { content: ""; position: absolute; inset: 0; }
+  .dk-scorers__name a:hover { text-decoration: underline; }
+  .dk-scorers__name small { color: var(--ink-muted); font-size: 13px; }
+  .dk-scorers__pts { font-family: var(--font-display); font-weight: 900; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .dk-scorers__pts small { font-size: 12px; color: var(--ink-muted); }
+  .dk-plain { list-style: none; margin: 0; padding: 0; }
+  .dk-end { max-width: 72ch; }
+  .dk-end blockquote { margin: var(--space-4) 0; padding: var(--space-4) var(--space-5); background: var(--coal); color: var(--on-band); border-radius: var(--radius-lg); border-left: 8px solid var(--accent); font-size: 19px; line-height: 29px; }
+  .dk-end blockquote p { margin: 0; }
 </style>

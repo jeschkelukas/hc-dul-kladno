@@ -21,7 +21,8 @@
     "import:photos": "node scripts/import/photos.mjs",
     "careers:update": "node scripts/careers/update.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "cf:dev": "wrangler pages dev dist"
+    "cf:dev": "wrangler pages dev dist",
+    "brand": "node scripts/brand.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
