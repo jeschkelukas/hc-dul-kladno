@@ -5855,7 +5855,7 @@
             "note": null
           },
           {
-            "name": "Kiss",
+            "name": "hráč soupeře",
             "id": null,
             "goals": 1,
             "note": null
@@ -6108,7 +6108,7 @@
           "side": "away",
           "ours": false,
           "scorer": {
-            "name": "Homolka",
+            "name": "hráč soupeře",
             "id": null,
             "number": 15
           },
@@ -6633,7 +6633,7 @@
           "side": "away",
           "ours": false,
           "player": {
-            "name": "Homolka",
+            "name": "hráč soupeře",
             "id": null,
             "number": 15
           },
@@ -6661,7 +6661,7 @@
           "side": "away",
           "ours": false,
           "player": {
-            "name": "Homolka",
+            "name": "hráč soupeře",
             "id": null,
             "number": 15
           },
@@ -6689,7 +6689,7 @@
           "side": "away",
           "ours": false,
           "player": {
-            "name": "Homolka",
+            "name": "hráč soupeře",
             "id": null,
             "number": 15
           },

@@ -27,6 +27,7 @@
     "a11y.mjs",
     "i18n-routes.mjs",
     "tokens.mjs",
-    "brand.mjs"
+    "brand.mjs",
+    "screenshots.mjs"
   ]
 }

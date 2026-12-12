@@ -1,72 +1,93 @@
-# HC Lány design system
+# HC Důl Kladno design system – „A · Šachta“
 
-The visual language of the HC Lány website: colours from the club's jerseys and crest, typography, spacing, components and the rules for using them. The website in `src/` is built from it. The design documents are written in Czech, like the website.
+The visual language of the HC Důl Kladno archive website, approved by the owner as direction
+**A · Šachta** (shaft). It is built from the club's crest and jersey: a shield split vertically into
+coal black and mine yellow, with a crossed hammer and pick. The website in `src/` is built from this
+folder; when the two differ, the code wins and this folder is updated.
 
 | | |
 | --- | --- |
-| **Brand book** (tone, colours, type, layout, photos, logo, navigation) | [`brand-book.md`](brand-book.md) |
-| **Tokens** (the single source of colours, type, spacing, radii, shadows) | [`tokens.json`](tokens.json) → [`tokens.css`](tokens.css) |
-| **Components** (rule of use + standalone preview for each) | [`components/`](components/) |
-| **Site structure** (pages, URLs, data sources) | [`web.md`](web.md) |
-| **Club history** (source text for the history timeline) | [`historie.md`](historie.md) |
-| **Original brief** that started the system | [`zadani-PROMPT.md`](zadani-PROMPT.md) |
-| **Assets** (logo, selected photos, player portraits, sample data) | [`assets/`](assets/) |
+| **Tokens** – the single source of colours, type, spacing, radii and shadows | [`tokens.json`](tokens.json) → `npm run tokens` → [`../src/styles/tokens.css`](../src/styles/tokens.css) |
+| **Components** – one README per component, named like the code in `src/components/` | [`components/`](components/) |
+| **Brand assets** – crest mark, favicons, link-preview image | `src/assets/brand/mark.svg`, `npm run brand` → `public/favicon*`, `public/og/default.png` |
 
-## Online version
+## Brand book
 
-The interactive design system (foundations, every component in all states, page templates in light and dark mode, mobile and desktop) lives as a Claude artifact:
+### Tone
 
-- Design system: `https://claude.ai/artifact/VnaUpUYeNELUBQhEndXyoZ` (private: the owner has to share it before others can open it)
-- The two directions it started from: `https://claude.ai/artifact/YbHrfRJzC7dWYtkroPMfcD`
+A chronicle, not a live club site. Quiet, factual, proud of 22 seasons of amateur hockey. Club texts
+from the old website are quoted verbatim; everything the archive adds (summaries, notes, sources) is
+short and plain. No countdowns, no „next game“, no partners wall.
 
-This folder is the versioned copy of it. When the two differ, this folder and the code win.
+### Colour
 
-## Two directions, one chosen
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `mine-yellow` | `#FFB60F` | `#FFB60F` | Fills only: buttons, accents, the right half of every split, our standings row. **Never text on a light background.** |
+| `coal` | `#0E0E10` | `#0E0E10` | Header bar, footer, bands, the left half of every split. |
+| `surface` | `#F5F3EE` | `#0E0E10` | Page background (warm ice white / coal). |
+| `surface-raised` | `#FFFFFF` | `#18181B` | Cards, tables, panels. |
+| `ink` | `#111111` | `#F4F2EC` | Text. |
+| `ink-muted` | `#5A5650` | `#A9A49A` | Secondary text (6.6:1 / 7.1:1). |
+| `line` | `#E2DED6` | `#2A2A2E` | Hairlines and dividers. |
+| `link` | `#7A4E00` | `#FFC94D` | Links (7.2:1 / 11.6:1). |
+| `loss` | `#B3261E` | `#FF6B5E` | Loss badge (6.5:1 / 6.3:1). |
 
-The brief asked for two or three directions first. Two were drawn, each as a home page and a match detail on a phone, light and dark:
+All text pairs meet WCAG 2.1 AA; `npm run test:a11y` checks every key page in light, dark (system)
+and dark (chosen) mode, in Czech and English.
 
-| | A – „Dres“ (chosen) | B – „Tradice“ |
-| --- | --- | --- |
-| Idea | A modern sports site in the colours of the home jersey | A proud club since 1934, built from the crest |
-| Colours | Jersey yellow `#f5c518`, royal blue `#2f3f94`, crest navy; dark mode from the dark away jersey | Navy, castle cream, crest tricolour as a repeated motif; dark mode night blue with cream text and gold |
-| Type | Barlow Condensed + Barlow | Big Shoulders Display + Archivo |
-| Shapes | Rounded cards, photo with a dark gradient | Sharp corners, rules, poster type, shield-shaped opponent crests |
+### Type
 
-The club picked **A – Dres**. Some ideas from B stayed: the tricolour (as a small static accent), the blue duotone for player photos and the crest watermark.
+- **Montserrat 800/900** – headings, numbers, scores, navigation, eyebrows. Uppercase for the
+  wordmark, nav, eyebrows and buttons. Self-hosted (`@fontsource/montserrat`); the Latin 900 file is
+  preloaded.
+- **Inter 400–700** – body text, tables, forms (`@fontsource/inter`).
+- No third family. Numbers in tables use tabular figures.
 
-## How the tokens reach the website
+### The split and the 50° angle
 
-```
-design-system/tokens.json          edit here (colour pairs carry a light and a dark value)
-        │  npm run tokens          (scripts/tokens.mjs)
-        ├──────────────► src/styles/tokens.css     CSS custom properties used by the site
-        └──────────────► design-system/tokens.css  the same file, for the component previews
-src/styles/global.css               shared classes (hl-btn, hl-chip, hl-table, hl-duo, hl-tricolor…)
-src/components/*.astro              the components, named as in components/ (MatchCard, StandingsTable…)
-```
+- **Vertical split coal | yellow** – the crest's idea, used for the score box (home | away), the
+  match hero (left half coal, right half yellow), the player header, the season-timeline markers and
+  the number tile of players without a photo.
+- **50° accents** – the angle of the hammer and pick: the small parallelogram before section titles
+  (`.dk-bar`), note bullets, the corner of the number tile, the tag shape.
+- **Our row in yellow** – HC Důl Kladno's row in every standings table is filled mine yellow with coal
+  text, in both themes.
 
-- `:root` holds the light theme, `[data-theme="dark"]` and `prefers-color-scheme: dark` the dark one; the theme switch (System / Light / Dark) only sets `data-theme`.
-- The generated CSS files are committed and never edited by hand.
-- Component previews (`components/*/preview.html`) open straight from disk; they load `../../tokens.css` and `../bundle.css`.
+### Shape and depth
 
-## How to change the system
+Rounded cards and tables, radii 8–16 px (`radius-md` 10 px, `radius-lg` 16 px); pills for chips.
+Shadows are soft and rare (featured game, facts strip, score box on the hero).
 
-1. **A colour or spacing value**: edit `tokens.json`, run `npm run tokens`, check both themes (`npm run dev`, switch the theme in the header). Text colour pairs must keep WCAG AA contrast in both themes, with no exceptions (check with any contrast checker; the brand book lists the badge pairs).
-2. **A rule** (how something is used): edit `brand-book.md` or the component's `README.md`, then the component in `src/components/`.
-3. **A new component**: add `components/<Name>/README.md` (when to use it, when not, states) and a `preview.html`, then the `.astro` component with the same name.
-4. Keep the online version in step if it is still being used for reviews.
+### Photos and portraits
 
-## Changes since the online version (December 2026)
+- Portraits are **grayscale in lists** and turn colour on hover/focus; **colour in the profile
+  header**. Without a photo, a big jersey-number tile (coal, yellow number, yellow 50° corner).
+- Only photos the old website or the club archive published. No full birth dates, no weights, no
+  personal contacts anywhere (see `notes/DECISIONS.md`).
 
-Decisions made while building the site, already written into the brand book and the component READMEs:
+### Crest
 
-- **Result badges in dark mode**: white letters on mid-tone fills (win `#1a7f4f` 5.0:1, draw `#646a92` 5.2:1, loss `#cc2f24` 5.3:1, live `#d42c1f` 5.0:1), WCAG AA. The earlier lighter fills (`#4ccb8f`, `#a6abcb`, `#ff7a6b`, `#ff5c4d`, 2.0–3.1:1 with white) were a documented exception and are gone (December 2026).
-- **Form column**: newest result on the left, marked only by a larger size (no white ring), older ones dimmed, hint „← nejnovější“, legend, every dot labelled and linked to the match.
-- **Player photos**: blue duotone everywhere (in dark mode a neutral grey instead of blue), full colour on hover and keyboard focus through one shared class (`hl-duo-host`), full colour on touch screens; micro photos as in the old widgets (18×24 px in line-ups, 21×28 px in the timeline and tables, 3 px corners). No blue placeholder blocks: a silhouette for small sizes, the jersey number on a blue gradient with the crest watermark for cards.
-- **News cards**: preview by type (mini scoreboard for match reports, date and time for training and club notices, a topic photo, or a text card); title underlined only on hover/focus.
-- **Navigation**: Zápasy · Tabulka · Statistiky · Minulé sezóny · Soupiska · Aktuality · Galerie · O klubu · Kontakt (`src/lib/nav.ts`, the same items in the footer); no „Úvod“ item (the logo leads home). No bottom tab bar – a „Menu“ button below 900 px.
-- **Competition names** from one place: „BNB Cup 1. liga“ (2021/22–2024/25), „BNB Cup 2. liga“ (2025/26 on).
-- **No home/away filters**: every BNB Cup game is played at the Rakovník rink, so there are no „Doma/Venku“ filters; game logs show the opponent alone in the Soupeř column (team names cannot be declined automatically, so no „proti <soupeř>“); only games elsewhere (Winter Classic in Dobříš) show their venue. The compact „Další zápasy“ list on the home page follows the same rule: no „doma“ / „venku“, only the Winter Classic shows its label with the venue on a line under it.
-- **Two languages**: the site is Czech and English. A component never hard-codes text – it takes it from `src/i18n/cs.ts` / `en.ts` (`useI18n()`); dates and numbers are formatted by locale (`cs-CZ`, `en-GB`). The language switch (`LangSwitch`) sits next to the theme switch in the header and in the mobile menu: flag + code, `aria-label` „Čeština“ / „English“. Abbreviations in English tables: GP, W, OTW, T, OTL, L, PTS.
-- **Home page headline** (`LastMatchHero`): the last game – or the game being played – on the Winter Classic 2026 team photo: crests, the big score, result badge, periods, HC Lány scorers and a link to the detail; from 900 px the photo on the left and the score on the band on the right, below 720 px the photo on top and the score below it. Below it the next game (`NextMatch`, with both teams' form and a countdown) and the games after it (`UpcomingList`). Before the first game of a season the plain `Hero` with the next game takes its place. The optional cloth wave moves only the Lány flag in the photo.
-- **Tricolour**: static, three equal thirds or a small accent, never like a progress bar.
+Inline SVG (`Crest.astro`). On dark backgrounds (coal bars, the dark theme) it gets a 1–2 px light
+outline (`#B9B4AA`) so the coal half keeps its edge. Never recoloured, never placed on yellow.
+
+### Theme and motion
+
+- Theme switch **System / Light / Dark**, stored in `localStorage["dk-theme"]`, applied before first
+  paint (no flash).
+- Responsive website, not an app: below 900 px the navigation moves into a „Menu“ drawer.
+- `prefers-reduced-motion` turns off transitions and the drawer animation.
+
+## Components
+
+See [`components/`](components/): Crest, SiteHeader, SiteFooter, ThemeSwitch, LangSwitch, ScoreBox,
+ResultBadge, GameList, StandingsTable, SkaterTable, GoalieTable, StatsLegend, PlayerFace, PlayerCard,
+PageHead, SeasonNav, SeasonTimeline, PlaceChart, SourceList, NoteList, NewsCard, AlbumCard, PhotoGrid,
+Icon. Global utility classes (`dk-` prefix: `dk-container`, `dk-bar`, `dk-table`, `dk-chip`,
+`dk-btn--accent` …) live in `src/styles/global.css`.
+
+## Changing a token
+
+1. Edit `tokens.json` (both themes where the token has two values).
+2. `npm run tokens` regenerates `src/styles/tokens.css` (do not edit the CSS by hand).
+3. `npm run build && npm run test:a11y` – contrast is checked on the built pages.

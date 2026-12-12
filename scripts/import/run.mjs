@@ -647,6 +647,18 @@ const PHASES = {
 rmSync(OUT("data/seasons"), { recursive: true, force: true });
 const gamesBySeason = { "2011-12": s1112, "2012-13": s1213, "2013-14": s1314, "2014-15": s1415, "2015-16": s1516, ...Object.fromEntries(lanyGames) };
 for (const games of Object.values(gamesBySeason)) { attachReports(games); allGames.push(...games); }
+
+// The opposing player the 21 Dec 2013 report accuses (#15 of HC 1988 Kladno) stays unnamed in the game
+// data too: his goal and penalties are kept, his name is not (notes/DECISIONS.md, privacy).
+const ANON_PLAYERS = [{ slug: "2013-12-21-hc-1988-kladno", side: "away", number: 15, scorerNames: ["Kiss"] }];
+for (const a of ANON_PLAYERS) {
+  const g = allGames.find((x) => x.slug === a.slug);
+  if (!g) continue;
+  const hide = (ref) => (ref && ref.number === a.number ? { ...ref, name: "hráč soupeře", id: null } : ref);
+  for (const goal of g.goals ?? []) if (goal.side === a.side) { goal.scorer = hide(goal.scorer); goal.assists = goal.assists.map(hide); }
+  for (const pen of g.penalties ?? []) if (pen.side === a.side) pen.player = hide(pen.player);
+  for (const sc of g.scorers?.[a.side] ?? []) if (a.scorerNames.includes(sc.name)) sc.name = "hráč soupeře";
+}
 const seasonIndex = [];
 for (const [sid, comp, compEn, placement, fact, factEn, sources] of SEASONS) {
   const games = (gamesBySeason[sid] ?? []).sort((a, b) => (a.date ?? "9").localeCompare(b.date ?? "9") || (a.round ?? 0) - (b.round ?? 0));
