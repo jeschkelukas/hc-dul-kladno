@@ -9,7 +9,7 @@ const { album, eager = false } = Astro.props;
 const { t, locale } = useI18n();
 const title = locale === "en" ? album.titleEn : album.title;
 ---
-<article class="dk-album">
+<article class:list={["dk-album", { "dk-album--single": album.images.length === 1 }]}>
   {album.cover && <Image src={album.cover} alt="" widths={[360, 560]} sizes="(min-width: 900px) 360px, 100vw" loading={eager ? "eager" : "lazy"} />}
   <div class="dk-album__body">
     <h3><a href={`/galerie/${album.slug}/`}>{title}</a></h3>
@@ -19,7 +19,8 @@ const title = locale === "en" ? album.titleEn : album.title;
 <style>
   .dk-album { position: relative; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; height: 100%; }
   .dk-album:hover { border-color: var(--ink); }
-  .dk-album :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-sunken); }
+  .dk-album :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; background: var(--surface-sunken); }
+  .dk-album--single :global(img) { object-position: 50% 0; }
   .dk-album__body { padding: var(--space-3) var(--space-4) var(--space-4); }
   .dk-album h3 { font-size: 16px; line-height: 1.25; margin-bottom: var(--space-1); }
   .dk-album a { color: var(--ink); text-decoration: none; }

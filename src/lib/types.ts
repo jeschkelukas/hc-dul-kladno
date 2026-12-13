@@ -80,7 +80,7 @@ export interface Game {
   sources: Source[];
 }
 
-export interface TableRow { rank: number | null; team: string; ours: boolean; gp: number | null; w: number | null; d: number | null; l: number | null; gf: number | null; ga: number | null; pts: number | null }
+export interface TableRow { rank: number | null; team: string; ours: boolean; gp: number | null; w: number | null; d: number | null; l: number | null; gf: number | null; ga: number | null; pts: number | null; /** The team withdrew; its results were annulled. */ withdrawn?: boolean }
 export interface Table {
   title: Text;
   final: boolean;

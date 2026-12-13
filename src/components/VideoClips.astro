@@ -1,0 +1,27 @@
+---
+// Playable video clips from the club archive (public/video/): a grid of <video> players that load
+// nothing until played, each with its number, length and recording time.
+import type { Clip } from "../lib/videos";
+import { clipLength } from "../lib/videos";
+import { useI18n } from "../i18n";
+interface Props { clips: Clip[] }
+const { clips } = Astro.props;
+const { t } = useI18n();
+const G = t.game;
+---
+<ul class="dk-clips">
+  {clips.map((c, i) => (
+    <li>
+      <video controls preload="none" poster={c.poster} width="640" height="360" playsinline>
+        <source src={c.file} type="video/mp4" />
+        <a href={c.file}>{G.clip(i + 1)}</a>
+      </video>
+      <span class="dk-small dk-muted">{G.clip(i + 1)} · {clipLength(c.seconds)} · {G.recordedAt(c.recorded)}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .dk-clips { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .dk-clips li { display: flex; flex-direction: column; gap: var(--space-1); }
+  .dk-clips video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--coal); border-radius: var(--radius-md, 8px); }
+</style>

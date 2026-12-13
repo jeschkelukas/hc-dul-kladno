@@ -12,8 +12,12 @@ const { t } = useI18n();
 const C = t.tables.cols, T = t.tables.colTitles;
 const title = caption ?? L(table.title);
 const ours = (team: string) => /Důl/.test(team);
+const withdrawn = table.rows?.some((r) => r.ours && r.withdrawn) ?? false;
 ---
 <div class:list={["dk-standings", { "dk-standings--compact": compact }]}>
+  {withdrawn && (
+    <p class="dk-withdrawn-banner" role="note"><strong>{t.tables.withdrawnTitle}</strong> {t.tables.withdrawnText}</p>
+  )}
   <div class="dk-table-wrap">
     {table.rows ? (
       <table class="dk-table">
@@ -26,9 +30,9 @@ const ours = (team: string) => /Důl/.test(team);
         </tr></thead>
         <tbody>
           {table.rows.map((r, i) => (
-            <tr class:list={{ "dk-ours": r.ours }}>
-              <td class="dk-c">{r.rank ?? i + 1}.</td>
-              <th scope="row" class="dk-l dk-team">{r.team}</th>
+            <tr class:list={{ "dk-ours": r.ours && !r.withdrawn, "dk-withdrawn": r.withdrawn }}>
+              <td class="dk-c">{r.withdrawn ? "–" : `${r.rank ?? i + 1}.`}</td>
+              <th scope="row" class="dk-l dk-team">{r.team}{r.withdrawn && <span class="dk-withdrawn-badge">{t.tables.withdrawnBadge}</span>}</th>
               <td>{r.gp ?? "–"}</td>
               {!compact && <><td>{r.w ?? "–"}</td><td>{r.d ?? "–"}</td><td>{r.l ?? "–"}</td></>}
               <td>{r.gf != null && r.ga != null ? `${r.gf}:${r.ga}` : "–"}</td>
@@ -56,6 +60,12 @@ const ours = (team: string) => /Důl/.test(team);
 </div>
 <style>
   .dk-standings { margin-bottom: var(--space-6); }
+  .dk-withdrawn-banner { margin: 0 0 var(--space-4); padding: var(--space-4) var(--space-5); background: var(--coal); color: #F4F2EC; border-left: 8px solid var(--loss); border-radius: var(--radius-lg); font-size: 17px; line-height: 26px; }
+  .dk-withdrawn-banner strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 28px; text-transform: uppercase; color: #FF8A80; }
+  .dk-table tr.dk-withdrawn { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--loss) 14%, var(--surface-raised)) 0 10px, var(--surface-raised) 10px 20px); }
+  .dk-table tr.dk-withdrawn > * { background: transparent; color: var(--ink-muted); }
+  .dk-table tr.dk-withdrawn th.dk-team { color: var(--ink); text-decoration: line-through; text-decoration-color: var(--loss); text-decoration-thickness: 2px; }
+  .dk-withdrawn-badge { display: inline-block; margin-left: var(--space-2); padding: 1px 8px; border-radius: var(--radius-sm); background: var(--loss); color: var(--on-loss); font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; vertical-align: 2px; }
   .dk-team { font-weight: 600; text-align: left; white-space: nowrap; }
   .dk-table th.dk-team { background: var(--surface-raised); color: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; border-top: 1px solid var(--line); }
   .dk-table tr.dk-ours th.dk-team { background: var(--row-ours); color: var(--on-accent); font-weight: 800; }

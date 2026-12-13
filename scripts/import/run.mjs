@@ -640,7 +640,7 @@ for (const label of ["2012/13", "2013/14"]) {
 }
 // 2014/15: also the interim table of the old website is not needed – the final one equals vysledky.com.
 // 2015/16: the final table lists Důl last with no games (results annulled).
-seasonTables["2015-16"] = seasonTables["2015-16"].map((t) => ({ ...t, note: { cs: "Konečná tabulka soutěže; HC Důl Kladno je v ní poslední bez zápasů, protože jeho dva výsledky byly po odstoupení anulovány.", en: "Final table of the league; HC Důl Kladno is last with no games because its two results were annulled after the withdrawal." } }));
+seasonTables["2015-16"] = seasonTables["2015-16"].map((t) => ({ ...t, rows: t.rows?.map((r) => (r.ours ? { ...r, withdrawn: true } : r)) ?? null, note: { cs: "Konečná tabulka soutěže; HC Důl Kladno je v ní poslední bez zápasů, protože jeho dva výsledky byly po odstoupení anulovány.", en: "Final table of the league; HC Důl Kladno is last with no games because its two results were annulled after the withdrawal." } }));
 
 // 2021/22: the AMHL table has inconsistent win/loss columns; games, wins and losses come from the
 // schedule, which agrees with its goals and points (the HC Lány project made the same correction).
@@ -775,7 +775,7 @@ const clubNews = [
   },
 ];
 for (const n of clubNews) {
-  writeFileSync(OUT(`src/content/news/${n.slug}.md`), `---\ntitle: ${yaml(n.title)}\ndate: ${yaml(n.date)}\ntopic: klub\nsource: ${yaml("Facebook HC DŮL KLADNO; Kladenský deník")}\n---\n\n${n.body.join("\n\n")}\n`);
+  writeFileSync(OUT(`src/content/news/${n.slug}.md`), `---\ntitle: ${yaml(n.title)}\ndate: ${yaml(n.date)}\ntopic: klub\nclipping: true\nsource: ${yaml("Facebook HC DŮL KLADNO; Kladenský deník")}\n---\n\n${n.body.join("\n\n")}\n`);
 }
 
 // ================================================================== report

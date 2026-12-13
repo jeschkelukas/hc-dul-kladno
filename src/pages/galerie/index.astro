@@ -3,7 +3,13 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
 import AlbumCard from "../../components/AlbumCard.astro";
+import VideoClips from "../../components/VideoClips.astro";
+import ScoreBox from "../../components/ScoreBox.astro";
+import ResultBadge from "../../components/ResultBadge.astro";
 import { albums, photoCount } from "../../lib/gallery";
+import { gamesWithVideos } from "../../lib/videos";
+import { gameBySlug } from "../../lib/data";
+import { formatDateLong } from "../../lib/format";
 import { useI18n } from "../../i18n";
 const { t } = useI18n();
 const G = t.gallery;
@@ -13,7 +19,27 @@ const G = t.gallery;
   <div class="dk-container">
     <p>{G.count(albums.length, photoCount)}</p>
     <ul class="dk-grid dk-plain" style="--min: 260px">{albums.map((a, i) => <li><AlbumCard album={a} eager={i < 3} /></li>)}</ul>
-    <p class="dk-note dk-section">{G.videos}</p>
+    <section class="dk-section" aria-labelledby="videos-h">
+      <h2 class="dk-h2 dk-bar" id="videos-h">{G.videosTitle}</h2>
+      <p class="dk-muted">{G.videosLead}</p>
+      {gamesWithVideos.map(({ slug, clips }) => {
+        const game = gameBySlug(slug);
+        return (
+          <article class="dk-video-game">
+            {game && (
+              <h3 class="dk-h3"><a href={`/zapas/${slug}/`}>{game.home} – {game.away}</a></h3>
+            )}
+            {game && <p class="dk-video-game__meta"><span>{formatDateLong(game.date!)}</span><ScoreBox score={game.score} size="s" /><ResultBadge result={game.result} /></p>}
+            <VideoClips clips={clips} />
+          </article>
+        );
+      })}
+    </section>
   </div>
 </BaseLayout>
-<style>.dk-plain { list-style: none; margin: 0; padding: 0; }</style>
+<style>
+  .dk-plain { list-style: none; margin: 0; padding: 0; }
+  .dk-video-game { margin-top: var(--space-4); }
+  .dk-video-game h3 a { color: var(--ink); }
+  .dk-video-game__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-1) 0 0; color: var(--ink-muted); }
+</style>

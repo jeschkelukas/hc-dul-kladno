@@ -2,6 +2,7 @@
 // One album: the photo grid with the viewer, the game it is from and the source.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
+import { Image } from "astro:assets";
 import PhotoGrid from "../../components/PhotoGrid.astro";
 import ScoreBox from "../../components/ScoreBox.astro";
 import { albums } from "../../lib/gallery";
@@ -14,6 +15,8 @@ const { t, locale } = useI18n();
 const G = t.gallery;
 const title = locale === "en" ? album.titleEn : album.title;
 const game = album.game ? gameBySlug(album.game) : undefined;
+/** A one-photo album (a press clipping) shows the photo whole instead of a cropped thumbnail. */
+const single = album.images.length === 1 ? album.images[0] : undefined;
 ---
 <BaseLayout title={title} description={`${title} – ${t.common.photos(album.images.length)}.`}>
   <PageHead title={title} eyebrow={`${formatDateLong(album.date)} · ${t.common.photos(album.images.length)}`} crumbs={[{ href: "/galerie/", label: G.title }, { label: title }]}>
@@ -21,12 +24,20 @@ const game = album.game ? gameBySlug(album.game) : undefined;
   </PageHead>
   <div class="dk-container">
     {album.note && <p class="dk-note">{G.archiveNote}</p>}
-    <PhotoGrid images={album.images} title={title} />
-    <p class="dk-source">{t.common.source}: {album.source === "archiv klubu" ? G.sourceArchive : G.sourceOldWeb}</p>
+    {single ? (
+      <figure class="dk-album-single">
+        <Image src={single.image} alt={single.caption ?? title} widths={[single.image.width]} sizes={`(min-width: ${single.image.width}px) ${single.image.width}px, 100vw`} loading="eager" />
+        {single.caption && <figcaption>{single.caption}</figcaption>}
+      </figure>
+    ) : <PhotoGrid images={album.images} title={title} />}
+    <p class="dk-source">{t.common.source}: {album.source === "archiv klubu" ? G.sourceArchive : album.source.startsWith("starý web") ? G.sourceOldWeb : album.source}</p>
     <p><a class="dk-more" href="/galerie/">← {t.album.back}</a></p>
   </div>
 </BaseLayout>
 <style>
+  .dk-album-single { margin: 0 0 var(--space-4); max-width: 640px; }
+  .dk-album-single img { display: block; width: 100%; height: auto; background: #fff; border-radius: var(--radius-md, 8px); box-shadow: var(--shadow-pop); }
+  .dk-album-single figcaption { margin-top: var(--space-2); font-size: 15px; color: var(--ink-muted); }
   .dk-album-game { display: inline-flex; gap: var(--space-2); align-items: center; font-weight: 700; color: var(--link); text-decoration: none; }
   .dk-album-game:hover span { text-decoration: underline; }
 </style>

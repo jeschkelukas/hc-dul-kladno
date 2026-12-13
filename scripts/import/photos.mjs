@@ -48,21 +48,24 @@ const games = readdirSync(OUT("data/seasons")).filter((f) => f !== "index.json")
 const EXTRA = {
   "Fotogalerie/0": { title: "Závěrečné focení sezóny 2011/12", titleEn: "End-of-season team photos 2011/12" },
   "Fotogalerie/6": { title: "Trénink na 1. ploše", titleEn: "Practice on rink 1" },
+  "Fotogalerie/Rozlučka se sezónou 2012-2013 (Na Čamrdě - Hřebeč)": { title: "Rozlučka se sezónou 2012/13 (Na Čamrdě, Hřebeč)", titleEn: "End-of-season party 2012/13 (Na Čamrdě, Hřebeč)", date: "2013-06-07", note: "Fotky z archivu klubu, na starém webu nebyly." },
   "Fotogalerie/2012-2013": { title: "Týmové focení 2012/13", titleEn: "Team photos 2012/13", date: "2013-02-24", note: "Fotky z archivu klubu, na starém webu nebyly." },
 };
-const SKIP = new Set(["Fotogalerie/Hráči", "Fotogalerie/Rozlučka se sezónou 2012-2013 (Na Čamrdě - Hřebeč)"]);
-// Duplicate of 2012-2013.JPG in the team-photo folder.
-const SKIP_FILES = new Set(["Fotogalerie/2012-2013/2012-2013 – kopie.JPG"]);
+const SKIP = new Set(["Fotogalerie/Hráči"]);
+// A duplicate of 2012-2013.JPG in the team-photo folder, and two private couple photos from the farewell party.
+const SKIP_FILES = new Set(["Fotogalerie/2012-2013/2012-2013 – kopie.JPG", "Fotogalerie/Rozlučka se sezónou 2012-2013 (Na Čamrdě - Hřebeč)/IMG_0822.jpg", "Fotogalerie/Rozlučka se sezónou 2012-2013 (Na Čamrdě - Hřebeč)/DSC_1677.JPG"]);
 
-rmSync(OUT("src/assets/gallery"), { recursive: true, force: true });
+const PRESS = readJson(OUT("data/gallery/press-albums.json"));
+for (const d of readdirSync(OUT("src/assets/gallery"))) if (!PRESS.some((a) => a.slug === d)) rmSync(OUT(`src/assets/gallery/${d}`), { recursive: true, force: true });
 const albums = [];
 for (const a of photos.albums) {
   if (SKIP.has(a.folder.normalize("NFC"))) continue;
   const db = a.db_fotogalerie ?? {};
-  const date = EXTRA[a.folder]?.date ?? db.date ?? a.exif_date_range?.[0];
+  const ex = EXTRA[a.folder.normalize("NFC")];
+  const date = ex?.date ?? db.date ?? a.exif_date_range?.[0];
   const game = games.find((g) => g.date === date && g.slug);
-  const title = EXTRA[a.folder]?.title ?? (game ? `${game.home} – ${game.away}` : db.title);
-  const slug = `${date}-${slugify(EXTRA[a.folder]?.title ?? (game ? `${game.home} ${game.away}` : db.title))}`;
+  const title = ex?.title ?? (game ? `${game.home} – ${game.away}` : db.title);
+  const slug = `${date}-${slugify(ex?.title ?? (game ? `${game.home} ${game.away}` : db.title))}`;
   const list = a.photos.filter((p) => !SKIP_FILES.has(p.path.normalize("NFC"))).sort((x, y) => (x.exif_date ?? "").localeCompare(y.exif_date ?? "") || x.path.localeCompare(y.path));
   let i = 0;
   const out = [];
@@ -73,11 +76,14 @@ for (const a of photos.albums) {
     out.push({ file });
   }
   albums.push({
-    slug, title, titleEn: EXTRA[a.folder]?.titleEn ?? (game ? `${game.home} – ${game.away}` : title), date,
-    game: game?.slug ?? null, note: EXTRA[a.folder]?.note ?? null,
+    slug, title, titleEn: ex?.titleEn ?? (game ? `${game.home} – ${game.away}` : title), date,
+    game: game?.slug ?? null, note: ex?.note ?? null,
     source: db.id ? "starý web hcdulkladno.cz – fotogalerie" : "archiv klubu",
     photos: out,
   });
   console.log(slug, out.length);
 }
+// The Kladenský deník clipping about the club's end (attached to the club's farewell post on Facebook);
+// the scan is kept in src/assets/gallery/ above, since it is not in the local archive.
+albums.push(...PRESS);
 writeJson(OUT("data/gallery/albums.json"), albums.sort((x, y) => y.date.localeCompare(x.date)));

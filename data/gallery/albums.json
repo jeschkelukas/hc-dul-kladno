@@ -1,5 +1,20 @@
 [
   {
+    "slug": "2015-11-05-kladensky-denik",
+    "title": "Hokejový Důl končí, nemá hráče (Kladenský deník)",
+    "titleEn": "The mine team ends, it has no players (Kladenský deník)",
+    "date": "2015-11-05",
+    "game": null,
+    "note": null,
+    "source": "Kladenský deník",
+    "photos": [
+      {
+        "file": "001.jpg",
+        "caption": "Kladenský deník, 5. 11. 2015, Jiří Nagy: „Hokejový Důl končí, nemá hráče“. Výstřižek přiložil klub ke svému rozlučkovému příspěvku na Facebooku."
+      }
+    ]
+  },
+  {
     "slug": "2014-03-01-hc-dul-kladno-sk-velc-zilina",
     "title": "HC Důl Kladno – SK Velc Žilina",
     "titleEn": "HC Důl Kladno – SK Velc Žilina",
@@ -2197,6 +2212,35 @@
       },
       {
         "file": "004.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "2013-06-07-rozlucka-se-sezonou-2012-13-na-camrde-hrebec",
+    "title": "Rozlučka se sezónou 2012/13 (Na Čamrdě, Hřebeč)",
+    "titleEn": "End-of-season party 2012/13 (Na Čamrdě, Hřebeč)",
+    "date": "2013-06-07",
+    "game": null,
+    "note": "Fotky z archivu klubu, na starém webu nebyly.",
+    "source": "archiv klubu",
+    "photos": [
+      {
+        "file": "001.jpg"
+      },
+      {
+        "file": "002.jpg"
+      },
+      {
+        "file": "003.jpg"
+      },
+      {
+        "file": "004.jpg"
+      },
+      {
+        "file": "005.jpg"
+      },
+      {
+        "file": "006.jpg"
       }
     ]
   },
