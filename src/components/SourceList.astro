@@ -1,18 +1,31 @@
 ---
-// "Zdroj: …" line under a table or a block: public sources as links, the others as text.
+// "Zdroj: …" line under a table or a block: public sources as links, the others as text. Several links
+// with the same label (e.g. three Wayback Machine snapshots) show the label once with numbered links.
 import type { Source } from "../lib/types";
 import { sourceLabel } from "../lib/view";
 import { useI18n } from "../i18n";
 interface Props { sources: (Source | null | undefined)[]; label?: string }
 const { sources, label } = Astro.props;
 const { t } = useI18n();
-const list = sources.filter((s): s is Source => !!s);
+const groups = new Map<string, string[]>();
+for (const s of sources) {
+  if (!s) continue;
+  const name = sourceLabel(s);
+  const urls = groups.get(name) ?? [];
+  if (s.url && !urls.includes(s.url)) urls.push(s.url);
+  groups.set(name, urls);
+}
+const list = [...groups.entries()];
 ---
 {list.length > 0 && (
   <p class="dk-source">
-    {label ?? (list.length > 1 ? t.common.sources : t.common.source)}:{" "}
-    {list.map((s, i) => (
-      <>{i > 0 && ", "}{s.url ? <a href={s.url} rel="noopener">{sourceLabel(s)}</a> : sourceLabel(s)}</>
+    {label ?? (sources.filter(Boolean).length > 1 ? t.common.sources : t.common.source)}:{" "}
+    {list.map(([name, urls], i) => (
+      <>{i > 0 && ", "}{urls.length === 1
+        ? <a href={urls[0]} rel="noopener">{name}</a>
+        : urls.length === 0
+          ? name
+          : <>{name} {urls.map((u, n) => <>{n > 0 && " "}<a href={u} rel="noopener" aria-label={`${name} ${n + 1}`}>[{n + 1}]</a></>)}</>}</>
     ))}
   </p>
 )}

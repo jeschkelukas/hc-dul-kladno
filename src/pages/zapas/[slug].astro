@@ -40,6 +40,7 @@ const periodOf = (g: Goal) => (g.period > 3 ? t.game.shootout : `${g.period}.`);
 const typeLabel = (x: string | null) => (x && G.type[x] ? G.type[x] : x);
 const lineup = game.lineup;
 const sorted = lineup ? [...lineup.players].sort((a, b) => Number(b.goalie) - Number(a.goalie) || (a.number ?? 999) - (b.number ?? 999)) : [];
+const hasAside = !!lineup || !!game.goalies?.length || !!album || game.links.length > 0;
 const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${game.venue}` : ""}. ${L(season.competition)} ${season.label}.`;
 ---
 <BaseLayout title={title} description={description} type="article">
@@ -72,7 +73,7 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
     </dl>
     <NoteList notes={game.notes} />
 
-    <div class="dk-cols dk-section">
+    <div class:list={["dk-section", { "dk-cols": hasAside }]}>
       <div class="dk-main">
         <section aria-labelledby="goals-h">
           <h2 class="dk-h2 dk-bar" id="goals-h">{G.goals}</h2>
@@ -141,7 +142,7 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
         )}
       </div>
 
-      <aside class="dk-aside">
+      {hasAside && <aside class="dk-aside">
         {lineup && (
           <section aria-labelledby="lineup-h">
             <h2 class="dk-h3" id="lineup-h">{G.lineup}</h2>
@@ -179,10 +180,13 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
             <ul class="dk-list">{game.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a> <span class="dk-muted">{t.common.externalNote}</span></li>)}</ul>
           </section>
         )}
-        {game.sheet && <p class="dk-note"><strong>{G.sheet}:</strong> {G.sheetNote}</p>}
-        <SourceList sources={game.sources} />
-      </aside>
+      </aside>}
     </div>
+
+    <footer class="dk-game-sources">
+      {game.sheet && <p class="dk-note"><strong>{G.sheet}:</strong> {G.sheetNote}</p>}
+      <SourceList sources={game.sources} />
+    </footer>
 
     <nav class="dk-pager" aria-label={G.allGames(season.label)}>
       {prev ? <a href={gameHref(prev)!} rel="prev"><small>{G.prev}</small>{prev.home} – {prev.away}</a> : <span></span>}
@@ -206,6 +210,7 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
   .dk-meta--note { margin-top: var(--space-1); color: var(--ink-muted); font-weight: 500; }
   .dk-game-facts { margin-top: var(--space-4); }
   .dk-main { min-width: 0; }
+  .dk-game-sources { margin-top: var(--space-6); max-width: 72ch; }
   .dk-aside { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
   .dk-goals { list-style: none; margin: var(--space-4) 0 0; padding: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
   .dk-goal { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
