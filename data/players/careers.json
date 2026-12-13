@@ -1546,7 +1546,11 @@
         "a": null,
         "pts": null,
         "pim": null,
-        "source": "https://www.eliteprospects.com/player/337501/jakub-shroder"
+        "source": "https://www.eliteprospects.com/player/337501/jakub-shroder",
+        "sources": [
+          "https://www.eliteprospects.com/player/337501/jakub-shroder",
+          "https://rakovnicky.denik.cz/hokej/hcr-si-vyhrou-nad-bolkou-udrzel-treti-misto/"
+        ]
       },
       {
         "season": "2007/08",
