@@ -92,21 +92,22 @@ for (const p of players.values()) {
   if (!p.heightCm && p.localHeight) warn(`height of ${p.slug} only in the DB (${p.localHeight} cm), not on an archived roster page – not shown`);
 }
 
-// Sheet-only names: a profile only when a sheet proves they played (see attendance below).
+// Sheet-only names: a profile only when a sheet proves they played (see attendance below). Birth
+// years from their public EliteProspects / hokej.cz profiles; nicknames from a club member.
 const SHEET_ONLY = [
   { slug: "artyom-arkhipov", first: "Artyom", last: "Arkhipov", names: ["Arkhipov Artyom", "Artyom Arkhipov"] },
   { slug: "michal-chvojka", first: "Michal", last: "Chvojka", names: ["Chvojka Michal"] },
-  { slug: "jiri-dudacek", first: "Jiří", last: "Dudáček", names: ["Dudáček Jiří"] },
-  { slug: "vladimir-kames", first: "Vladimír", last: "Kameš", names: ["Kameš Vladimír"] },
+  { slug: "jiri-dudacek", first: "Jiří", last: "Dudáček", names: ["Dudáček Jiří"], birthYear: 1962 },
+  { slug: "vladimir-kames", first: "Vladimír", last: "Kameš", names: ["Kameš Vladimír"], nickname: "Čavar", birthYear: 1964 },
   { slug: "pavel-krasa", first: "Pavel", last: "Krása", names: ["Krása Pavel"] },
 ];
 for (const s of SHEET_ONLY) {
-  players.set(s.slug, { slug: s.slug, dbId: null, first: s.first, last: s.last, nickname: null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: null, photo: null, photoFrom: null, roles: [], sheetOnly: true, captaincy: null, localHeight: null });
+  players.set(s.slug, { slug: s.slug, dbId: null, first: s.first, last: s.last, nickname: s.nickname ?? null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: s.birthYear ?? null, photo: null, photoFrom: null, roles: [], sheetOnly: true, captaincy: null, localHeight: null });
   index(s.slug, ...s.names);
 }
 // Known only from the Kladenský deník report of the last game (2015/16, "Michl 3"); a club member
 // identified him as Ondřej Michl (December 2026).
-players.set("ondrej-michl", { slug: "ondrej-michl", dbId: null, first: "Ondřej", last: "Michl", nickname: null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: null, photo: null, photoFrom: null, roles: [], sheetOnly: false, captaincy: null, localHeight: null, extraSources: () => [SRC.denik2015] });
+players.set("ondrej-michl", { slug: "ondrej-michl", dbId: null, first: "Ondřej", last: "Michl", nickname: null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: 1983, photo: null, photoFrom: null, roles: [], sheetOnly: false, captaincy: null, localHeight: null, extraSources: () => [SRC.denik2015] });
 index("ondrej-michl", "Michl Ondřej");
 const findPlayer = (name) => (name ? nameIndex.get(norm(name)) ?? null : null);
 const fullName = (slug) => { const p = players.get(slug); return p ? `${p.first} ${p.last}` : null; };
