@@ -164,7 +164,7 @@ export const cs = {
     captain: "kapitán", assistant: "asistent kapitána",
     left: "během sezóny odešel",
     sheetOnly: "jen v zápisech o utkání",
-    positionUnknown: "Pozice neuvedena",
+    positionUnknown: "Další hráči",
   },
   player: {
     nickname: "Přezdívka", position: "Pozice", stick: "Hokejka", height: "Výška", born: "Ročník", number: "Číslo",

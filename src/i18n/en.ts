@@ -164,7 +164,7 @@ export const en: Dict = {
     captain: "captain", assistant: "alternate captain",
     left: "left during the season",
     sheetOnly: "game sheets only",
-    positionUnknown: "Position not listed",
+    positionUnknown: "Other players",
   },
   player: {
     nickname: "Nickname", position: "Position", stick: "Stick", height: "Height", born: "Born", number: "Number",

@@ -34,13 +34,13 @@ const role = club.people.find((x) => x.player === p.slug);
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 const facts: [string, string][] = [
   ...(p.nickname ? [[P.nickname, `„${p.nickname}“`] as [string, string]] : []),
-  [P.position, p.position ? t.pos[p.position] : "–"],
+  ...(p.position ? [[P.position, t.pos[p.position]] as [string, string]] : []),
   ...(p.stick ? [[P.stick, t.stick[p.stick]] as [string, string]] : []),
   ...(p.heightCm ? [[P.height, `${p.heightCm} cm`] as [string, string]] : []),
   ...(p.birthYear ? [[P.born, String(p.birthYear)] as [string, string]] : []),
   ...(numbers.length ? [[P.numbers, numbers.map((n) => `#${n}`).join(", ")] as [string, string]] : []),
 ];
-const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.position ? t.pos[p.position] : ""} HC Důl Kladno. ${t.common.seasons(lines.length)}${totals.gp ? `, ${t.common.games(totals.gp)}, ${totals.pts} ${C.pts}` : ""}.`;
+const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.position ? `${t.pos[p.position]} ` : ""}HC Důl Kladno. ${t.common.seasons(lines.length)}${totals.gp ? `, ${t.common.games(totals.gp)}, ${totals.pts} ${C.pts}` : ""}.`;
 ---
 <BaseLayout title={name} description={description} image={p.photo ? `/og/hrac/${p.slug}.jpg` : undefined}>
   <section class="dk-phead">
@@ -55,7 +55,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
         {latestNumber != null && <span class="dk-phead__num" aria-hidden="true">#{latestNumber}</span>}
         <h1 class="dk-phead__name">{p.first} <span>{p.last}</span></h1>
         {role && <p class="dk-phead__role">{locale === "en" ? role.roleEn : role.role}</p>}
-        <dl class="dk-phead__facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {facts.length > 0 && <dl class="dk-phead__facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         {career?.active && career.hclanyUrl && <p class="dk-phead__active"><span class="dk-badge dk-badge--accent">{P.active}</span> <a href={career.hclanyUrl} rel="noopener">{P.hclany}</a></p>}
       </div>
     </div>

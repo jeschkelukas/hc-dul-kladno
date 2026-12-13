@@ -15,7 +15,7 @@ const p = playerById(id)!;
     {number != null && <span class="dk-pcard__num">#{number}</span>}
     <h3 class="dk-pcard__name"><a href={`/hrac/${id}/`}>{p.first} <strong>{p.last}</strong></a></h3>
     {p.nickname && <span class="dk-pcard__nick">„{p.nickname}“</span>}
-    <span class="dk-pcard__meta">{p.position ? t.pos[p.position] : t.roster.positionUnknown}{detail && ` · ${detail}`}</span>
+    <span class="dk-pcard__meta">{[p.position ? t.pos[p.position] : null, detail].filter(Boolean).join(" · ")}</span>
     {badge && <span class="dk-badge">{badge}</span>}
   </div>
 </article>
