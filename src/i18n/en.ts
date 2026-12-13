@@ -242,7 +242,7 @@ export const en: Dict = {
     photoAlt: "HC Důl Kladno team photo from the end-of-season shoot, 2011/12",
     photoCaption: "End-of-season team photo, 2011/12 (old website gallery).",
     translation: "Translation",
-    withdrawal: "Důl withdraws from the league (November 2015)",
+    withdrawal: "Article on the end of the club",
     decades: "By decade",
     decade: (d: number) => `${d}–${d + 9}`,
     end: "The end of the club",

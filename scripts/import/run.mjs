@@ -757,21 +757,16 @@ for (const { slug, game, report: r } of newsItems) {
   ].filter((x) => x !== null).join("\n");
   writeFileSync(OUT(`src/content/news/${slug}.md`), `${fm}${r.paragraphs.join("\n\n")}\n`);
 }
+// One article on the end of the club: the withdrawal (November 2015) and the farewell (August 2016).
 const clubNews = [
-  {
-    slug: "2015-11-05-dul-odstupuje-ze-souteze", title: "HC Důl Kladno odstupuje z meziokresního přeboru", date: "2015-11-05",
-    body: [
-      "Po dvou kolech sezóny 2015/16 HC Důl Kladno odstoupil z meziokresního přeboru. Podle Kladenského deníku (Jiří Nagy) za klub vedoucí týmu Rostislav Heller uvedl jako důvod nečekané omluvenky zejména mladších hráčů těsně před začátkem soutěže a několik dlouhodobých zranění; s úzkým kádrem by tým nebyl důstojným soupeřem a riskoval by zdraví hráčů.",
-      "Posledním zápasem byla remíza 7:7 v Novém Strašecí. „To nebyla derniéra, to byl náš pohřeb,“ řekl deníku trenér a jeden ze zakládajících členů klubu František Dykast. Výsledky obou odehraných zápasů byly po odstoupení anulovány.",
-      "Článek „Hokejový Důl končí, nemá hráče“ vyšel v Kladenském deníku v listopadu 2015; výstřižek je u [příspěvku klubu na Facebooku](https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933).",
-    ],
-  },
   {
     slug: "2016-08-11-konec-klubu", title: "Tým HC Důl Kladno končí", date: "2016-08-11",
     body: [
+      "Po dvou kolech sezóny 2015/16 HC Důl Kladno v listopadu 2015 odstoupil z meziokresního přeboru. Podle Kladenského deníku (Jiří Nagy) za klub vedoucí týmu Rostislav Heller uvedl jako důvod nečekané omluvenky zejména mladších hráčů těsně před začátkem soutěže a několik dlouhodobých zranění; s úzkým kádrem by tým nebyl důstojným soupeřem a riskoval by zdraví hráčů.",
+      "Posledním zápasem byla remíza 7:7 v Novém Strašecí. „To nebyla derniéra, to byl náš pohřeb,“ řekl deníku trenér a jeden ze zakládajících členů klubu František Dykast. Výsledky obou odehraných zápasů byly po odstoupení anulovány.",
       "Klub se 11. srpna 2016 rozloučil na své facebookové stránce:",
       "> Bohužel je to tak a bude se to týkat i dalších sezón. Tým HC DŮL KLADNO končí s definitivní platností v MOP. Děkujeme všem, od fanoušků až po rodiny hráčů... manželky a přítelkyně... (to hlavně 🙂 ). Byla to jízda.",
-      "Zdroj: [příspěvek HC DŮL KLADNO na Facebooku](https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933), 11. 8. 2016.",
+      "Zdroj: [příspěvek HC DŮL KLADNO na Facebooku](https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933), 11. 8. 2016; článek „Hokejový Důl končí, nemá hráče“, Kladenský deník, 5. 11. 2015.",
     ],
   },
 ];

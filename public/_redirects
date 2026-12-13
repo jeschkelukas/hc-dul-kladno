@@ -82,3 +82,7 @@
 /match/detail/50/  /zapas/2015-03-07-hc-spartak-zebrak/   301
 /match                   /zapasy/         301
 /match/*                 /zapasy/         301
+
+# The withdrawal article was merged into the one on the end of the club (December 2026).
+/aktuality/2015-11-05-dul-odstupuje-ze-souteze   /aktuality/2016-08-11-konec-klubu/   301
+/aktuality/2015-11-05-dul-odstupuje-ze-souteze/  /aktuality/2016-08-11-konec-klubu/   301

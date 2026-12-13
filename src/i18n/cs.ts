@@ -242,7 +242,7 @@ export const cs = {
     photoAlt: "Týmová fotka HC Důl Kladno ze závěrečného focení sezóny 2011/12",
     photoCaption: "Závěrečné focení sezóny 2011/12 (fotogalerie starého webu).",
     translation: "Překlad",
-    withdrawal: "Důl odstupuje ze soutěže (listopad 2015)",
+    withdrawal: "Článek o konci klubu",
     decades: "Po desetiletích",
     decade: (d: number) => `${d}–${d + 9}`,
     end: "Konec klubu",
