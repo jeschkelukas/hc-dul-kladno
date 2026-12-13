@@ -7,7 +7,6 @@ import PageHead from "../PageHead.astro";
 import SeasonNav from "../SeasonNav.astro";
 import SkaterTable from "../SkaterTable.astro";
 import GoalieTable from "../GoalieTable.astro";
-import StatsLegend from "../StatsLegend.astro";
 import NoteList from "../NoteList.astro";
 import SourceList from "../SourceList.astro";
 import { seasonsWithStats, L } from "../../lib/data";
@@ -57,6 +56,5 @@ const publishedIso = m ? `${m[3]}-${m[2]!.padStart(2, "0")}-${m[1]!.padStart(2, 
     <NoteList notes={stats.notes} />
     <SourceList sources={[stats.source]} />
     {publishedIso && <p class="dk-source">{S.published(formatDate(publishedIso, { weekday: false }))}</p>}
-    <div class="dk-section"><StatsLegend /></div>
   </div>
 </BaseLayout>

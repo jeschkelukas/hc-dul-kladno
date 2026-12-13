@@ -2,7 +2,7 @@
 // Statistiky: all-time scoring of the seasons with statistics (2012/13–2014/15) and links to each.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
-import StatsLegend from "../../components/StatsLegend.astro";
+import TableKey from "../../components/TableKey.astro";
 import PlayerFace from "../../components/PlayerFace.astro";
 import { seasons, seasonsWithStats, playerById } from "../../lib/data";
 import { allTimeScoring, allTimeGoalies, gaa } from "../../lib/derive";
@@ -45,6 +45,7 @@ const goalies = allTimeGoalies(seasons);
         </tbody>
       </table>
     </div>
+    <TableKey cols={["seasons", "gp", "g", "a", "pts", "pim"]} />
     <p class="dk-note">{S.allTimeNote}</p>
     {goalies.length > 0 && (
       <section class="dk-section" aria-labelledby="gk-h">
@@ -79,9 +80,9 @@ const goalies = allTimeGoalies(seasons);
             </tbody>
           </table>
         </div>
+        <TableKey cols={["seasons", "min", "ga", "gp", "w", "d", "l", "gaa", "so"]} />
       </section>
     )}
-    <div class="dk-section"><StatsLegend /></div>
   </div>
 </BaseLayout>
 <style>

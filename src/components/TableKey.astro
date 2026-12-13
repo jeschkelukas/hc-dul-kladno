@@ -1,0 +1,15 @@
+---
+// The key under a statistics table, in grey: only the columns that table shows ("Z zápasy, G góly, …").
+import { useI18n } from "../i18n";
+type Col = keyof ReturnType<typeof useI18n>["t"]["stats"]["colTitles"];
+interface Props { cols: Col[] }
+const { cols } = Astro.props;
+const { t, locale } = useI18n();
+const C = t.stats.cols, T = t.stats.colTitles;
+const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase(locale) + s.slice(1);
+const text = `${cols.map((c) => `${C[c]} ${lowerFirst(T[c])}`).join(", ")}.`;
+---
+<p class="dk-table-key">{text}</p>
+<style>
+  .dk-table-key { margin: var(--space-2) 0 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); max-width: 90ch; }
+</style>

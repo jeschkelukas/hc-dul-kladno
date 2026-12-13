@@ -6,11 +6,13 @@ import PlayerFace from "./PlayerFace.astro";
 import { playerById } from "../lib/data";
 import { skaterRecord } from "../lib/derive";
 import { playerHref } from "../lib/view";
+import TableKey from "./TableKey.astro";
 import { useI18n } from "../i18n";
 interface Props { rows: SkaterStat[]; games?: Game[]; record?: boolean; caption: string; seasons?: boolean }
 const { rows, games = [], record = false, caption } = Astro.props;
 const { t } = useI18n();
 const C = t.stats.cols, T = t.stats.colTitles;
+const keyCols = ["num", "gp", "g", "a", "pts", "pim", ...(record ? ["w", "d", "l"] as const : [])] as const;
 const sorted = [...rows].sort((a, b) => (b.pts ?? 0) - (a.pts ?? 0) || (b.g ?? 0) - (a.g ?? 0) || (a.gp ?? 0) - (b.gp ?? 0));
 ---
 <div class="dk-table-wrap">
@@ -39,7 +41,7 @@ const sorted = [...rows].sort((a, b) => (b.pts ?? 0) - (a.pts ?? 0) || (b.g ?? 0
             <td class="dk-c dk-num">{r.number ?? "–"}</td>
             <td class="dk-l">
               <span class="dk-who">
-                {r.id && <PlayerFace id={r.id} number={r.number} width={24} height={30} />}
+                {r.id && <PlayerFace id={r.id} width={24} height={30} />}
                 {href ? <a href={href}>{r.name}</a> : r.name}
               </span>
             </td>
@@ -53,6 +55,7 @@ const sorted = [...rows].sort((a, b) => (b.pts ?? 0) - (a.pts ?? 0) || (b.g ?? 0
     </tbody>
   </table>
 </div>
+<TableKey cols={[...keyCols]} />
 <style>
   .dk-who { display: inline-flex; align-items: center; gap: var(--space-2); }
   .dk-who :global(.dk-face), .dk-who :global(.dk-numtile) { border-radius: 3px; }

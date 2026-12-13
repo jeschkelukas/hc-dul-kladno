@@ -5,6 +5,7 @@ import PlayerFace from "./PlayerFace.astro";
 import { gaa } from "../lib/derive";
 import { decimal } from "../lib/format";
 import { playerHref } from "../lib/view";
+import TableKey from "./TableKey.astro";
 import { useI18n } from "../i18n";
 interface Props { rows: GoalieStat[]; caption: string }
 const { rows, caption } = Astro.props;
@@ -38,7 +39,7 @@ const sorted = [...rows].sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
         return (
           <tr class="dk-face-host">
             <td class="dk-c dk-num">{r.number ?? "–"}</td>
-            <td class="dk-l"><span class="dk-who">{r.id && <PlayerFace id={r.id} number={r.number} width={24} height={30} />}{href ? <a href={href}>{r.name}</a> : r.name}</span></td>
+            <td class="dk-l"><span class="dk-who">{r.id && <PlayerFace id={r.id} width={24} height={30} />}{href ? <a href={href}>{r.name}</a> : r.name}</span></td>
             <td>{r.min ?? "–"}</td><td>{r.ga ?? "–"}</td><td>{r.gp ?? "–"}</td>
             <td>{r.w ?? "–"}</td><td>{r.d ?? "–"}</td><td>{r.l ?? "–"}</td>
             <td class="dk-strong">{avg != null ? decimal(avg) : "–"}</td>
@@ -51,6 +52,7 @@ const sorted = [...rows].sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
     </tbody>
   </table>
 </div>
+<TableKey cols={["num", "min", "ga", "gp", "w", "d", "l", "gaa", "so", ...(withA ? ["a" as const] : []), ...(withPim ? ["pim" as const] : [])]} />
 <style>
   .dk-who { display: inline-flex; align-items: center; gap: var(--space-2); }
   .dk-who :global(.dk-face), .dk-who :global(.dk-numtile) { border-radius: 3px; }
