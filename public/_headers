@@ -20,6 +20,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/video/*
+  Cache-Control: public, max-age=604800
 
 # The site lives on https://hcdulkladno.cz; the pages.dev addresses (production and previews) stay out of search engines.
 https://hc-dul-kladno.pages.dev/*

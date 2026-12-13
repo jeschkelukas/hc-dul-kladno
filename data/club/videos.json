@@ -1,0 +1,12 @@
+{
+  "_comment": "Game videos from the club's archive (folder videa/: iPhone 4 clips, the recording time read from the files). Converted for the web with macOS avconvert (PresetAppleM4VWiFi, 640×360 H.264) into public/video/<game>/; posters are Quick Look frames.",
+  "games": {
+    "2012-12-16-hc-lany": [
+      { "file": "/video/2012-12-16-hc-lany/1.mp4", "poster": "/video/2012-12-16-hc-lany/1.jpg", "recorded": "14:14", "seconds": 34 },
+      { "file": "/video/2012-12-16-hc-lany/2.mp4", "poster": "/video/2012-12-16-hc-lany/2.jpg", "recorded": "14:15", "seconds": 150 },
+      { "file": "/video/2012-12-16-hc-lany/3.mp4", "poster": "/video/2012-12-16-hc-lany/3.jpg", "recorded": "14:18", "seconds": 85 },
+      { "file": "/video/2012-12-16-hc-lany/4.mp4", "poster": "/video/2012-12-16-hc-lany/4.jpg", "recorded": "14:25", "seconds": 115 },
+      { "file": "/video/2012-12-16-hc-lany/5.mp4", "poster": "/video/2012-12-16-hc-lany/5.jpg", "recorded": "14:29", "seconds": 180 }
+    ]
+  }
+}

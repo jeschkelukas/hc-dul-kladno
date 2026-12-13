@@ -89,6 +89,10 @@ export const en: Dict = {
     otherSeasons: "Other seasons",
   },
   game: {
+    video: "Video",
+    videoLead: "Phone clips from the club's archive, filmed during the game.",
+    clip: (n: number) => `Clip ${n}`,
+    recordedAt: (t: string) => `filmed at ${t}`,
     periods: "Periods",
     penalties: "Penalties",
     pim: "Penalty minutes",

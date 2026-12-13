@@ -9,6 +9,7 @@ import ScoreBox from "../../components/ScoreBox.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import NoteList from "../../components/NoteList.astro";
 import SourceList from "../../components/SourceList.astro";
+import { videosOfGame, clipLength } from "../../lib/videos";
 import Icon from "../../components/Icon.astro";
 import type { Goal, PersonRef } from "../../lib/types";
 import { gamesWithPage, seasonById, L } from "../../lib/data";
@@ -40,6 +41,7 @@ const periodOf = (g: Goal) => (g.period > 3 ? t.game.shootout : `${g.period}.`);
 const typeLabel = (x: string | null) => (x && G.type[x] ? G.type[x] : x);
 const lineup = game.lineup;
 const sorted = lineup ? [...lineup.players].sort((a, b) => Number(b.goalie) - Number(a.goalie) || (a.number ?? 999) - (b.number ?? 999)) : [];
+const clips = videosOfGame(game.slug!);
 const hasAside = !!lineup || !!game.goalies?.length || !!album || game.links.length > 0;
 const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${game.venue}` : ""}. ${L(season.competition)} ${season.label}.`;
 ---
@@ -106,6 +108,24 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
           ) : <p class="dk-muted">{G.noGoalDetail}</p>}
           {anyUncertain && <p class="dk-note">{G.uncertainMark}</p>}
         </section>
+
+        {clips.length > 0 && (
+          <section class="dk-section" aria-labelledby="video-h">
+            <h2 class="dk-h2 dk-bar" id="video-h">{G.video}</h2>
+            <p class="dk-muted">{G.videoLead}</p>
+            <ul class="dk-clips">
+              {clips.map((c, i) => (
+                <li>
+                  <video controls preload="none" poster={c.poster} width="640" height="360" playsinline>
+                    <source src={c.file} type="video/mp4" />
+                    <a href={c.file}>{G.clip(i + 1)}</a>
+                  </video>
+                  <span class="dk-small dk-muted">{G.clip(i + 1)} · {clipLength(c.seconds)} · {G.recordedAt(c.recorded)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {Report && entry && (
           <section class="dk-section" aria-labelledby="report-h">
@@ -210,6 +230,9 @@ const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${g
   .dk-meta--note { margin-top: var(--space-1); color: var(--ink-muted); font-weight: 500; }
   .dk-game-facts { margin-top: var(--space-4); }
   .dk-main { min-width: 0; }
+  .dk-clips { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .dk-clips li { display: flex; flex-direction: column; gap: var(--space-1); }
+  .dk-clips video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--coal); border-radius: var(--radius-md, 8px); }
   .dk-game-sources { margin-top: var(--space-6); max-width: 72ch; }
   .dk-aside { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
   .dk-goals { list-style: none; margin: var(--space-4) 0 0; padding: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }

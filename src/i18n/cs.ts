@@ -89,6 +89,10 @@ export const cs = {
     otherSeasons: "Další sezóny",
   },
   game: {
+    video: "Video",
+    videoLead: "Záběry z mobilu z archivu klubu, natočené během zápasu.",
+    clip: (n: number) => `Klip ${n}`,
+    recordedAt: (t: string) => `natočeno v ${t}`,
     periods: "Třetiny",
     penalties: "Vyloučení",
     pim: "Trestné minuty",
