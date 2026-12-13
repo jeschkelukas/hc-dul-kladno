@@ -148,6 +148,18 @@
     "Épinal": {
       "file": "epinal.png",
       "source": "https://www.eliteprospects.com/team/1048/epinal"
+    },
+    "Československo": {
+      "file": "ceskoslovensko.png",
+      "source": "státní vlajka Československa (kresba podle zákona č. 163/1920 Sb.)"
+    },
+    "Československo U20": {
+      "file": "ceskoslovensko.png",
+      "source": "státní vlajka Československa (kresba podle zákona č. 163/1920 Sb.)"
+    },
+    "Československo U18": {
+      "file": "ceskoslovensko.png",
+      "source": "státní vlajka Československa (kresba podle zákona č. 163/1920 Sb.)"
     }
   }
 }
