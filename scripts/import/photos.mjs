@@ -15,19 +15,22 @@ const RESEARCH = process.argv[3] ?? join(HD, "research");
 const ROOT = new URL("../../", import.meta.url).pathname;
 const OUT = (p) => join(ROOT, p);
 
-const resize = async (src, dest, max = 1600, quality = 78) => {
+const resize = async (src, dest, max = 1600, quality = 78, turn = 0) => {
   mkdirSync(join(dest, ".."), { recursive: true });
-  await sharp(src).rotate().resize({ width: max, height: max, fit: "inside", withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toFile(dest);
+  const upright = sharp(src).rotate();
+  await (turn ? sharp(await upright.toBuffer()).rotate(turn) : upright).resize({ width: max, height: max, fit: "inside", withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toFile(dest);
 };
 
 // ---- portraits
+/** Portraits stored sideways in the source (no EXIF orientation to fix them): clockwise turn in degrees. */
+const PORTRAIT_TURN = { "jakub-terc": 270 };
 rmSync(OUT("src/assets/players"), { recursive: true, force: true });
 const photoSources = readJson(OUT("data/import/photo-sources.json"));
 for (const [slug, from] of Object.entries(photoSources)) {
   const src = from.local ? join(CLUB, from.local) : join(RESEARCH, "archive/raw/images", from.archive);
   const local = from.local && !existsSync(src) ? join(CLUB, from.local.replace(/\.JPG$/, ".jpg")) : src;
   if (!existsSync(local)) { console.warn(`missing portrait for ${slug}: ${local}`); continue; }
-  await resize(local, OUT(`src/assets/players/${slug}.jpg`), 600, 82);
+  await resize(local, OUT(`src/assets/players/${slug}.jpg`), 600, 82, PORTRAIT_TURN[slug] ?? 0);
 }
 await resize(join(CLUB, "Fotogalerie/Hráči/FRANTA.JPG"), OUT("src/assets/players/frantisek-dykast.jpg"), 600, 82);
 
