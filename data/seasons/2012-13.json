@@ -741,6 +741,10 @@
         {
           "label": "Kladenský deník",
           "url": "http://kladensky.denik.cz/hokej_region/medvedy-vodili-do-poloviny-zapasu-20121031.html"
+        },
+        {
+          "label": "hclany.cz: HC Lány A – HC Důl Kladno 3:6",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-3-6/"
         }
       ],
       "sheet": {
@@ -4483,7 +4487,12 @@
       "pim": null,
       "report": null,
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Důl Kladno – HC Lány A 3:5",
+          "url": "https://hclany.cz/aktuality/hc-dul-kadno-hc-lany-a-3-5/"
+        }
+      ],
       "sheet": null,
       "notes": [],
       "sources": [

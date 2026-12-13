@@ -683,6 +683,45 @@ const PHASES = {
 // ================================================================== write seasons
 rmSync(OUT("data/seasons"), { recursive: true, force: true });
 const gamesBySeason = { "2011-12": s1112, "2012-13": s1213, "2013-14": s1314, "2014-15": s1415, "2015-16": s1516, "2021-22": s2122, ...Object.fromEntries(lanyGames) };
+// Games against HC Lány with a report on hclany.cz: link it, and where this club's sources lack them, take the
+// periods, penalty counts (home:away) and the HC Lány scorers from it. The 7 Dec 2014 report is HC Lány's copy
+// of the article on the old hcdulkladno.cz website (match/detail/39), which the Wayback Machine did not keep.
+const LANY_REPORTS = [
+  { date: "2011-01-30", slug: "hc-lany-a-hc-dul-kladno-7-2", label: "HC Lány A – HC Důl Kladno 7:2", periods: [[3, 1], [3, 1], [1, 0]], pen: [8, 15], lany: "Bergmann 3, Máslo, Michl, Hamouz J., Slapnička" },
+  { date: "2011-11-06", slug: "hc-dul-kadno-hc-lany-a-5-4", label: "HC Důl Kladno – HC Lány A 5:4", periods: [[2, 1], [1, 1], [2, 2]], pen: [5, 2], lany: "Hamouz J. 2, Suchánek, Štross P." },
+  { date: "2012-01-07", slug: "hc-lany-a-hc-dul-kladno-5-4", label: "HC Lány A – HC Důl Kladno 5:4", periods: [[4, 2], [1, 1], [0, 1]], pen: [6, 5], lany: "Hamouz J. 2, Kuna, Bergmann I., Šafránek" },
+  { date: "2012-10-27", slug: "hc-lany-a-hc-dul-kladno-3-6", label: "HC Lány A – HC Důl Kladno 3:6" },
+  { date: "2012-12-16", slug: "hc-dul-kadno-hc-lany-a-3-5", label: "HC Důl Kladno – HC Lány A 3:5" },
+  { date: "2013-11-24", slug: "hc-lany-a-hc-dul-kladno-1-4", label: "HC Lány A – HC Důl Kladno 1:4" },
+  { date: "2014-01-18", slug: "hc-dul-kladno-hc-lany-a-5-3", label: "HC Důl Kladno – HC Lány A 5:3" },
+  { date: "2014-12-07", slug: "hc-dul-kladno-hc-lany-a-6-3", label: "HC Důl Kladno – HC Lány A 6:3", periods: [[0, 1], [1, 1], [5, 1]], pen: [6, 11], lany: "Husák, Šafránek, Karas Martin", copy: true },
+  { date: "2015-02-22", slug: "hc-lany-a-hc-dul-kladno-3-1", label: "HC Lány A – HC Důl Kladno 3:1", periods: [[1, 0], [1, 1], [1, 0]], pen: [5, 6], lany: "Michl 2, Karas Mart." },
+];
+const USED_EN = { "třetiny": "periods", "počet vyloučení": "penalty count", "střelci HC Lány": "HC Lány scorers" };
+const capital = (s) => s.replace(/^./, (c) => c.toUpperCase());
+const listOf = (xs, and) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ${and} ${xs.at(-1)}` : xs[0]);
+for (const r of LANY_REPORTS) {
+  const g = Object.values(gamesBySeason).flat().find((x) => x.date === r.date && x.opponent === "HC Lány");
+  if (!g) { warn(`HC Lány report ${r.date}: no game`); continue; }
+  const sum = (i) => r.periods?.reduce((s, p) => s + p[i], 0);
+  if (r.periods && `${sum(0)}:${sum(1)}` !== g.score.join(":")) { warn(`HC Lány report ${r.date}: periods ${sum(0)}:${sum(1)} vs score ${g.score.join(":")}`); continue; }
+  const url = `https://hclany.cz/aktuality/${r.slug}/`;
+  g.links = [...g.links, { label: `hclany.cz: ${r.label}`, url }];
+  const used = [];
+  if (r.periods && !g.periods) { g.periods = r.periods; used.push("třetiny"); }
+  if (r.pen && !g.penaltiesCount) { g.penaltiesCount = r.pen; used.push("počet vyloučení"); }
+  const lanySide = g.ours === "home" ? "away" : "home";
+  if (r.lany && !g.goals && !g.scorers?.[lanySide]?.length) {
+    g.scorers = { ...(g.scorers ?? { [g.ours]: null }), [lanySide]: parseScorerList(r.lany).map((x) => ({ ...x, id: null, note: null })) };
+    used.push("střelci HC Lány");
+  }
+  if (!used.length) continue;
+  const where = r.copy
+    ? { cs: "podle článku ze starého webu hcdulkladno.cz, který se zachoval jen na webu HC Lány", en: "from the article on the old hcdulkladno.cz website, which survives only on the HC Lány website" }
+    : { cs: "podle reportu na webu HC Lány", en: "from the report on the HC Lány website" };
+  g.notes.push({ cs: `${capital(listOf(used, "a"))} ${where.cs}.`, en: `${capital(listOf(used.map((u) => USED_EN[u]), "and"))} ${where.en}.` });
+  g.sources = uniqSources([...g.sources, SRC.hclany(url)]);
+}
 for (const games of Object.values(gamesBySeason)) { attachReports(games); allGames.push(...games); }
 
 // The opposing player the 21 Dec 2013 report accuses (#15 of HC 1988 Kladno) stays unnamed in the game

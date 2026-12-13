@@ -43,9 +43,47 @@
       "scoreNote": null,
       "onIce": null,
       "shootout": null,
-      "periods": null,
-      "penaltiesCount": null,
-      "scorers": null,
+      "periods": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "penaltiesCount": [
+        5,
+        2
+      ],
+      "scorers": {
+        "home": null,
+        "away": [
+          {
+            "name": "Hamouz J.",
+            "goals": 2,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Suchánek",
+            "goals": 1,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Štross P.",
+            "goals": 1,
+            "id": null,
+            "note": null
+          }
+        ]
+      },
       "goals": null,
       "lineup": null,
       "goalies": null,
@@ -53,12 +91,21 @@
       "pim": null,
       "report": null,
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Důl Kladno – HC Lány A 5:4",
+          "url": "https://hclany.cz/aktuality/hc-dul-kadno-hc-lany-a-5-4/"
+        }
+      ],
       "sheet": null,
       "notes": [
         {
           "cs": "Datum podle vysledky.com; starý web HC Lány uváděl 5. 11. 2011.",
           "en": "Date from vysledky.com; the old HC Lány website gave 2011-11-05."
+        },
+        {
+          "cs": "Třetiny, počet vyloučení a střelci HC Lány podle reportu na webu HC Lány.",
+          "en": "Periods, penalty count and HC Lány scorers from the report on the HC Lány website."
         }
       ],
       "sources": [
@@ -71,6 +118,11 @@
           "label": "web HC Lány",
           "labelEn": "HC Lány website",
           "url": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-dul-kadno---hc-lany-a---5-4.html"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.cz/aktuality/hc-dul-kadno-hc-lany-a-5-4/"
         }
       ]
     },
@@ -329,9 +381,53 @@
       "scoreNote": null,
       "onIce": null,
       "shootout": null,
-      "periods": null,
-      "penaltiesCount": null,
-      "scorers": null,
+      "periods": [
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "penaltiesCount": [
+        6,
+        5
+      ],
+      "scorers": {
+        "away": null,
+        "home": [
+          {
+            "name": "Hamouz J.",
+            "goals": 2,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Kuna",
+            "goals": 1,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Bergmann I.",
+            "goals": 1,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Šafránek",
+            "goals": 1,
+            "id": null,
+            "note": null
+          }
+        ]
+      },
       "goals": null,
       "lineup": null,
       "goalies": null,
@@ -339,9 +435,19 @@
       "pim": null,
       "report": null,
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Lány A – HC Důl Kladno 5:4",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-5-4/"
+        }
+      ],
       "sheet": null,
-      "notes": [],
+      "notes": [
+        {
+          "cs": "Třetiny, počet vyloučení a střelci HC Lány podle reportu na webu HC Lány.",
+          "en": "Periods, penalty count and HC Lány scorers from the report on the HC Lány website."
+        }
+      ],
       "sources": [
         {
           "label": "vysledky.com",
@@ -352,6 +458,11 @@
           "label": "web HC Lány",
           "labelEn": "HC Lány website",
           "url": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dul-kladno---5-4.html"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-5-4/"
         }
       ]
     },

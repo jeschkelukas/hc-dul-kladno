@@ -357,9 +357,47 @@
       "scoreNote": null,
       "onIce": null,
       "shootout": null,
-      "periods": null,
-      "penaltiesCount": null,
-      "scorers": null,
+      "periods": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "penaltiesCount": [
+        6,
+        11
+      ],
+      "scorers": {
+        "home": null,
+        "away": [
+          {
+            "name": "Husák",
+            "goals": 1,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Šafránek",
+            "goals": 1,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Karas Martin",
+            "goals": 1,
+            "id": null,
+            "note": null
+          }
+        ]
+      },
       "goals": null,
       "lineup": null,
       "goalies": null,
@@ -367,9 +405,19 @@
       "pim": null,
       "report": null,
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Důl Kladno – HC Lány A 6:3",
+          "url": "https://hclany.cz/aktuality/hc-dul-kladno-hc-lany-a-6-3/"
+        }
+      ],
       "sheet": null,
-      "notes": [],
+      "notes": [
+        {
+          "cs": "Třetiny, počet vyloučení a střelci HC Lány podle článku ze starého webu hcdulkladno.cz, který se zachoval jen na webu HC Lány.",
+          "en": "Periods, penalty count and HC Lány scorers from the article on the old hcdulkladno.cz website, which survives only on the HC Lány website."
+        }
+      ],
       "sources": [
         {
           "label": "starý web hcdulkladno.cz (Wayback Machine)",
@@ -380,6 +428,11 @@
           "label": "vysledky.com",
           "labelEn": "vysledky.com",
           "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.cz/aktuality/hc-dul-kladno-hc-lany-a-6-3/"
         }
       ]
     },
@@ -1091,9 +1144,41 @@
       "scoreNote": null,
       "onIce": null,
       "shootout": null,
-      "periods": null,
-      "penaltiesCount": null,
-      "scorers": null,
+      "periods": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "penaltiesCount": [
+        5,
+        6
+      ],
+      "scorers": {
+        "away": null,
+        "home": [
+          {
+            "name": "Michl",
+            "goals": 2,
+            "id": null,
+            "note": null
+          },
+          {
+            "name": "Karas Mart.",
+            "goals": 1,
+            "id": null,
+            "note": null
+          }
+        ]
+      },
       "goals": null,
       "lineup": null,
       "goalies": null,
@@ -1101,9 +1186,19 @@
       "pim": null,
       "report": null,
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Lány A – HC Důl Kladno 3:1",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-3-1/"
+        }
+      ],
       "sheet": null,
-      "notes": [],
+      "notes": [
+        {
+          "cs": "Třetiny, počet vyloučení a střelci HC Lány podle reportu na webu HC Lány.",
+          "en": "Periods, penalty count and HC Lány scorers from the report on the HC Lány website."
+        }
+      ],
       "sources": [
         {
           "label": "starý web hcdulkladno.cz (Wayback Machine)",
@@ -1114,6 +1209,11 @@
           "label": "vysledky.com",
           "labelEn": "vysledky.com",
           "url": "https://vysledky.com/soutez2.php?id_soutez=9429"
+        },
+        {
+          "label": "web HC Lány",
+          "labelEn": "HC Lány website",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-3-1/"
         }
       ]
     },

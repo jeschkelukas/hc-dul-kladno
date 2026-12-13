@@ -3986,7 +3986,12 @@
       ],
       "report": "2013-11-24-hc-lany-hc-dul-kladno",
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Lány A – HC Důl Kladno 1:4",
+          "url": "https://hclany.cz/aktuality/hc-lany-a-hc-dul-kladno-1-4/"
+        }
+      ],
       "sheet": {
         "confidence": {
           "high": 10,
@@ -9184,7 +9189,12 @@
       ],
       "report": "2014-01-18-hc-dul-kladno-hc-lany",
       "stars": null,
-      "links": [],
+      "links": [
+        {
+          "label": "hclany.cz: HC Důl Kladno – HC Lány A 5:3",
+          "url": "https://hclany.cz/aktuality/hc-dul-kladno-hc-lany-a-5-3/"
+        }
+      ],
       "sheet": {
         "confidence": {
           "high": 26,
