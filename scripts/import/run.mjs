@@ -716,12 +716,15 @@ writeJson(OUT("data/import/photo-sources.json"), Object.fromEntries([...players.
 rmSync(OUT("src/content/news"), { recursive: true, force: true });
 mkdirSync(OUT("src/content/news"), { recursive: true });
 const yaml = (s) => JSON.stringify(s);
+// Every match report was written by goalie Jakub Schröder: the early ones are signed "Schrédik", the
+// later ones carry no author in the database (confirmed by a club member, 2026-12-13).
+const REPORT_AUTHOR = "Jakub Schröder „Schrédik“";
 for (const { slug, game, report: r } of newsItems) {
   const score = game.onIce && game.score ? `${game.score.join(":")}` : game.score?.join(":") ?? "";
   const title = `${game.home} – ${game.away} ${score}`;
   const fm = [
     "---", `title: ${yaml(title)}`, `date: ${yaml(game.date)}`, "topic: reporty", `game: ${yaml(game.slug)}`,
-    r.author ? `author: ${yaml(r.author)}` : null,
+    r.decision ? null : `author: ${yaml(REPORT_AUTHOR)}`,
     r.source?.url ? `sourceUrl: ${yaml(r.source.url)}` : null,
     `source: ${yaml(r.source?.label ?? SRC.db.label)}`,
     r.decision ? "decision: true" : null,

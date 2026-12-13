@@ -3,7 +3,7 @@ title: "SK Černošice B – HC Důl Kladno 9:7"
 date: "2013-10-19"
 topic: reporty
 game: "2013-10-19-sk-cernosice-b"
-author: "Schrédik"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 V prvním letošním zápase se HC Důl představil na ledě černošického "béčka" - obhájce stříbra z loňského ročníku skupiny A a spolufavorita letošní sezony. Začátek zápasu ale papírové předpoklady roztrhal jako noviny na zátop. Na domácích byla vidět nesehranost v obranných řadách a už v 8. minutě po brankách Ondry Michálka a sólovém průniku Michala Bráta vedli kladenští 2:0 a na straně hostů mohlo být ještě veseleji o minutu a půl později, když po hezké kombinaci Jarda Štechmiler překonal černošického brankáře Záhorského, ale jeho branku rozhodčí z nepochopitelných důvodů (posunutá branka) neuznal, i když se podle pravidel měla písknout technická branka. Domácí ostřelovali branku soupeře velice intenzivně a 2x dokonce trefili tyčku, ale do šaten se šlo za stavu 0:3, když se 11 vteřin před koncem trefil po dorážce Ivan Hauf.

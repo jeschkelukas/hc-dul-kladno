@@ -3,6 +3,7 @@ title: "HC Důl Kladno – HC 1988 Kladno 11:7"
 date: "2013-12-21"
 topic: reporty
 game: "2013-12-21-hc-1988-kladno"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Jedinou kaňkou na jinak pohodovém předvánočním utkání bylo chování hráče č. 15 (hráč soupeře), který již během zápasu slovně napadal protihráče, snažil se hrát za mezí pravidel (díky rozhodčím se mu to naštěstí úplně nepovedlo) a snažil se vyprovokovat rvačku. Vše eskalovalo po zápase, kdy si počkal na hráče HC Důl Kladno a fyzicky ho bezdůvodně napadl, kopnul do břicha, čímž si zajisté zahojil své pošramocené ego. Doufáme, že se s tímto "hráčem" již v této soutěži více nesetkáme.

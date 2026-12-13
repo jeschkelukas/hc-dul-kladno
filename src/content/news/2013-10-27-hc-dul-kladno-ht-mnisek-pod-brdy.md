@@ -3,7 +3,7 @@ title: "HC Důl Kladno – HT Mníšek pod Brdy 11:4"
 date: "2013-10-27"
 topic: reporty
 game: "2013-10-27-ht-mnisek-pod-brdy"
-author: "Schrédik"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Druhý zápas kladenských se odehrál v neděli na domácím ledě proti outsiderovi celé skupiny - Mníšku pod Brdy. Domácí dozajista chtěli odčinit zpackaný duel z minulého týdne a už v 5. minutě šli do vedení po střele Lukáše Jeschkeho. Přestože byla kvalita na straně domácích, tak se zápas odehrával ve velmi pomalém tempu, které mnohdy připomínalo vánoční duely na rybníku a letargii protrhla až krásná kombinace po ose Michálek - Hoffmann - Chýský, která byla zakončena prudkou střelou "pod víko" od posledně jmenovaného. Mohlo se zdát, že utkání nabere jednoznačný průběh, ale v čase 11:09 si vybral slabou chvíli domácí brankář Schröder, když si za vlastní záda srazil nahození Pražáka. Dvougólový náskok vrátil domácím už po dvou minutách Jeschke po samostatném úniku, na který hosté stihli bleskově zareagovat, ale už v čase 16:03 dokončil svůj hattrick a jen o 10 vteřin později Ondra Michálek uzavřel skore první třetiny na 5:2.

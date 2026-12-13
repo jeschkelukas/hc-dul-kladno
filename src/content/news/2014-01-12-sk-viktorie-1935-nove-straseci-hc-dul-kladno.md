@@ -3,6 +3,7 @@ title: "SK Viktorie 1935 Nové Strašecí – HC Důl Kladno 3:4"
 date: "2014-01-12"
 topic: reporty
 game: "2014-01-12-sk-viktorie-1935-nove-straseci"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Hráči kladenských dolů nastoupili ke svému druhému víkendovému utkání tentokrát jako hosté proti Viktorii Nové Strašecí. Povzbuzeni vynikajícím výkonem ze sobotního utkání a výhrou nad lídrem skupiny z Černošic vletěli na domácí ve stylu drtivé ofenzivy a hned během prvního střídání zamkli soupeře v jeho obranném pásmu snad na minutu, ale trošku přitom zapomněli na zadní vrátka, čehož využil domácí kapitán Sýkora, který projel celé hřiště a lehkým nahozením od modré čáry překvapil hostujícího brankáře a v čase 1:06 otevřel skóre. Za další dvě minuty bylo na domácí střídačce ještě veseleji, když dorážku po objetí brány usměrnil do sítě Omrai a o další minutu později domácí neproměnili gólovou šanci z brejku. Takhle studenou sprchu hned ze začátku nečekal snad nikdo a naštěstí to hráčům v černém trošku otevřelo oči, že ačkoli je Viktorka už bez šance na play-off, tak svou kůži nedá zadarmo. Iniciativa se opět přenesla na hole hostů, ale nedostatek štěstí spolu s nervozitou v koncovce stále nepřinášel kýžený gól. Ten přinesl až začátek 14. minuty, kdy se v přesilovce po trefě do horního rohu branky trefil Lukáš Poljakov. Závěr první části se dohrával poměrně nervozně, na základě čehož dohrávaly obě strany ve třech hráčích.

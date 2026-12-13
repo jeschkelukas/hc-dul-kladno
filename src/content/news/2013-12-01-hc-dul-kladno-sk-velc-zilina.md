@@ -3,7 +3,7 @@ title: "HC Důl Kladno – SK Velc Žilina 1:11"
 date: "2013-12-01"
 topic: reporty
 game: "2013-12-01-sk-velc-zilina"
-author: "Schrédik"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Do dalšího utkání vstupovali hráči Dolů povzbuzeni výhrou a skvělým výkonem nad trápícími se Lány a navzdory tomu, že soupeřem jim byl favorit celé soutěže, Žilina, elán z minulého týdne se přesunul i do tohoto utkání. V prvních minutách se soupeři jen lehce oťukávali, ale už v 5. minutě se ocitl ve vyložené příležitosti Ivan Hauf, ale po bezchybném blafáku trefil jen lapačku ležícího brankáře Strejce. A protože se už za 3 minuty opakovala situace se stejným výsledkem, do vedení šli v čase 12:26 hráči v zeleném. Tato branka jako by domácím sebrala veškerý vítr z plachet a během dvou minut inkasovali ještě dvakrát. První třetina tak i díky velice dobře chytajícímu Kymličkovi skončila 0:3.

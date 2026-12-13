@@ -3,6 +3,7 @@ title: "HC Důl Kladno – SK Černošice B 4:3"
 date: "2014-01-11"
 topic: reporty
 game: "2014-01-11-sk-cernosice-b"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Horníci nastoupili s respektem k prvnímu víkendovému utkání proti lídrovi z Černošic a nic nenaznačovalo, že dojde k překvapení. Vše odstartoval v čase 3:18, i přes hostující tlak a jasnou převahu, svým 9. letošním gólem Michálek, kdy po šťastném překonání brankáře Němce nastartoval nevídaný brankostroj domácích. V přesilovce se ještě přidal Ungrman a poté po situaci 2:1 chytrou střelou mezi nohy Chýský, který v 13. minutě rozsvítil na tabuli překvapivý výsledek 3:0 pro domácí. Hosté ještě stihli v přesilovce snížit zásluhou Kubalíka na 3:1. Ale to bylo v první třetině vše. Domácí tedy díky výborné obraně a konečně proměněným šancím mohli do druhé třetiny vstoupit s větším klidem.

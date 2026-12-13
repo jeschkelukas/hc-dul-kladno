@@ -3,7 +3,7 @@ title: "HC Lány – HC Důl Kladno 1:4"
 date: "2013-11-24"
 topic: reporty
 game: "2013-11-24-hc-lany"
-author: "Schrédik"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Po blamáži s nováčkem z Nového Strašecí na Horníky čekal další z řady obtížných zápasů - a sice tým z Lán, za kterým v loňském roce skončili na prvním nepostupovém místě do play-off a protože domácí Lány ještě v této sezóně nezískali ani bod, dal se očekávat velmi urputný boj o každý centimetr ledu, který byl umocněn soubojem bratrů - brankářů. Do utkání ale aktivněji vstoupili hosté v černém, když se už v čase 2:24 po přihrávce Pokorného trefil Lukáš Jeschke. Většina první třetiny se odehrávala ve středním pásmu a ani jedno z mužstev se nedostávalo do větších šancí, přestože se hrál rychlý a pohledný hokej a mírně navrch měli přeci jen hosté. Jediný domácí hráč, který dokázal zatápět "pod kotlem" domácí obraně byl bývalý hráč Dolů Martin Karas, který se prosadil po povedené střele od modré čáry, která sice trefila lapačku hostujícího Schrödera, ale následně ho přeletěla, zapadla za brankovou čáru a uzavřel skóre první třetiny na 1:1

@@ -3,6 +3,7 @@ title: "HT Mníšek pod Brdy – HC Důl Kladno 6:4"
 date: "2013-12-15"
 topic: reporty
 game: "2013-12-15-ht-mnisek-pod-brdy"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Po týdenní odmlce způsobené odložením zápasu s Černošicemi, se kladenští hráči představili na domácím ledě svého oblíbeného soupeře z Mníšku, se kterým dosud ještě nikdy neprohráli a přestože se sešli jen v deseti lidech, do utkání šli s bohorovným klidem, čehož domácí efektivně využili už ve 4. minutě, kdy se před brankou ocitl Václavovič a povedenou tečí otevřel skóre. Již za necelé 3 minuty se však horníkům povedlo vyrovnat brankou Voráčka, ale to bylo v první části ze strany hostů všechno - projevoval se na nich herní výpadek z minulého týdne a kombinujícímu soupeři nestíhali ve všech aspektech hry. Na začátku 11. minuty využili domácí přesilovou hru už po 6 vteřinách a protože důsledné bránění prostoru před brankou hráčům v černém nic neříkalo, tak Mníšečtí ještě 2x využili (a 2x nevyužili) prostoru před brankou se spoustou času na zakončení a do šaten se šlo za děsivého skóre 1:4

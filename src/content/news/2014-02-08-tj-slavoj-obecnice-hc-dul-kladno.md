@@ -3,6 +3,7 @@ title: "TJ Slavoj Obecnice – HC Důl Kladno 7:4"
 date: "2014-02-08"
 topic: reporty
 game: "2014-02-08-tj-slavoj-obecnice"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 Do druhého čtvrtfinálového duelu jeli kladenští hráči do dalšího města s hornickou minulostí - Příbrami - k utkání se Slavojem Obecnice s jediným cílem - vydolovat vítězství a protáhnout si účast ve čtvrtfinále alespoň o samostatné nájezdy. Prvořadým cílem bylo nenechat si utéct začátek, tak jako v prvním utkání, ale toto předsevzetí vzalo za své už po patnácti vteřinách, kdy na trestnou lavici usedl Lukáš Poljakov a už za necelou půlminutu se domácí obecenstvo mohlo radovat. Od modré čáry napřáhl kapitán Střeska, který ale střelou zlomil hůl a jeho nepovedený pokus šťastně tečoval Josef Kubista do protipohybu hostujícího brankáře. Převaha domácího celku byla výrazně znatelná a samostatný únik Michálka, kterému při zakončení přeskočil kotouč přes hůl, byl spíš ojedinělým výkřikem do tmy. Vytrvalý a drtivý tlak domácího celku, který v mnoha aspektech hráče Dolů suveréně přehrával, nakonec vyústil ve druhou branku. Větrovský vyslal do samostatného úniku Pavla Kozelku, který udělal kličku do forhendu a střelou po zemi k tyči zvýšil už na 2:0. Hráči Dolů, kteří vinou marodky a trestů hráli jen v 11 lidech, byli všude o krok pomaleji a vděčili jen dobře chytajícímu brankáři Schröderovi za to, že i po první siréně bylo o co hrát.

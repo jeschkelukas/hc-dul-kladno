@@ -3,7 +3,7 @@ title: "HC 1988 Kladno – HC Důl Kladno 9:9"
 date: "2013-11-02"
 topic: reporty
 game: "2013-11-02-hc-1988-kladno"
-author: "Schrédik"
+author: "Jakub Schröder „Schrédik“"
 source: "databáze starého webu hcdulkladno.cz (záloha klubu)"
 ---
 První listopadová sobota přinesla v programu meziokresní hokejové ligy první kladenské derby této sezóny mezi domácím HC Kladno 88 a papírovými hosty z HC Důl Kladno. Horníci povzbuzeni vysokým vítězstvím nad Mníškem z minulého týdne neskrývali odhodlání vyšlápnout si na nováčka soutěže, který má ve svém kádru spoustu zkušených hráčů se zkušenostmi z vyšších lig a který k nám před sezonou "sestoupil" z kraje a dal se tedy brát jako papírový favorit utkání. Hráči v černém ale do utkání vlétli bez bázně a hany a už v čase 4:48 napravil své obrovské zaváhání při samostatném úniku Michálek, který nadvakrát překonal Kolíska. K údivu všech se skóre měnilo znovu až na začátku 17. minuty, kdy se poprvé v utkání prosadil Novák a potrestal tak laxnost hráčů Dolu při zakončení, kteří opět z domácího brankáře dělali aspiranta na zlatou helmu. Zvrátit skóre první třetiny na stranu hostí se povedlo asi nejhezčím gólem, který mohl trenér Dykast vidět za celou dobu působení u dolů. Radek Pokorný prudkou nahrávkou vyslal do samostatného úniku Petra Voráčka, který poslal domácího brankáře "na párek", objel branku a do odkryté klece následně skóroval a do šaten se šlo za stavu 1:2.

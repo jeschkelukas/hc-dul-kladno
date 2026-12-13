@@ -3,6 +3,7 @@ title: "TJ Slavoj Obecnice – HC Důl Kladno 6:3"
 date: "2014-12-13"
 topic: reporty
 game: "2014-12-13-tj-slavoj-obecnice"
+author: "Jakub Schröder „Schrédik“"
 sourceUrl: "https://web.archive.org/web/20150209070302/http://hcdulkladno.cz/match/detail/40"
 source: "starý web hcdulkladno.cz (Wayback Machine)"
 ---
