@@ -27,7 +27,7 @@ const PORTRAIT_TURN = { "jakub-terc": 270 };
 rmSync(OUT("src/assets/players"), { recursive: true, force: true });
 const photoSources = readJson(OUT("data/import/photo-sources.json"));
 for (const [slug, from] of Object.entries(photoSources)) {
-  const src = from.local ? join(CLUB, from.local) : join(RESEARCH, "archive/raw/images", from.archive);
+  const src = from.file ? OUT(from.file) : from.local ? join(CLUB, from.local) : join(RESEARCH, "archive/raw/images", from.archive);
   const local = from.local && !existsSync(src) ? join(CLUB, from.local.replace(/\.JPG$/, ".jpg")) : src;
   if (!existsSync(local)) { console.warn(`missing portrait for ${slug}: ${local}`); continue; }
   await resize(local, OUT(`src/assets/players/${slug}.jpg`), 600, 82, PORTRAIT_TURN[slug] ?? 0);
