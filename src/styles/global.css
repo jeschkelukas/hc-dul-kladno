@@ -40,6 +40,9 @@ a { color: var(--link); text-underline-offset: 3px; }
 .dk-section-head p { margin: 0; flex-basis: 100%; color: var(--ink-muted); }
 /* Section titles carry the 50° yellow accent bar. */
 .dk-bar { display: inline-flex; align-items: center; gap: var(--space-3); }
+/* A section heading keeps the same gap to its content everywhere; in a section head row the row has it. */
+.dk-h2.dk-bar { display: flex; margin-bottom: var(--space-4); }
+.dk-section-head .dk-h2.dk-bar { margin-bottom: 0; }
 .dk-bar::before { content: ""; width: 22px; height: 14px; flex: none; background: var(--accent); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
 .dk-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 280px)), 1fr)); }
 @media (min-width: 720px) { .dk-grid { gap: var(--space-5); } }
