@@ -187,6 +187,7 @@ export const cs = {
     sheetOnly: "Hráč není na soupiskách starého webu; jeho účast dokládají zápisy o utkání.",
     photoAlt: (n: string) => `Portrét: ${n}`,
     numberAlt: (n: number | null) => (n != null ? `Bez fotky – číslo dresu ${n}` : "Bez fotky"),
+    annulledGames: (n: number) => `${plural(n, "zápas", "zápasy", "zápasů")}, výsledky anulovány`,
     sheetGames: (n: number) => `${plural(n, "zápas", "zápasy", "zápasů")} podle zápisů`,
     backToRoster: "Všichni hráči",
     seasons: "Sezóny",

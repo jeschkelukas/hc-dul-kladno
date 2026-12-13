@@ -82,7 +82,7 @@ export const skaterRecord = (games: Game[], id: string): { known: number; w: num
 /** Seasons in which a game had a marked line-up: only there skater W/D/L make sense. */
 export const hasMarkedLineups = (games: Game[]): boolean => games.some((g) => g.lineup?.marked);
 
-export interface SeasonLine { season: Season; skater: SkaterStat | null; goalie: GoalieStat | null; interim: boolean; number: number | null; rosterOnly: boolean; sheetGames: number }
+export interface SeasonLine { season: Season; skater: SkaterStat | null; goalie: GoalieStat | null; interim: boolean; number: number | null; rosterOnly: boolean; sheetGames: number; /** Games the player is proven to have played whose results were annulled (2015/16). */ annulledGames: number }
 /** One row per season the player appears in (statistics, roster or a proven game). */
 export const playerSeasons = (seasons: Season[], id: string): SeasonLine[] =>
   seasons.flatMap((season) => {
@@ -91,11 +91,12 @@ export const playerSeasons = (seasons: Season[], id: string): SeasonLine[] =>
     const interimRow = season.stats?.interim?.find((r) => r.id === id) ?? null;
     const roster = season.roster?.find((r) => r.id === id) ?? null;
     const sheetGames = counted(season.games).filter((g) => played(g, id) === true).length;
-    if (!skater && !goalie && !interimRow && !roster && !sheetGames) return [];
+    const annulledGames = season.games.filter((g) => g.annulled && played(g, id) === true).length;
+    if (!skater && !goalie && !interimRow && !roster && !sheetGames && !annulledGames) return [];
     return [{
       season, skater: skater ?? interimRow, goalie, interim: !skater && !!interimRow,
       number: goalie?.number ?? skater?.number ?? interimRow?.number ?? roster?.number ?? null,
-      rosterOnly: !skater && !goalie && !interimRow, sheetGames,
+      rosterOnly: !skater && !goalie && !interimRow, sheetGames, annulledGames,
     }];
   });
 

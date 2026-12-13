@@ -447,6 +447,26 @@
     ]
   },
   {
+    "slug": "ondrej-michl",
+    "first": "Ondřej",
+    "last": "Michl",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": false,
+    "sources": [
+      {
+        "label": "Kladenský deník, listopad 2015 (výstřižek v příspěvku klubu na Facebooku)",
+        "labelEn": "Kladenský deník, November 2015 (clipping in the club's Facebook post)",
+        "url": "https://www.facebook.com/photo/?fbid=10154395446450489&set=a.598068971653933"
+      }
+    ]
+  },
+  {
     "slug": "lubos-novotny",
     "first": "Luboš",
     "last": "Novotný",

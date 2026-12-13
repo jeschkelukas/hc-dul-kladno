@@ -104,6 +104,10 @@ for (const s of SHEET_ONLY) {
   players.set(s.slug, { slug: s.slug, dbId: null, first: s.first, last: s.last, nickname: null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: null, photo: null, photoFrom: null, roles: [], sheetOnly: true, captaincy: null, localHeight: null });
   index(s.slug, ...s.names);
 }
+// Known only from the Kladenský deník report of the last game (2015/16, "Michl 3"); a club member
+// identified him as Ondřej Michl (December 2026).
+players.set("ondrej-michl", { slug: "ondrej-michl", dbId: null, first: "Ondřej", last: "Michl", nickname: null, position: null, stick: null, heightCm: null, heightSource: null, birthYear: null, photo: null, photoFrom: null, roles: [], sheetOnly: false, captaincy: null, localHeight: null, extraSources: () => [SRC.denik2015] });
+index("ondrej-michl", "Michl Ondřej");
 const findPlayer = (name) => (name ? nameIndex.get(norm(name)) ?? null : null);
 const fullName = (slug) => { const p = players.get(slug); return p ? `${p.first} ${p.last}` : null; };
 
@@ -580,7 +584,7 @@ const SEASONS = [
   ["2007-08", "Okresní přebor mužů (OP Kladno)", "District championship (Kladno)", P(1, 4, "1. místo – okresní přeborník", "1st – district champions"), "Obhájený titul, před HC Lány díky vzájemným zápasům.", "Title defended, ahead of HC Lány on head-to-head games.", [SRC.about, SRC.wiki, SRC.hclany("https://hclany.estranky.cz/clanky/sezona-2007_2008.html")]],
   ["2008-09", "Meziokresní přebor mužů (Kladno, Beroun, Příbram)", "Inter-district championship (Kladno, Beroun, Příbram)", P(4, 5, "4. místo z 5 ve skupině", "4th of 5 in the group"), "První sezóna v meziokresní soutěži.", "The first season in the inter-district league.", [SRC.about, SRC.hclany("https://hclany.estranky.cz/clanky/sezona-2008_2009.html"), SRC.wiki, SRC.zebrak]],
   ["2009-10", "Meziokresní přebor mužů", "Inter-district championship", P(4, 8, "4. místo z 8", "4th of 8"), "Čtvrté místo v osmičlenné soutěži.", "Fourth in a league of eight.", [SRC.hclany("https://hclany.estranky.cz/clanky/sezona-2009_2010.html"), SRC.wiki]],
-  ["2010-11", "Meziokresní přebor mužů, skupina A", "Inter-district championship, group A", P(3, 14, "3. místo ze 14", "3rd of 14"), "Třetí místo ze čtrnácti účastníků; do soutěže přibyl okres Praha-západ.", "Third of fourteen; the Prague-West district joined the league.", [SRC.about, SRC.wiki, SRC.hclany("https://hclany.estranky.cz/clanky/sezona-2010-2011.html")]],
+  ["2010-11", "Meziokresní přebor mužů, skupina A", "Inter-district championship, group A", P(3, 14, "3. místo ze 14", "3rd of 14"), "Druhé místo ve skupině A a vyhraný zápas o 3. místo; do soutěže přibyl okres Praha-západ.", "Second in group A, then won the third-place game; the Prague-West district joined the league.", [SRC.wiki, SRC.about, SRC.hclany("https://hclany.estranky.cz/clanky/sezona-2010-2011.html")]],
   ["2011-12", "Meziokresní přebor mužů", "Inter-district championship", P(7, 14, "7. místo ze 14", "7th of 14"), "Třetí ve skupině A, ve finálové osmičce sedmí.", "Third in group A, seventh in the final group of eight.", [SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=4680"), SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=4753"), SRC.wiki]],
   ["2012-13", "Meziokresní přebor mužů, skupina A", "Inter-district championship, group A", P(9, 13, "9. místo ze 13", "9th of 13"), "Pátí ve skupině A, po vyhraném play-out devátí.", "Fifth in group A, ninth after winning the play-out.", [SRC.about, SRC.db, SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=6639")]],
   ["2013-14", "Meziokresní přebor mužů, skupina A", "Inter-district championship, group A", P(6, 13, "6. místo ze 13", "6th of 13"), "Třetí ve skupině A, čtvrtfinále play-off s Obecnicí, celkově šestí.", "Third in group A, play-off quarter-final against Obecnice, sixth overall.", [SRC.about, SRC.db, SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=8240")]],
@@ -706,7 +710,7 @@ writeJson(OUT("data/seasons/index.json"), seasonIndex.reverse());
 const out = [...players.values()].map((p) => ({
   slug: p.slug, first: p.first, last: p.last, nickname: p.nickname, position: p.position, stick: p.stick,
   heightCm: p.heightCm, birthYear: p.birthYear, photo: p.photo, roles: p.roles, sheetOnly: p.sheetOnly,
-  sources: uniqSources([p.dbId && p.dbId <= 22 ? SRC.db : null, p.heightSource ? SRC.oldWeb(p.heightSource) : null, p.sheetOnly ? SRC.sheets : null]),
+  sources: uniqSources([p.dbId && p.dbId <= 22 ? SRC.db : null, p.heightSource ? SRC.oldWeb(p.heightSource) : null, p.sheetOnly ? SRC.sheets : null, ...(p.extraSources?.() ?? [])]),
 })).sort((a, b) => a.last.localeCompare(b.last, "cs") || a.first.localeCompare(b.first, "cs"));
 writeJson(OUT("data/players/players.json"), out);
 writeJson(OUT("data/import/photo-sources.json"), Object.fromEntries([...players.values()].filter((p) => p.photoFrom).map((p) => [p.slug, p.photoFrom])));

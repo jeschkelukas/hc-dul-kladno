@@ -187,6 +187,7 @@ export const en: Dict = {
     sheetOnly: "This player is not on the old website's rosters; game sheets document his games.",
     photoAlt: (x: string) => `Portrait: ${x}`,
     numberAlt: (n: number | null) => (n != null ? `No photo – jersey number ${n}` : "No photo"),
+    annulledGames: (n: number) => `${n} ${n === 1 ? "game" : "games"}, results annulled`,
     sheetGames: (n: number) => `${n} ${n === 1 ? "game" : "games"} from game sheets`,
     backToRoster: "All players",
     seasons: "Seasons",
