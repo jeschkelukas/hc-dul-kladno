@@ -5,7 +5,9 @@
 import Crest from "./Crest.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import LangSwitch from "./LangSwitch.astro";
+import Icon from "./Icon.astro";
 import { nav } from "../lib/nav";
+import { club } from "../lib/data";
 import { useI18n, toCs } from "../i18n";
 
 const { t } = useI18n();
@@ -21,6 +23,7 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
     </a>
     <nav class="dk-nav" aria-label={t.site.mainNav}>
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
+      <a class="dk-nav__fb" href={club.facebook} rel="noopener" title={t.footer.facebook}><Icon name="facebook" size={18} label={t.footer.facebook} /></a>
     </nav>
     <LangSwitch class="dk-header__lang" />
     <div class="dk-header__theme"><ThemeSwitch variant="band" /></div>
@@ -31,6 +34,7 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
   <div class="dk-drawer" id="site-drawer" hidden data-drawer>
     <nav class="dk-container" aria-label={t.site.mobileNav}>
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
+      <a href={club.facebook} rel="noopener" class="dk-drawer__fb"><Icon name="facebook" size={18} /> {t.footer.facebook}</a>
       <div class="dk-drawer__row"><span>{t.site.langSwitch}</span><LangSwitch /></div>
       <div class="dk-drawer__row"><span>{t.site.mode}</span><ThemeSwitch variant="band" /></div>
     </nav>
@@ -50,6 +54,10 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
   .dk-nav a::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 2px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
   .dk-nav a:hover::after, .dk-nav a[aria-current="page"]::after { transform: scaleX(1); }
   .dk-nav a[aria-current="page"] { color: var(--accent); }
+  .dk-nav .dk-nav__fb { display: inline-flex; align-items: center; flex: none; padding-inline: 8px; }
+  .dk-nav__fb :global(svg) { flex: none; }
+  .dk-nav .dk-nav__fb:hover { color: var(--accent); }
+  .dk-drawer__fb { display: inline-flex !important; align-items: center; gap: var(--space-2); }
   .dk-header__theme { display: none; }
   .dk-header :global(.dk-header__lang) { display: none; }
   .dk-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -78,6 +86,11 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
   }
   @media (min-width: 900px) and (max-width: 1079px) {
     .dk-header__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+  /* With the language and theme switches back in the bar, the links are packed tighter until 1340 px. */
+  @media (min-width: 1200px) and (max-width: 1339px) {
+    .dk-nav a { padding-inline: 4px; }
+    .dk-nav a::after { left: 4px; right: 4px; }
   }
   @media (min-width: 1200px) {
     .dk-header__theme { display: block; }
