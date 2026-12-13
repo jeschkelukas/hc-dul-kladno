@@ -126,6 +126,7 @@ a { color: var(--link); text-underline-offset: 3px; }
 .dk-source a { color: inherit; }
 
 /* Season switcher and filter chips */
+.dk-season-nav { margin-bottom: var(--space-5); }
 .dk-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .dk-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: .04em; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .dk-chip:hover { border-color: var(--ink); }

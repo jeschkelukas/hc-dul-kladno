@@ -11,4 +11,3 @@ const { t } = useI18n();
     {ids.map((id) => <li><a class="dk-chip" href={`${base}${id}/`} aria-current={id === current ? "page" : undefined}>{seasonLabel(id)}</a></li>)}
   </ul>
 </nav>
-<style>.dk-season-nav { margin-bottom: var(--space-5); }</style>
