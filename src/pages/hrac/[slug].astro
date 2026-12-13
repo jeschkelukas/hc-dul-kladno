@@ -27,7 +27,7 @@ const latestNumber = lines[0]?.number ?? null;
 const isGoalie = p.position === "G" || lines.some((l) => l.goalie);
 const noteOf = (l: (typeof lines)[number]) => l.interim ? P.interim : l.rosterOnly ? (l.sheetGames ? P.sheetGames(l.sheetGames) : P.rosterOnly) : "";
 const hasNotes = lines.some((l) => noteOf(l) !== "");
-const log = gameLog([...seasons].reverse().flatMap((s) => s.games), p.slug);
+const log = gameLog(seasons.flatMap((s) => [...s.games].reverse()), p.slug);
 const career = careers[p.slug];
 const outside = career?.rows ?? [];
 const role = club.people.find((x) => x.player === p.slug);
