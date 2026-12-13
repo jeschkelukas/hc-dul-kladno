@@ -115,6 +115,25 @@
     ]
   },
   {
+    "slug": "jiri-dudacek",
+    "first": "Jiří",
+    "last": "Dudáček",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": true,
+    "sources": [
+      {
+        "label": "zápisy o utkání (skeny v archivu klubu)",
+        "labelEn": "official game sheets (scans in the club archive)"
+      }
+    ]
+  },
+  {
     "slug": "michal-dudek",
     "first": "Michal",
     "last": "Dudek",
@@ -361,6 +380,25 @@
         "label": "starý web hcdulkladno.cz (Wayback Machine)",
         "labelEn": "old hcdulkladno.cz website (Wayback Machine)",
         "url": "https://web.archive.org/web/20150209063545/http://hcdulkladno.cz/roster/"
+      }
+    ]
+  },
+  {
+    "slug": "pavel-krasa",
+    "first": "Pavel",
+    "last": "Krása",
+    "nickname": null,
+    "position": null,
+    "stick": null,
+    "heightCm": null,
+    "birthYear": null,
+    "photo": null,
+    "roles": [],
+    "sheetOnly": true,
+    "sources": [
+      {
+        "label": "zápisy o utkání (skeny v archivu klubu)",
+        "labelEn": "official game sheets (scans in the club archive)"
       }
     ]
   },

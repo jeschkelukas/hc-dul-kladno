@@ -544,13 +544,15 @@ for (const sid of ["2012-13", "2013-14"]) for (const r of rosters[sid]) {
   if (p?.captaincy && !r.captain) r.captain = p.captaincy;
 }
 // Sheet-only players who are proven to have played join the roster of that season.
+/** Listed on 2012/13 sheets that do not mark who played; a club member confirmed they played (December 2026). */
+const CONFIRMED_BY_MEMBER = new Set(["jiri-dudacek", "pavel-krasa"]);
 const provenPlay = new Map();
 for (const g of [...s1213, ...s1314]) {
   if (!g.lineup) continue;
   for (const p of g.lineup.players) {
     if (!p.id || !players.get(p.id)?.sheetOnly) continue;
     const event = [...(g.goals ?? []), ...(g.penalties ?? [])].some((e) => e.ours && (e.scorer?.id === p.id || e.player?.id === p.id || e.assists?.some((a) => a.id === p.id)));
-    if ((g.lineup.marked && !p.struck) || event) {
+    if ((g.lineup.marked && !p.struck) || event || (CONFIRMED_BY_MEMBER.has(p.id) && !p.struck)) {
       const set = provenPlay.get(p.id) ?? new Set();
       set.add(g.seasonId);
       provenPlay.set(p.id, set);

@@ -1261,7 +1261,7 @@
           {
             "number": 25,
             "name": "Jiří Dudáček",
-            "id": null,
+            "id": "jiri-dudacek",
             "goalie": false,
             "captain": null,
             "struck": false
@@ -1285,7 +1285,7 @@
           {
             "number": 22,
             "name": "Pavel Krása",
-            "id": null,
+            "id": "pavel-krasa",
             "goalie": false,
             "captain": null,
             "struck": false
@@ -3075,7 +3075,7 @@
           {
             "number": 25,
             "name": "Jiří Dudáček",
-            "id": null,
+            "id": "jiri-dudacek",
             "goalie": false,
             "captain": null,
             "struck": false
@@ -8772,7 +8772,7 @@
           {
             "number": 25,
             "name": "Jiří Dudáček",
-            "id": null,
+            "id": "jiri-dudacek",
             "goalie": false,
             "captain": null,
             "struck": false
@@ -11882,7 +11882,21 @@
       "sheetOnly": true
     },
     {
+      "id": "jiri-dudacek",
+      "number": null,
+      "position": null,
+      "captain": null,
+      "sheetOnly": true
+    },
+    {
       "id": "vladimir-kames",
+      "number": null,
+      "position": null,
+      "captain": null,
+      "sheetOnly": true
+    },
+    {
+      "id": "pavel-krasa",
       "number": null,
       "position": null,
       "captain": null,
