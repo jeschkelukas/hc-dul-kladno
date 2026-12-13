@@ -97,7 +97,9 @@ for (const p of players.values()) {
 const SHEET_ONLY = [
   { slug: "artyom-arkhipov", first: "Artyom", last: "Arkhipov", names: ["Arkhipov Artyom", "Artyom Arkhipov"] },
   { slug: "michal-chvojka", first: "Michal", last: "Chvojka", names: ["Chvojka Michal"] },
-  { slug: "jiri-dudacek", first: "Jiří", last: "Dudáček", names: ["Dudáček Jiří"], birthYear: 1962 },
+  { slug: "jiri-dudacek", first: "Jiří", last: "Dudáček", names: ["Dudáček Jiří"], birthYear: 1962,
+    // Photo chosen by a club member (Kladenský deník, exhibition game), cropped in data/import/portraits/.
+    photoFile: "data/import/portraits/jiri-dudacek.jpg" },
   { slug: "vladimir-kames", first: "Vladimír", last: "Kameš", names: ["Kameš Vladimír"], nickname: "Čavar", birthYear: 1964,
     // Photo chosen by a club member (Kladno ice rink, image search result), cropped in data/import/portraits/.
     photoFile: "data/import/portraits/vladimir-kames.jpg" },
