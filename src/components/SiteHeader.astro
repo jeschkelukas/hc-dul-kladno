@@ -23,8 +23,10 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
     </a>
     <nav class="dk-nav" aria-label={t.site.mainNav}>
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
-      <a class="dk-nav__fb" href={club.facebook} rel="noopener" title={t.footer.facebook}><Icon name="facebook" size={18} label={t.footer.facebook} /></a>
     </nav>
+    <a class="dk-header__fb" href={club.facebook} rel="noopener" title={t.footer.facebook} aria-label={t.footer.facebook}>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V14h2.7v8z"/></svg>
+    </a>
     <LangSwitch class="dk-header__lang" />
     <div class="dk-header__theme"><ThemeSwitch variant="band" /></div>
     <button class="dk-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
@@ -54,9 +56,9 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
   .dk-nav a::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 2px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
   .dk-nav a:hover::after, .dk-nav a[aria-current="page"]::after { transform: scaleX(1); }
   .dk-nav a[aria-current="page"] { color: var(--accent); }
-  .dk-nav .dk-nav__fb { display: inline-flex; align-items: center; flex: none; padding-inline: 8px; }
-  .dk-nav__fb :global(svg) { flex: none; }
-  .dk-nav .dk-nav__fb:hover { color: var(--accent); }
+  /* Facebook: a round button after the menu (as hclany.cz); on phones it is a link in the drawer. */
+  .dk-header__fb { flex: none; display: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--on-band) 45%, transparent); color: var(--on-band); }
+  .dk-header__fb:hover { background: var(--accent); border-color: var(--accent); color: var(--coal); }
   .dk-drawer__fb { display: inline-flex !important; align-items: center; gap: var(--space-2); }
   .dk-header__theme { display: none; }
   .dk-header :global(.dk-header__lang) { display: none; }
@@ -82,15 +84,20 @@ const isActive = (href: string, also: string[] = []) => [href, ...also].some((p)
     .dk-header__name small { color: var(--on-band-muted); }
     .dk-header :global(.dk-crest__ring) { stroke: #B9B4AA; }
     .dk-nav { display: flex; }
+    .dk-header__fb { display: inline-flex; margin-left: var(--space-1); }
     .dk-menu-btn, .dk-drawer { display: none !important; }
   }
   @media (min-width: 900px) and (max-width: 1079px) {
     .dk-header__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   }
-  /* With the language and theme switches back in the bar, the links are packed tighter until 1340 px. */
-  @media (min-width: 1200px) and (max-width: 1339px) {
-    .dk-nav a { padding-inline: 4px; }
-    .dk-nav a::after { left: 4px; right: 4px; }
+  /* With the language and theme switches back in the bar, the links are packed tighter (the container stops growing at 1300 px). */
+  @media (min-width: 1200px) and (max-width: 1299px) {
+    .dk-nav a { padding-inline: 3px; }
+    .dk-nav a::after { left: 3px; right: 3px; }
+  }
+  @media (min-width: 1300px) {
+    .dk-nav a { padding-inline: 5px; }
+    .dk-nav a::after { left: 5px; right: 5px; }
   }
   @media (min-width: 1200px) {
     .dk-header__theme { display: block; }
