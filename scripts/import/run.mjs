@@ -312,8 +312,9 @@ const s1112 = ext("2011/12").results.map((r) => {
   const notes = [];
   let date = r.date, time = r.time;
   if (lany && lany.date !== r.date) {
-    notes.push({ cs: `Datum podle webu HC Lány (${lany.date.split("-").reverse().map(Number).join(". ")}); vysledky.com uvádí ${r.date.split("-").reverse().map(Number).join(". ")}.`, en: `Date from the HC Lány website; vysledky.com gives ${r.date}.` });
-    date = lany.date; time = lany.time;
+    // vysledky.com wins (club decision, December 2026); the HC Lány website's report gives another day.
+    notes.push({ cs: `Datum podle vysledky.com; starý web HC Lány uváděl ${lany.date.split("-").reverse().map(Number).join(". ")}.`, en: `Date from vysledky.com; the old HC Lány website gave ${lany.date}.` });
+    time = time ?? lany.time;
   }
   const forfeit = /kontumace/.test(r.note ?? "");
   return baseGame({

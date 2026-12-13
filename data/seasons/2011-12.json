@@ -19,9 +19,9 @@
   "gamesNote": null,
   "games": [
     {
-      "slug": "2011-11-05-hc-lany",
+      "slug": "2011-11-06-hc-lany",
       "seasonId": "2011-12",
-      "date": "2011-11-05",
+      "date": "2011-11-06",
       "dateNote": null,
       "time": "19:00",
       "venue": "ZS Kladno",
@@ -57,8 +57,8 @@
       "sheet": null,
       "notes": [
         {
-          "cs": "Datum podle webu HC Lány (5. 11. 2011); vysledky.com uvádí 6. 11. 2011.",
-          "en": "Date from the HC Lány website; vysledky.com gives 2011-11-06."
+          "cs": "Datum podle vysledky.com; starý web HC Lány uváděl 5. 11. 2011.",
+          "en": "Date from vysledky.com; the old HC Lány website gave 2011-11-05."
         }
       ],
       "sources": [
