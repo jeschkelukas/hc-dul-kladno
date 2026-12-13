@@ -1538,6 +1538,17 @@
     "active": false,
     "rows": [
       {
+        "season": "2010/11",
+        "team": "HC Rakovník",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/337501/jakub-shroder"
+      },
+      {
         "season": "2007/08",
         "team": "PZ Kladno – junioři",
         "league": "junioři – 2. liga (EP: Czechia U20 2)",
