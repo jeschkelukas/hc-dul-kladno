@@ -2,6 +2,7 @@
 // Player profile: colour portrait (or a big number tile), the facts the old website published
 // (nickname, position, stick, height, birth year), seasons in the club, the game log from the game
 // sheets and the career outside the club (confirmed identities only, current season refreshed daily).
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlayerFace from "../../components/PlayerFace.astro";
 import ScoreBox from "../../components/ScoreBox.astro";
@@ -11,6 +12,7 @@ import { playersWithSeasons, seasons, careers, club } from "../../lib/data";
 import { careerTotals, gameLog, gaa, playerSeasons } from "../../lib/derive";
 import { decimal, formatDate } from "../../lib/format";
 import { gameHref } from "../../lib/view";
+import { clubLogo, logoSize } from "../../lib/club-logos";
 import { useI18n } from "../../i18n";
 
 export const getStaticPaths = () => playersWithSeasons.map((p) => ({ params: { slug: p.slug }, props: { player: p } }));
@@ -23,6 +25,8 @@ const totals = careerTotals(lines);
 const numbers = [...new Set(lines.map((l) => l.number).filter((n): n is number => n != null))];
 const latestNumber = lines[0]?.number ?? null;
 const isGoalie = p.position === "G" || lines.some((l) => l.goalie);
+const noteOf = (l: (typeof lines)[number]) => l.interim ? P.interim : l.rosterOnly ? (l.sheetGames ? P.sheetGames(l.sheetGames) : P.rosterOnly) : "";
+const hasNotes = lines.some((l) => noteOf(l) !== "");
 const log = gameLog([...seasons].reverse().flatMap((s) => s.games), p.slug);
 const career = careers[p.slug];
 const outside = career?.rows ?? [];
@@ -64,7 +68,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
       <h2 class="dk-h2 dk-bar" id="club-h">{P.club}</h2>
       <p class="dk-muted">{P.clubLead}</p>
       <div class="dk-table-wrap">
-        <table class="dk-table">
+        <table class="dk-table dk-ptable">
           <caption class="visually-hidden">{P.club}</caption>
           <thead><tr>
             <th scope="col" class="dk-l">{t.common.season}</th><th scope="col" class="dk-c">#</th>
@@ -73,13 +77,13 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
               ? <><th scope="col"><abbr title={T.min}>{C.min}</abbr></th><th scope="col"><abbr title={T.ga}>{C.ga}</abbr></th><th scope="col"><abbr title={T.gaa}>{C.gaa}</abbr></th></>
               : <><th scope="col"><abbr title={T.g}>{C.g}</abbr></th><th scope="col"><abbr title={T.a}>{C.a}</abbr></th><th scope="col"><abbr title={T.pts}>{C.pts}</abbr></th></>}
             <th scope="col"><abbr title={T.pim}>{C.pim}</abbr></th>
-            <th scope="col" class="dk-l">{t.common.note}</th>
+            {hasNotes && <th scope="col" class="dk-l">{t.common.note}</th>}
           </tr></thead>
           <tbody>
             {lines.map((l) => {
               const r = l.goalie ?? l.skater;
               const avg = l.goalie ? gaa(l.goalie.min, l.goalie.ga) : null;
-              const note = l.interim ? P.interim : l.rosterOnly ? (l.sheetGames ? P.sheetGames(l.sheetGames) : P.rosterOnly) : "";
+              const note = noteOf(l);
               return (
                 <tr>
                   <th scope="row" class="dk-l"><a href={`/sezony/${l.season.id}/`}>{l.season.label}</a></th>
@@ -89,14 +93,14 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
                     ? <><td>{l.goalie?.min ?? "–"}</td><td>{l.goalie?.ga ?? "–"}</td><td>{avg != null ? decimal(avg) : "–"}</td></>
                     : <><td>{r?.g ?? "–"}</td><td>{r?.a ?? "–"}</td><td class="dk-strong">{r?.pts ?? "–"}</td></>}
                   <td>{r?.pim ?? "–"}</td>
-                  <td class="dk-l dk-muted">{note}</td>
+                  {hasNotes && <td class="dk-l dk-muted dk-ptable__note">{note}</td>}
                 </tr>
               );
             })}
           </tbody>
           {totals.seasons > 1 && !isGoalie && (
             <tfoot><tr>
-              <th scope="row" class="dk-l">{P.total}</th><td></td><td>{totals.gp}</td><td>{totals.g}</td><td>{totals.a}</td><td class="dk-strong">{totals.pts}</td><td>{totals.pim}</td><td></td>
+              <th scope="row" class="dk-l">{P.total}</th><td></td><td>{totals.gp}</td><td>{totals.g}</td><td>{totals.a}</td><td class="dk-strong">{totals.pts}</td><td>{totals.pim}</td>{hasNotes && <td></td>}
             </tr></tfoot>
           )}
         </table>
@@ -109,7 +113,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
         <h2 class="dk-h2 dk-bar" id="log-h">{P.gameLog}</h2>
         <p class="dk-muted">{P.gameLogLead}</p>
         <div class="dk-table-wrap">
-          <table class="dk-table">
+          <table class="dk-table dk-log">
             <caption class="visually-hidden">{P.gameLog}</caption>
             <thead><tr>
               <th scope="col" class="dk-l">{t.games.date}</th><th scope="col" class="dk-l">{t.games.match}</th><th scope="col">{t.games.score}</th>
@@ -118,10 +122,10 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
             <tbody>
               {log.map((r) => (
                 <tr class:list={{ "dk-dim": !r.certain }}>
-                  <td class="dk-l">{r.game.date ? formatDate(r.game.date, { weekday: false }) : "–"}</td>
-                  <td class="dk-l">{gameHref(r.game) ? <a href={gameHref(r.game)!}>{r.game.home} – {r.game.away}</a> : `${r.game.home} – ${r.game.away}`}{!r.certain && <span class="dk-muted"> ({P.listedOnly})</span>}</td>
-                  <td><span class="dk-inline"><ScoreBox score={r.game.score} annulled={r.game.annulled} size="s" /><ResultBadge result={r.result} annulled={r.game.annulled} /></span></td>
-                  <td class="dk-c">{r.number ?? "–"}</td><td>{r.g || ""}</td><td>{r.a || ""}</td><td>{r.pim || ""}</td>
+                  <td class="dk-l dk-log__date">{r.game.date ? formatDate(r.game.date, { weekday: false }) : "–"}</td>
+                  <td class="dk-l dk-log__match">{gameHref(r.game) ? <a href={gameHref(r.game)!}>{r.game.home} – {r.game.away}</a> : `${r.game.home} – ${r.game.away}`}{!r.certain && <span class="dk-muted"> ({P.listedOnly})</span>}</td>
+                  <td class="dk-log__score"><span class="dk-inline"><ScoreBox score={r.game.score} annulled={r.game.annulled} size="s" /><ResultBadge result={r.result} annulled={r.game.annulled} /></span></td>
+                  <td class="dk-c dk-log__num" data-label="#">{r.number ?? "–"}</td><td class="dk-log__num" data-label={C.g}>{r.g || ""}</td><td class="dk-log__num" data-label={C.a}>{r.a || ""}</td><td class="dk-log__num" data-label={C.pim}>{r.pim || ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -135,7 +139,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
         <h2 class="dk-h2 dk-bar" id="out-h">{P.outside}</h2>
         <p class="dk-muted">{P.outsideLead}</p>
         <div class="dk-table-wrap">
-          <table class="dk-table">
+          <table class="dk-table dk-ext">
             <caption class="visually-hidden">{P.outside}</caption>
             <thead><tr>
               <th scope="col" class="dk-l">{t.common.season}</th><th scope="col" class="dk-l">{P.team}</th><th scope="col" class="dk-l">{P.league}</th>
@@ -143,18 +147,23 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
               <th scope="col"><abbr title={T.pts}>{C.pts}</abbr></th><th scope="col"><abbr title={T.pim}>{C.pim}</abbr></th><th scope="col" class="dk-l">{t.common.source}</th>
             </tr></thead>
             <tbody>
-              {outside.map((r) => (
-                <tr>
-                  <th scope="row" class="dk-l">{r.season}{r.inProgress && <span class="dk-badge">{P.inProgress}</span>}</th>
-                  <td class="dk-l">{r.team}</td><td class="dk-l">{r.league ?? "–"}</td>
-                  <td>{r.gp ?? "–"}</td>
-                  {r.goalie
-                    ? <td colspan="3" class="dk-l">{r.goalie.gaa != null && `${C.gaa} ${decimal(r.goalie.gaa)}`}{r.goalie.svp != null && ` · ${decimal(r.goalie.svp, 1)} %`}</td>
-                    : <><td>{r.g ?? "–"}</td><td>{r.a ?? "–"}</td><td class="dk-strong">{r.pts ?? "–"}</td></>}
-                  <td>{r.pim ?? "–"}</td>
-                  <td class="dk-l dk-small">{[r.source, ...(r.sources ?? [])].filter((u, i, a) => u && a.indexOf(u) === i).map((u, i) => <>{i > 0 && ", "}<a href={u} rel="noopener">{host(u)}</a></>)}</td>
-                </tr>
-              ))}
+              {outside.map((r) => {
+                const logo = clubLogo(r.team);
+                const urls = [r.source, ...(r.sources ?? [])].filter((u, i, a) => u && a.indexOf(u) === i);
+                return (
+                  <tr>
+                    <th scope="row" class="dk-l dk-ext__season">{r.season}{r.inProgress && <span class="dk-badge">{P.inProgress}</span>}</th>
+                    <td class="dk-l dk-ext__team"><span class="dk-club">{logo ? <Image src={logo} alt="" {...logoSize(logo)} class="dk-club__logo" loading="eager" decoding="async" /> : <span class="dk-club__logo" aria-hidden="true" />}<span>{r.team}</span></span></td>
+                    <td class="dk-l dk-ext__league">{r.league ?? "–"}</td>
+                    <td class="dk-ext__num" data-label={C.gp}>{r.gp ?? "–"}</td>
+                    {r.goalie
+                      ? <td colspan="3" class="dk-l dk-ext__num">{r.goalie.gaa != null && `${C.gaa} ${decimal(r.goalie.gaa)}`}{r.goalie.svp != null && ` · ${decimal(r.goalie.svp, 1)} %`}</td>
+                      : <><td class="dk-ext__num" data-label={C.g}>{r.g ?? "–"}</td><td class="dk-ext__num" data-label={C.a}>{r.a ?? "–"}</td><td class="dk-strong dk-ext__num" data-label={C.pts}>{r.pts ?? "–"}</td></>}
+                    <td class="dk-ext__num" data-label={C.pim}>{r.pim ?? "–"}</td>
+                    <td class="dk-l dk-small dk-ext__src"><ul class="dk-ext__links">{urls.map((u) => <li><a href={u} rel="noopener">{host(u)}</a></li>)}</ul></td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -191,4 +200,50 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
   .dk-inline { display: inline-flex; gap: var(--space-2); align-items: center; }
   .dk-section-tight { margin-top: var(--space-4); }
   .dk-table .dk-badge { margin-left: 6px; }
+  /* Career outside the club: club logos; team, league and sources wrap so the table fits the width. */
+  .dk-club { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .dk-club__logo { display: inline-block; width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .dk-ext td.dk-ext__team, .dk-ext td.dk-ext__league { white-space: normal; }
+  .dk-ext td.dk-ext__team { min-width: 10em; }
+  .dk-ext td.dk-ext__league { min-width: 9em; }
+  .dk-ext__links { margin: 0; padding: 0; list-style: none; }
+  /* Seasons in the club: the note wraps and phones get tighter cells, so the table fits the width. */
+  .dk-ptable td.dk-ptable__note { white-space: normal; min-width: 8em; }
+  @media (max-width: 479px) {
+    .dk-ptable { font-size: 13px; }
+    .dk-ptable th, .dk-ptable td { padding-inline: 4px; }
+    .dk-ptable th:first-child, .dk-ptable td:first-child { padding-left: var(--space-2); }
+    .dk-ptable td.dk-ptable__note { min-width: 0; font-size: 13px; }
+  }
+  /* Game log: the match wraps; below 880 px each game is a card (date and score, match, numbers). */
+  .dk-log td.dk-log__match { white-space: normal; min-width: 12em; }
+  @media (max-width: 879px) {
+    .dk-log thead { display: none; }
+    .dk-log, .dk-log tbody { display: block; }
+    .dk-table.dk-log tr { display: grid; grid-template-columns: repeat(4, auto) 1fr; align-items: center; column-gap: var(--space-3); row-gap: 4px; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); background: var(--surface-raised); }
+    .dk-table.dk-log tr:first-child { border-top: 0; }
+    .dk-table.dk-log tr > * { display: block; padding: 0; border: 0; background: none; white-space: normal; min-width: 0; text-align: left; position: static; }
+    .dk-table.dk-log tr.dk-dim > * { background: none; }
+    .dk-table.dk-log .dk-log__date { grid-column: 1 / 5; grid-row: 1; color: var(--ink-muted); font-size: 14px; }
+    .dk-table.dk-log .dk-log__score { grid-column: 5; grid-row: 1; justify-self: end; }
+    .dk-table.dk-log .dk-log__match { grid-column: 1 / -1; }
+    .dk-table.dk-log .dk-log__num:empty { display: none; }
+    .dk-table.dk-log .dk-log__num::before { content: attr(data-label) " "; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
+  }
+  /* Narrower screens: each row becomes a card (season, club, league, numbers, sources). */
+  @media (max-width: 879px) {
+    .dk-ext thead { display: none; }
+    .dk-ext, .dk-ext tbody { display: block; }
+    .dk-table.dk-ext tr { display: grid; grid-template-columns: repeat(5, auto) 1fr; align-items: baseline; column-gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); background: var(--surface-raised); }
+    .dk-table.dk-ext tr:first-child { border-top: 0; }
+    .dk-table.dk-ext tr > * { display: block; padding: 0; border: 0; background: none; white-space: normal; min-width: 0; text-align: left; position: static; }
+    .dk-table.dk-ext .dk-ext__season { grid-column: 1 / -1; color: var(--ink-muted); font-size: 14px; }
+    .dk-table.dk-ext .dk-ext__team, .dk-table.dk-ext .dk-ext__league { grid-column: 1 / -1; }
+    .dk-table.dk-ext .dk-ext__league { margin: 2px 0 6px 34px; color: var(--ink-muted); font-size: 14px; }
+    .dk-table.dk-ext .dk-ext__league + .dk-ext__num { margin-left: 34px; }
+    .dk-table.dk-ext .dk-ext__num[data-label]::before { content: attr(data-label) " "; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
+    .dk-table.dk-ext .dk-ext__src { grid-column: 1 / -1; margin: 4px 0 0 34px; font-size: 13px; }
+    .dk-ext__links li { display: inline; }
+    .dk-ext__links li + li::before { content: " · "; color: var(--ink-muted); }
+  }
 </style>
