@@ -5,6 +5,10 @@
       "file": "ab-neratovice.png",
       "source": "https://rhml.cz/wp-content/uploads/2022/08/NERATOVICE.png"
     },
+    "ASD Dukla Jihlava": {
+      "file": "dukla-jihlava.png",
+      "source": "https://www.eliteprospects.com/team/1163/asd-dukla-jihlava"
+    },
     "Biturbostav": {
       "file": "biturbostav.jpg",
       "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=DDF37790-6965-11F1-901E-A1A35E19FF53"
@@ -13,9 +17,25 @@
       "file": "braves-ice-hockey-club.png",
       "source": "https://www.eliteprospects.com/team/6302/braves-ice-hockey-club/2018-2019"
     },
+    "EC Bad Tölz": {
+      "file": "ec-bad-tolz.png",
+      "source": "https://www.eliteprospects.com/team/439/ec-bad-tolz"
+    },
+    "ETC Crimmitschau": {
+      "file": "etc-crimmitschau.png",
+      "source": "https://www.eliteprospects.com/team/9468/etc-crimmitschau"
+    },
+    "HC Berounští Medvědi": {
+      "file": "hc-berounsti-medvedi.jpg",
+      "source": "https://www.eliteprospects.com/team/1303/hc-berounsti-medvedi"
+    },
     "HC Ducks Praha": {
       "file": "hc-ducks-praha.png",
       "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
+    },
+    "HC Kladno": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
     },
     "HC Kladno – mladší dorost": {
       "file": "rytiri-kladno.png",
@@ -57,6 +77,10 @@
       "file": "hc-risuty.png",
       "source": "https://www.eliteprospects.com/team/2146/hc-%C5%98isuty/2005-2006"
     },
+    "HK Kralupy nad Vltavou": {
+      "file": "hk-kralupy-nad-vltavou.png",
+      "source": "https://hokejkralupy.cz/"
+    },
     "HK Kralupy nad Vltavou – junioři": {
       "file": "hk-kralupy-nad-vltavou.png",
       "source": "https://hokejkralupy.cz/"
@@ -64,6 +88,10 @@
     "HK Lev Slaný": {
       "file": "hk-lev-slany.png",
       "source": "https://www.hklevslany.cz/"
+    },
+    "Kärpät": {
+      "file": "karpat.png",
+      "source": "https://www.eliteprospects.com/team/43/karpat"
     },
     "PZ Kladno (junioři)": {
       "file": "pz-kladno.png",
@@ -93,13 +121,33 @@
       "file": "rytiri-kladno.png",
       "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
     },
+    "SK Žilina": {
+      "file": "sk-zilina.png",
+      "source": "https://www.eliteprospects.com/team/17949/sk-zilina/2020-2021"
+    },
     "SK Žižkov Praha": {
       "file": "sk-zizkov-praha.png",
       "source": "https://www.eliteprospects.com/team/11584/sk-zizkov-praha/2022-2023"
     },
+    "TJ Kladno": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "TJ Kladno – dorost": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "TuS Geretsried": {
+      "file": "tus-geretsried.png",
+      "source": "https://www.eliteprospects.com/team/9487/tus-geretsried"
+    },
     "UHK Lev Slaný": {
       "file": "hk-lev-slany.png",
       "source": "https://www.hklevslany.cz/"
+    },
+    "Épinal": {
+      "file": "epinal.png",
+      "source": "https://www.eliteprospects.com/team/1048/epinal"
     }
   }
 }

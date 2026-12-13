@@ -1823,5 +1823,707 @@
         ]
       }
     ]
+  },
+  "vladimir-kames": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2003/04",
+        "team": "HC Řisuty",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "2000/01",
+        "team": "TuS Geretsried",
+        "league": "3. liga, Německo (EP: Germany3)",
+        "gp": 19,
+        "g": 7,
+        "a": 13,
+        "pts": 20,
+        "pim": 10,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1999/00",
+        "team": "TuS Geretsried",
+        "league": "4. liga, Německo (EP: Germany4)",
+        "gp": 40,
+        "g": 24,
+        "a": 47,
+        "pts": 71,
+        "pim": 47,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1998/99",
+        "team": "TuS Geretsried",
+        "league": "4. liga, Německo (EP: Germany4)",
+        "gp": 46,
+        "g": 25,
+        "a": 49,
+        "pts": 74,
+        "pim": 80,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1997/98",
+        "team": "EC Bad Tölz",
+        "league": "2. liga, Německo (EP: Germany2)",
+        "gp": 47,
+        "g": 36,
+        "a": 45,
+        "pts": 81,
+        "pim": 54,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1996/97",
+        "team": "EC Bad Tölz",
+        "league": "2. liga, Německo (EP: Germany2)",
+        "gp": 49,
+        "g": 34,
+        "a": 67,
+        "pts": 101,
+        "pim": 62,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1995/96",
+        "team": "EC Bad Tölz",
+        "league": "2. liga, Německo (EP: Germany2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1992/93",
+        "team": "HC Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 0,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1992/93",
+        "team": "Kärpät",
+        "league": "I-divisioona (2. liga), Finsko (EP)",
+        "gp": 44,
+        "g": 27,
+        "a": 35,
+        "pts": 62,
+        "pim": 38,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1991/92",
+        "team": "Kärpät",
+        "league": "I-divisioona (2. liga), Finsko (EP)",
+        "gp": 44,
+        "g": 36,
+        "a": 48,
+        "pts": 84,
+        "pim": 67,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1990/91",
+        "team": "Kärpät",
+        "league": "I-divisioona (2. liga), Finsko (EP)",
+        "gp": 44,
+        "g": 26,
+        "a": 35,
+        "pts": 61,
+        "pim": 32,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1989/90",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 42,
+        "g": 17,
+        "a": 27,
+        "pts": 44,
+        "pim": 27,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1988/89",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 34,
+        "g": 11,
+        "a": 22,
+        "pts": 33,
+        "pim": 59,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1987/88",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 33,
+        "g": 21,
+        "a": 18,
+        "pts": 39,
+        "pim": 43,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1986/87",
+        "team": "TJ Kladno",
+        "league": "kvalifikace o 1. ligu ČSSR (EP: Czechia Q)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1986/87",
+        "team": "TJ Kladno",
+        "league": "1. ČNHL (EP: Czechia2)",
+        "gp": 30,
+        "g": 19,
+        "a": 20,
+        "pts": 39,
+        "pim": 50,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1985/86",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 30,
+        "g": 10,
+        "a": 16,
+        "pts": 26,
+        "pim": 40,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1984/85",
+        "team": "Československo",
+        "league": "mistrovství světa (EP: WC)",
+        "gp": 9,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 6,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1984/85",
+        "team": "Československo",
+        "league": "Kanadský pohár (EP: CC)",
+        "gp": 3,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 2,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1984/85",
+        "team": "ASD Dukla Jihlava",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 40,
+        "g": 25,
+        "a": 26,
+        "pts": 51,
+        "pim": 32,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1983/84",
+        "team": "Československo U20",
+        "league": "mistrovství světa do 20 let (EP: WJC-20)",
+        "gp": 7,
+        "g": 8,
+        "a": 5,
+        "pts": 13,
+        "pim": 2,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1983/84",
+        "team": "ASD Dukla Jihlava",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 35,
+        "g": 15,
+        "a": 17,
+        "pts": 32,
+        "pim": 20,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1982/83",
+        "team": "Československo U20",
+        "league": "mistrovství světa do 20 let (EP: WJC-20)",
+        "gp": 7,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1982/83",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 43,
+        "g": 25,
+        "a": 17,
+        "pts": 42,
+        "pim": 22,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      },
+      {
+        "season": "1981/82",
+        "team": "Československo U18",
+        "league": "mistrovství Evropy do 18 let (EP: EJC-18)",
+        "gp": 5,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/24219/vladimir-kames"
+      }
+    ]
+  },
+  "jiri-dudacek": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "1999/00",
+        "team": "HK Kralupy nad Vltavou",
+        "league": "2. liga (EP: Czechia3)",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 8,
+        "source": "https://www.hokej.cz/hrac/jiri-dudacek/2978/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/jiri-dudacek/2978/career",
+          "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+        ]
+      },
+      {
+        "season": "1994/95",
+        "team": "HC Berounští Medvědi",
+        "league": "1. liga (EP: Czechia2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1994/95",
+        "team": "ETC Crimmitschau",
+        "league": "3. liga, Německo (EP: Germany3)",
+        "gp": 3,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1993/94",
+        "team": "EC Bad Tölz",
+        "league": "3. liga, Německo (EP: Germany3)",
+        "gp": 23,
+        "g": 15,
+        "a": 13,
+        "pts": 28,
+        "pim": 16,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1992/93",
+        "team": "EC Bad Tölz",
+        "league": "3. liga, Německo (EP: Germany3)",
+        "gp": 32,
+        "g": 31,
+        "a": 29,
+        "pts": 60,
+        "pim": 24,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1991/92",
+        "team": "Épinal",
+        "league": "2. liga, Francie (EP: France2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1990/91",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 43,
+        "g": 11,
+        "a": 14,
+        "pts": 25,
+        "pim": 24,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1989/90",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 44,
+        "g": 11,
+        "a": 14,
+        "pts": 25,
+        "pim": 42,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1988/89",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 34,
+        "g": 13,
+        "a": 19,
+        "pts": 32,
+        "pim": 22,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1987/88",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 34,
+        "g": 17,
+        "a": 24,
+        "pts": 41,
+        "pim": 23,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1986/87",
+        "team": "TJ Kladno",
+        "league": "kvalifikace o 1. ligu ČSSR (EP: Czechia Q)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1986/87",
+        "team": "TJ Kladno",
+        "league": "1. ČNHL (EP: Czechia2)",
+        "gp": 24,
+        "g": 19,
+        "a": 20,
+        "pts": 39,
+        "pim": 9,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1985/86",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 28,
+        "g": 12,
+        "a": 10,
+        "pts": 22,
+        "pim": 28,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1984/85",
+        "team": "Československo",
+        "league": "Kanadský pohár (EP: CC)",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1984/85",
+        "team": "ASD Dukla Jihlava",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 42,
+        "g": 13,
+        "a": 13,
+        "pts": 26,
+        "pim": 36,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1983/84",
+        "team": "ASD Dukla Jihlava",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 39,
+        "g": 14,
+        "a": 4,
+        "pts": 18,
+        "pim": 10,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1982/83",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 23,
+        "g": 9,
+        "a": 6,
+        "pts": 15,
+        "pim": 12,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1981/82",
+        "team": "Československo U20",
+        "league": "mistrovství světa do 20 let (EP: WJC-20)",
+        "gp": 7,
+        "g": 5,
+        "a": 5,
+        "pts": 10,
+        "pim": 2,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1981/82",
+        "team": "Československo",
+        "league": "Kanadský pohár (EP: CC)",
+        "gp": 6,
+        "g": 4,
+        "a": 2,
+        "pts": 6,
+        "pim": 4,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1981/82",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 36,
+        "g": 13,
+        "a": 19,
+        "pts": 32,
+        "pim": 18,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1980/81",
+        "team": "Československo U20",
+        "league": "mistrovství světa do 20 let (EP: WJC-20)",
+        "gp": 4,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1980/81",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 32,
+        "g": 12,
+        "a": 14,
+        "pts": 26,
+        "pim": 8,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1979/80",
+        "team": "Československo U20",
+        "league": "mistrovství světa do 20 let (EP: WJC-20)",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1979/80",
+        "team": "Československo U18",
+        "league": "mistrovství Evropy do 18 let (EP: EJC-18)",
+        "gp": 5,
+        "g": 7,
+        "a": 1,
+        "pts": 8,
+        "pim": 6,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1979/80",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 41,
+        "g": 18,
+        "a": 13,
+        "pts": 31,
+        "pim": 6,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1978/79",
+        "team": "Československo U18",
+        "league": "mistrovství Evropy do 18 let (EP: EJC-18)",
+        "gp": 5,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1978/79",
+        "team": "TJ Kladno",
+        "league": "1. liga ČSSR (EP: Czechoslovakia)",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      },
+      {
+        "season": "1978/79",
+        "team": "TJ Kladno – dorost",
+        "league": "dorost (EP: Czechia U18)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/83791/jiri-dudacek"
+      }
+    ]
+  },
+  "ondrej-michl": {
+    "hclanyUrl": "https://hclany.cz/hrac/ondrej-michl/",
+    "active": false,
+    "rows": [
+      {
+        "season": "2019/20",
+        "team": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 9,
+        "g": 3,
+        "a": 4,
+        "pts": 7,
+        "pim": 8,
+        "source": "https://www.eliteprospects.com/player/247847/ondrej-michl"
+      },
+      {
+        "season": "2009/10",
+        "team": "HC Zlonice",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/247847/ondrej-michl"
+      },
+      {
+        "season": "2001/02",
+        "team": "PZ Kladno – junioři",
+        "league": "Liga juniorů – sk. A",
+        "gp": 23,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 10,
+        "source": "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "team": "PZ Kladno – junioři",
+        "league": "Liga juniorů – o postup",
+        "gp": 12,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 8,
+        "source": "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "team": "PZ Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 13,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 10,
+        "source": "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "team": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 38,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 4,
+        "source": "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "team": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu – play-off",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      }
+    ]
   }
 }
