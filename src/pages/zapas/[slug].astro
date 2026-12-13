@@ -15,6 +15,7 @@ import Icon from "../../components/Icon.astro";
 import type { Goal, PersonRef } from "../../lib/types";
 import { gamesWithPage, seasonById, L } from "../../lib/data";
 import { albumOfGame } from "../../lib/gallery";
+import { shareImage } from "../../lib/share";
 import { formatDate } from "../../lib/format";
 import { gameHref, personName, playerHref, seasonLabel } from "../../lib/view";
 import { useI18n } from "../../i18n";
@@ -30,6 +31,7 @@ const prev = siblings[i - 1], next = siblings[i + 1];
 const entry = game.report ? await getEntry("news", game.report) : undefined;
 const Report = entry ? (await render(entry)).Content : null;
 const album = albumOfGame(game.slug!);
+const share = album?.cover ? await shareImage(album.cover, "attention") : undefined;
 const title = `${game.home} – ${game.away}${game.score ? ` ${game.score[0]}:${game.score[1]}` : ""}`;
 const meta = [formatDate(game.date!), game.time, game.venue].filter(Boolean).join(" · ");
 const stage = [L(game.stage), game.round ? t.games.round(game.round) : null].filter(Boolean).join(" · ");
@@ -46,7 +48,7 @@ const clips = videosOfGame(game.slug!);
 const hasAside = !!lineup || !!game.goalies?.length || !!album || game.links.length > 0;
 const description = `${title} – ${formatDate(game.date!)}${game.venue ? `, ${game.venue}` : ""}. ${L(season.competition)} ${season.label}.`;
 ---
-<BaseLayout title={title} description={description} type="article">
+<BaseLayout title={title} description={description} image={share} type="article">
   <div class="dk-container">
     <nav aria-label={t.site.breadcrumb} class="dk-crumbs-wrap"><ol class="dk-crumbs">
       <li><a href="/">{t.nav.home}</a></li><li><a href={`/zapasy/${season.id}/`}>{t.games.title} {season.label}</a></li><li aria-current="page">{game.home} – {game.away}</li>

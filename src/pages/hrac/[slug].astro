@@ -42,7 +42,7 @@ const facts: [string, string][] = [
 ];
 const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.position ? t.pos[p.position] : ""} HC Důl Kladno. ${t.common.seasons(lines.length)}${totals.gp ? `, ${t.common.games(totals.gp)}, ${totals.pts} ${C.pts}` : ""}.`;
 ---
-<BaseLayout title={name} description={description}>
+<BaseLayout title={name} description={description} image={p.photo ? `/og/hrac/${p.slug}.jpg` : undefined}>
   <section class="dk-phead">
     <div class="dk-container dk-phead__inner">
       <div class="dk-phead__photo">

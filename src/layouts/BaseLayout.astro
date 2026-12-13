@@ -15,11 +15,12 @@ import { langRedirect } from "../lib/lang-redirect";
 import { CF_BEACON_TOKEN } from "../lib/nav";
 import { useI18n, dict } from "../i18n";
 import { seoPaths } from "../i18n/routes";
+import { defaultShareImage } from "../lib/share";
 
 interface Props {
   title: string;
   description?: string;
-  /** Absolute or root-relative URL of the link-preview image (default: the crest). */
+  /** Absolute or root-relative URL of the link-preview image (default: the 2012/13 team photo). */
   image?: string;
   type?: "website" | "article";
   /** False for a page shown in Czech on its English URL too: one canonical URL, no alternates. */
@@ -33,7 +34,7 @@ const seo = seoPaths(Astro.url.pathname, translated);
 const canonical = Astro.site ? abs(seo.canonical) : undefined;
 const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const alternates = is404 ? [] : seo.alternates.map((a) => ({ l: a.lang, href: abs(a.path) }));
-const ogImage = abs(image ?? "/og/default.png");
+const ogImage = abs(image ?? (await defaultShareImage()));
 ---
 <!doctype html>
 <html lang={t.lang.htmlLang}>

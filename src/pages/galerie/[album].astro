@@ -7,6 +7,7 @@ import PhotoGrid from "../../components/PhotoGrid.astro";
 import ScoreBox from "../../components/ScoreBox.astro";
 import Icon from "../../components/Icon.astro";
 import { albums } from "../../lib/gallery";
+import { shareImage } from "../../lib/share";
 import { club, gameBySlug } from "../../lib/data";
 import { formatDateLong } from "../../lib/format";
 import { useI18n } from "../../i18n";
@@ -19,7 +20,7 @@ const game = album.game ? gameBySlug(album.game) : undefined;
 /** A one-photo album (a press clipping) shows the photo whole instead of a cropped thumbnail. */
 const single = album.images.length === 1 ? album.images[0] : undefined;
 ---
-<BaseLayout title={title} description={`${title} – ${t.common.photos(album.images.length)}.`}>
+<BaseLayout title={title} description={`${title} – ${t.common.photos(album.images.length)}.`} image={album.cover ? await shareImage(album.cover, single ? "top" : "attention") : undefined}>
   <PageHead title={title} eyebrow={`${formatDateLong(album.date)} · ${t.common.photos(album.images.length)}`} crumbs={[{ href: "/galerie/", label: G.title }, { label: title }]}>
     {game && <a class="dk-album-game" href={`/zapas/${game.slug}/`}><ScoreBox score={game.score} /> <span>{G.fromGame}</span></a>}
   </PageHead>

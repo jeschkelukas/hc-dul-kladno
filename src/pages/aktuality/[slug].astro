@@ -8,6 +8,8 @@ import ScoreBox from "../../components/ScoreBox.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import PhotoGrid from "../../components/PhotoGrid.astro";
 import { albumOfGame } from "../../lib/gallery";
+import { shareImage } from "../../lib/share";
+import clipping from "../../assets/gallery/2015-11-05-kladensky-denik/001.jpg";
 import Icon from "../../components/Icon.astro";
 import { allNews } from "../../lib/news";
 import { gameBySlug } from "../../lib/data";
@@ -20,11 +22,12 @@ const N = t.news;
 const { Content } = await render(entry);
 const game = entry.data.game ? gameBySlug(entry.data.game) : undefined;
 const album = game?.slug ? albumOfGame(game.slug) : undefined;
+const share = entry.data.clipping ? await shareImage(clipping, "top") : album?.cover ? await shareImage(album.cover, "attention") : undefined;
 const all = await allNews();
 const i = all.findIndex((n) => n.id === entry.id);
 const newer = all[i - 1], older = all[i + 1];
 ---
-<BaseLayout title={entry.data.title} description={entry.body?.slice(0, 160).replace(/\s+/g, " ")} type="article" translated={false}>
+<BaseLayout title={entry.data.title} description={entry.body?.slice(0, 160).replace(/\s+/g, " ")} image={share} type="article" translated={false}>
   <article class="dk-container dk-article">
     <nav aria-label={t.site.breadcrumb}><ol class="dk-crumbs">
       <li><a href="/">{t.nav.home}</a></li><li><a href="/aktuality/">{N.title}</a></li><li><a href={`/aktuality/${entry.data.topic}/`}>{N.topics[entry.data.topic]}</a></li>
