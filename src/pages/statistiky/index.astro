@@ -5,11 +5,13 @@ import PageHead from "../../components/PageHead.astro";
 import StatsLegend from "../../components/StatsLegend.astro";
 import PlayerFace from "../../components/PlayerFace.astro";
 import { seasons, seasonsWithStats, playerById } from "../../lib/data";
-import { allTimeScoring } from "../../lib/derive";
+import { allTimeScoring, allTimeGoalies, gaa } from "../../lib/derive";
+import { decimal } from "../../lib/format";
 import { useI18n } from "../../i18n";
 const { t } = useI18n();
 const S = t.stats, C = S.cols, T = S.colTitles;
 const rows = allTimeScoring(seasons);
+const goalies = allTimeGoalies(seasons);
 ---
 <BaseLayout title={S.title} description={S.allTimeLead}>
   <PageHead title={S.allTime} eyebrow={S.title} lead={S.allTimeLead} crumbs={[{ label: S.title }]} />
@@ -44,6 +46,41 @@ const rows = allTimeScoring(seasons);
       </table>
     </div>
     <p class="dk-note">{S.allTimeNote}</p>
+    {goalies.length > 0 && (
+      <section class="dk-section" aria-labelledby="gk-h">
+        <h2 class="dk-h2 dk-bar" id="gk-h">{S.allTimeGoalies}</h2>
+        <div class="dk-table-wrap">
+          <table class="dk-table" data-sortable>
+            <caption class="visually-hidden">{S.allTimeGoalies}</caption>
+            <thead><tr>
+              <th scope="col" class="dk-c">#</th><th scope="col" class="dk-l">{C.name}</th>
+              <th scope="col"><button type="button"><abbr title={T.seasons}>{C.seasons}</abbr></button></th>
+              <th scope="col" aria-sort="descending"><button type="button"><abbr title={T.min}>{C.min}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.ga}>{C.ga}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.gp}>{C.gp}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.w}>{C.w}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.d}>{C.d}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.l}>{C.l}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.gaa}>{C.gaa}</abbr></button></th>
+              <th scope="col"><button type="button"><abbr title={T.so}>{C.so}</abbr></button></th>
+            </tr></thead>
+            <tbody>
+              {goalies.map((r, i) => {
+                const avg = gaa(r.min, r.ga);
+                return (
+                  <tr class="dk-face-host">
+                    <td class="dk-c">{i + 1}.</td>
+                    <td class="dk-l"><span class="dk-who"><PlayerFace id={r.id} width={24} height={30} />{playerById(r.id) ? <a href={`/hrac/${r.id}/`}>{r.name}</a> : r.name}</span></td>
+                    <td>{r.seasons}</td><td>{r.min}</td><td>{r.ga}</td><td>{r.gp}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
+                    <td class="dk-strong">{avg != null ? decimal(avg) : "–"}</td><td>{r.so}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
     <div class="dk-section"><StatsLegend /></div>
   </div>
 </BaseLayout>

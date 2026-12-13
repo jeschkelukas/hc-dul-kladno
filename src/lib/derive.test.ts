@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game, Season } from "./types";
-import { allTimeScoring, careerTotals, counted, decadeOf, gaa, gameLog, hasMarkedLineups, oursAgainst, played, playerSeasons, record, seasonOf, skaterRecord } from "./derive";
+import { allTimeGoalies, allTimeScoring, careerTotals, counted, decadeOf, gaa, gameLog, hasMarkedLineups, oursAgainst, played, playerSeasons, record, seasonOf, skaterRecord } from "./derive";
 
 const game = (over: Partial<Game> = {}): Game => ({
   slug: "2013-12-21-x", seasonId: "2013-14", date: "2013-12-21", dateNote: null, time: null, venue: null, stage: null, round: null,
@@ -109,6 +109,10 @@ describe("playerSeasons / totals", () => {
     expect(careerTotals(playerSeasons(seasons, "a"))).toEqual({ seasons: 2, gp: 22, g: 11, a: 9, pts: 20, pim: 6 });
     expect(careerTotals(playerSeasons(seasons, "k"))).toEqual({ seasons: 1, gp: 5, g: 0, a: 1, pts: 1, pim: 2 });
     expect(allTimeScoring(seasons).map((r) => [r.id, r.pts, r.seasons])).toEqual([["a", 20, 2], ["b", 0, 1]]);
+  });
+  it("adds up the all-time goalies, most minutes first", () => {
+    const more = [...seasons, season("2016-17", { stats: stats([], [{ id: "k" }, { id: "j", min: 60, ga: 7, w: 0, l: 1, so: 0 } as { id: string }]) })];
+    expect(allTimeGoalies(more).map((r) => [r.id, r.seasons, r.gp, r.min, r.ga, r.w, r.l])).toEqual([["k", 2, 10, 600, 40, 4, 6], ["j", 1, 5, 60, 7, 0, 1]]);
   });
 });
 

@@ -134,6 +134,28 @@ export const allTimeScoring = (seasons: Season[]): (Totals & { id: string; name:
   return [...by.values()].sort((x, y) => y.pts - x.pts || y.g - x.g || x.gp - y.gp || x.name.localeCompare(y.name, "cs"));
 };
 
+export interface GoalieTotals { id: string; name: string; seasons: number; gp: number; min: number; ga: number; w: number; d: number; l: number; so: number }
+/** Goalies of every season with statistics added up, most minutes first. */
+export const allTimeGoalies = (seasons: Season[]): GoalieTotals[] => {
+  const by = new Map<string, GoalieTotals>();
+  for (const s of seasons) {
+    for (const r of s.stats?.goalies ?? []) {
+      if (!r.id) continue;
+      const t = by.get(r.id) ?? { id: r.id, name: r.name ?? r.id, seasons: 0, gp: 0, min: 0, ga: 0, w: 0, d: 0, l: 0, so: 0 };
+      t.seasons += 1;
+      t.gp += r.gp ?? 0;
+      t.min += r.min ?? 0;
+      t.ga += r.ga ?? 0;
+      t.w += r.w ?? 0;
+      t.d += r.d ?? 0;
+      t.l += r.l ?? 0;
+      t.so += r.so ?? 0;
+      by.set(r.id, t);
+    }
+  }
+  return [...by.values()].sort((x, y) => y.min - x.min || x.name.localeCompare(y.name, "cs"));
+};
+
 /** "2013-14" for a date: seasons run from August to July. */
 export const seasonOf = (date: string): string => {
   const y = Number(date.slice(0, 4));
