@@ -1,7 +1,11 @@
 ---
-// An article in a list: date, topic, title, a short excerpt and, for a report, the split score box.
+// An article in a list: date, topic, title, a short excerpt and, for a report, the split score box with
+// the result (V/R/P) and the cover photo of the game's album when there is one.
 import type { NewsEntry } from "../lib/news";
+import { Image } from "astro:assets";
 import ScoreBox from "./ScoreBox.astro";
+import ResultBadge from "./ResultBadge.astro";
+import { albumOfGame } from "../lib/gallery";
 import { excerpt } from "../lib/news";
 import { gameBySlug } from "../lib/data";
 import { formatDate } from "../lib/format";
@@ -11,11 +15,13 @@ const { entry, headingLevel = 3 } = Astro.props;
 const { t, locale } = useI18n();
 const game = entry.data.game ? gameBySlug(entry.data.game) : undefined;
 const H = `h${headingLevel}` as "h2" | "h3";
+const cover = game?.slug ? albumOfGame(game.slug)?.cover ?? null : null;
 ---
-<article class="dk-news" lang={locale === "en" ? "cs" : undefined}>
+<article class:list={["dk-news", { "dk-news--photo": cover }]} lang={locale === "en" ? "cs" : undefined}>
+  {cover && <Image src={cover} alt="" widths={[360, 560]} sizes="(min-width: 1000px) 360px, (min-width: 600px) 50vw, 100vw" class="dk-news__cover" />}
   <div class="dk-news__meta">
     <span class="dk-eyebrow" lang={locale === "en" ? "en" : undefined}>{formatDate(entry.data.date)} · {t.news.topics[entry.data.topic]}</span>
-    {game && <ScoreBox score={game.score} annulled={game.annulled} size="s" />}
+    {game && <span class="dk-news__score"><ScoreBox score={game.score} annulled={game.annulled} size="s" /><ResultBadge result={game.result} annulled={game.annulled} /></span>}
   </div>
   <H class="dk-news__title"><a href={`/aktuality/${entry.id}/`}>{entry.data.title}</a></H>
   <p class="dk-news__text">{excerpt(entry.body)}</p>
@@ -23,6 +29,9 @@ const H = `h${headingLevel}` as "h2" | "h3";
 <style>
   .dk-news { position: relative; display: flex; flex-direction: column; gap: var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); height: 100%; }
   .dk-news:hover { border-color: var(--ink); }
+  .dk-news--photo { padding-top: 0; overflow: hidden; }
+  .dk-news__cover { display: block; width: calc(100% + 2 * var(--space-4)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 calc(-1 * var(--space-4)) var(--space-2); }
+  .dk-news__score { display: inline-flex; align-items: center; gap: var(--space-2); flex: none; }
   .dk-news__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
   .dk-news__title { font-size: 18px; line-height: 1.25; }
   .dk-news__title a { color: var(--ink); text-decoration: none; }
