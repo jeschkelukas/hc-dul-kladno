@@ -1,5 +1,5 @@
 {
-  "_comment": "Club logos for the career-outside-the-club rows on player profiles. Keys are team strings exactly as in data/players/careers.json; file is relative to src/assets/clubs/; source is the page the logo came from (mostly taken over from the HC Lány website's data/players/club-logos.json; Rokycany and Braves from their EliteProspects team pages). A team without an entry shows its name only.",
+  "_comment": "Club logos for the career-outside-the-club rows on player profiles. Keys are team strings exactly as in data/players/careers.json; file is relative to src/assets/clubs/; source is the page the logo came from (mostly taken over from the HC Lány website's data/players/club-logos.json; Rokycany and Braves from their EliteProspects team pages, the Braves one cut down to the head mark on a transparent background; the Brisbane Rampage mark cropped from the logo in Ice Hockey News Australia's renaming article). A team without an entry shows its name only.",
   "logos": {
     "AB Neratovice": {
       "file": "ab-neratovice.png",
@@ -12,6 +12,10 @@
     "Biturbostav": {
       "file": "biturbostav.jpg",
       "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=DDF37790-6965-11F1-901E-A1A35E19FF53"
+    },
+    "Brisbane Rampage": {
+      "file": "brisbane-rampage.png",
+      "source": "https://icehockeynewsaustralia.com/2021/07/31/aihl-brisbane-becomes-the-brisbane-rampage/"
     },
     "Braves Ice Hockey Club": {
       "file": "braves-ice-hockey-club.png",
