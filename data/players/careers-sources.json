@@ -60,6 +60,20 @@
         "phmPlayerIds": [
           "93A56E30-D06F-47FE-8FFE-F79E36A9F814"
         ]
+      },
+      {
+        "slug": "jan-koubek",
+        "name": "Jan Koubek",
+        "phmPlayerIds": [
+          "9EC2E550-986F-11F0-B3EC-79EFBD20A358"
+        ]
+      },
+      {
+        "slug": "petr-ogurcak",
+        "name": "Petr Ogurčák",
+        "phmPlayerIds": [
+          "900B6C6D-F3BC-4587-9694-2957B5681B1E"
+        ]
       }
     ]
   },

@@ -1159,6 +1159,17 @@
     "active": false,
     "rows": [
       {
+        "season": "2021/22",
+        "team": "HC Prague Mimons",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 2,
+        "g": 0,
+        "a": 4,
+        "pts": 4,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+      },
+      {
         "season": "2004/05",
         "team": "UHK Lev Slaný",
         "league": "2. liga – Západ",
@@ -1167,7 +1178,11 @@
         "a": 1,
         "pts": 1,
         "pim": 4,
-        "source": "https://www.hokej.cz/hrac/petr-ogurcak/10085/career"
+        "source": "https://www.hokej.cz/hrac/petr-ogurcak/10085/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/petr-ogurcak/10085/career",
+          "https://www.eliteprospects.com/player/161727/petr-ogurcak"
+        ]
       }
     ]
   },
@@ -1215,7 +1230,11 @@
         "a": 0,
         "pts": 0,
         "pim": 0,
-        "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+        "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/ivan-hauf/8472/career",
+          "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        ]
       }
     ]
   },
@@ -1329,7 +1348,11 @@
         "a": 1,
         "pts": 1,
         "pim": 4,
-        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-brat/617/career",
+          "https://www.eliteprospects.com/player/232730/michal-brat"
+        ]
       },
       {
         "season": "2001/02",
@@ -1340,7 +1363,11 @@
         "a": 1,
         "pts": 1,
         "pim": 14,
-        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-brat/617/career",
+          "https://www.eliteprospects.com/player/232730/michal-brat"
+        ]
       },
       {
         "season": "2000/01",
@@ -1351,7 +1378,11 @@
         "a": 4,
         "pts": 6,
         "pim": 20,
-        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-brat/617/career",
+          "https://www.eliteprospects.com/player/232730/michal-brat"
+        ]
       },
       {
         "season": "1999/00",
@@ -1362,7 +1393,11 @@
         "a": 4,
         "pts": 5,
         "pim": 56,
-        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-brat/617/career",
+          "https://www.eliteprospects.com/player/232730/michal-brat"
+        ]
       },
       {
         "season": "1999/00",
@@ -1373,7 +1408,11 @@
         "a": 3,
         "pts": 3,
         "pim": 10,
-        "source": "https://www.hokej.cz/hrac/michal-brat/617/career"
+        "source": "https://www.hokej.cz/hrac/michal-brat/617/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-brat/617/career",
+          "https://www.eliteprospects.com/player/232730/michal-brat"
+        ]
       }
     ]
   },
@@ -1433,23 +1472,26 @@
     "active": false,
     "rows": [
       {
-        "season": "2009/10",
-        "team": "PZ Kladno – mladší dorost",
-        "league": "Extraliga mladšího dorostu",
-        "gp": 1,
+        "season": "2013/14",
+        "team": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu (EP: Czechia U18)",
+        "gp": 0,
         "g": null,
         "a": null,
         "pts": null,
-        "pim": 0,
-        "goalie": {
-          "gaa": 8.57,
-          "svp": 87.5
-        },
-        "source": "https://www.hokej.cz/hrac/michal-schroder/14942/career",
-        "sources": [
-          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
-          "https://www.eliteprospects.com/player/228614/michal-schroder"
-        ]
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/228614/michal-schroder"
+      },
+      {
+        "season": "2012/13",
+        "team": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů (EP: Czechia U20)",
+        "gp": 0,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/228614/michal-schroder"
       },
       {
         "season": "2010/11",
@@ -1468,6 +1510,316 @@
         "sources": [
           "https://www.hokej.cz/hrac/michal-schroder/14942/career",
           "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "team": "PZ Kladno – mladší dorost",
+        "league": "Extraliga mladšího dorostu",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "goalie": {
+          "gaa": 8.57,
+          "svp": 87.5
+        },
+        "source": "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      }
+    ]
+  },
+  "jakub-schroder": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2007/08",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/333542/jakub-schroder"
+      },
+      {
+        "season": "2006/07",
+        "team": "HK Kralupy nad Vltavou – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/333542/jakub-schroder"
+      }
+    ]
+  },
+  "michal-voracek": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2017/18",
+        "team": "PZ Kladno – junioři",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2014/15",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2013/14",
+        "team": "HC Řisuty",
+        "league": "2. liga (EP: Czechia3)",
+        "gp": 29,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 12,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2013/14",
+        "team": "HC Řisuty",
+        "league": "2. liga – play-off (EP: Czechia3)",
+        "gp": 4,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 4,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2013/14",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2012/13",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2012/13",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – kvalifikace (EP: Czechia U20 Q)",
+        "gp": 6,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 8,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2011/12",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": 31,
+        "g": 2,
+        "a": 6,
+        "pts": 8,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      },
+      {
+        "season": "2010/11",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211522/michal-voracek"
+      }
+    ]
+  },
+  "filip-kadlec": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2014/15",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      },
+      {
+        "season": "2013/14",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      },
+      {
+        "season": "2012/13",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      },
+      {
+        "season": "2012/13",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – kvalifikace (EP: Czechia U20 Q)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      },
+      {
+        "season": "2011/12",
+        "team": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": 33,
+        "g": 6,
+        "a": 18,
+        "pts": 24,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      },
+      {
+        "season": "2010/11",
+        "team": "PZ Kladno – dorost",
+        "league": "dorost – 2. liga (EP: Czechia U18 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "source": "https://www.eliteprospects.com/player/211525/filip-kadlec"
+      }
+    ]
+  },
+  "jakub-terc": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2021/22",
+        "team": "Brisbane Rampage",
+        "league": "PHL, Austrálie (EP)",
+        "gp": 9,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 29,
+        "source": "https://www.eliteprospects.com/player/333540/jakub-terc"
+      },
+      {
+        "season": "2021/22",
+        "team": "Brisbane Rampage",
+        "league": "PHL – play-off, Austrálie (EP)",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.eliteprospects.com/player/333540/jakub-terc"
+      },
+      {
+        "season": "2018/19",
+        "team": "Braves Ice Hockey Club",
+        "league": "IHV Premier, Austrálie (EP)",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 14,
+        "source": "https://www.eliteprospects.com/player/333540/jakub-terc"
+      }
+    ]
+  },
+  "jan-koubek": {
+    "hclanyUrl": null,
+    "active": false,
+    "rows": [
+      {
+        "season": "2025/26",
+        "team": "HC Prague Phantoms",
+        "league": "PHM Cup – Hobby divize",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=D411E5B0-066D-11F0-B72E-0B0A1745243B&phaseId=B749B5D0-4230-11F0-AC6B-B1F8CB1DBB0B"
+      },
+      {
+        "season": "2000/01",
+        "team": "HC Primalex ASK Rokycany",
+        "league": "2. liga – Západ",
+        "gp": 7,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "source": "https://www.hokej.cz/hrac/jan-koubek/3621/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/jan-koubek/3621/career",
+          "https://www.eliteprospects.com/player/236036/jan-koubek"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "team": "HC Rokycany",
+        "league": "2. liga (EP: Czechia3)",
+        "gp": 26,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 16,
+        "source": "https://www.hokej.cz/hrac/jan-koubek/3621/career",
+        "sources": [
+          "https://www.hokej.cz/hrac/jan-koubek/3621/career",
+          "https://www.eliteprospects.com/player/236036/jan-koubek"
         ]
       }
     ]
