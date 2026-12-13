@@ -1,0 +1,345 @@
+{
+  "id": "2021-22",
+  "label": "2021/22",
+  "competition": {
+    "cs": "AMHL Slaný (amatérská liga)",
+    "en": "AMHL Slaný (amateur league)"
+  },
+  "placement": {
+    "rank": 3,
+    "of": 4,
+    "cs": "3. místo ze 4 (nedohráno)",
+    "en": "3rd of 4 (not completed)"
+  },
+  "keyFact": {
+    "cs": "Krátký návrat: pět zápasů v amatérské lize ve Slaném, tři výhry včetně 7:3 nad Lány; soutěž se nedohrála.",
+    "en": "A short comeback: five games in the amateur league in Slaný, three wins including 7:3 against Lány; the league was not completed."
+  },
+  "level": "results",
+  "gamesNote": null,
+  "games": [
+    {
+      "slug": "2021-10-24-hc-lany",
+      "seasonId": "2021-22",
+      "date": "2021-10-24",
+      "dateNote": null,
+      "time": "16:30",
+      "venue": "Slaný",
+      "stage": {
+        "cs": "AMHL Slaný",
+        "en": "AMHL Slaný"
+      },
+      "round": null,
+      "home": "HC Lány",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Lány",
+      "score": [
+        3,
+        7
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [
+        {
+          "label": "AMHL Slaný: HC Lány – HC Důl Kladno 3:7",
+          "url": "https://amhl.estranky.cz/clanky/zapasy/hc-lany---hc-dul-kladno--3-7--24.10.2021-.html"
+        },
+        {
+          "label": "HC Lány – fotoalbum (rajce.net)",
+          "url": "https://www.rajce.idnes.cz/hclany/album/2021-10-24-hc-lany-hc-dul-kladno"
+        }
+      ],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "AMHL Slaný (amhl.estranky.cz)",
+          "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+          "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+        }
+      ]
+    },
+    {
+      "slug": "2021-11-14-hc-ski-cnes",
+      "seasonId": "2021-22",
+      "date": "2021-11-14",
+      "dateNote": null,
+      "time": "16:00",
+      "venue": "Slaný",
+      "stage": {
+        "cs": "AMHL Slaný",
+        "en": "AMHL Slaný"
+      },
+      "round": null,
+      "home": "HC Důl Kladno",
+      "away": "HC SKI Čnes",
+      "ours": "home",
+      "opponent": "HC SKI Čnes",
+      "score": [
+        6,
+        3
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "AMHL Slaný (amhl.estranky.cz)",
+          "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+          "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+        }
+      ]
+    },
+    {
+      "slug": "2021-11-20-hc-eternal",
+      "seasonId": "2021-22",
+      "date": "2021-11-20",
+      "dateNote": null,
+      "time": "13:00",
+      "venue": "Slaný",
+      "stage": {
+        "cs": "AMHL Slaný",
+        "en": "AMHL Slaný"
+      },
+      "round": null,
+      "home": "HC Eternal",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC Eternal",
+      "score": [
+        8,
+        9
+      ],
+      "result": "w",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "AMHL Slaný (amhl.estranky.cz)",
+          "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+          "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+        }
+      ]
+    },
+    {
+      "slug": "2022-01-08-hc-eternal",
+      "seasonId": "2021-22",
+      "date": "2022-01-08",
+      "dateNote": null,
+      "time": "19:00",
+      "venue": "Slaný",
+      "stage": {
+        "cs": "AMHL Slaný",
+        "en": "AMHL Slaný"
+      },
+      "round": null,
+      "home": "HC Důl Kladno",
+      "away": "HC Eternal",
+      "ours": "home",
+      "opponent": "HC Eternal",
+      "score": [
+        6,
+        14
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "AMHL Slaný (amhl.estranky.cz)",
+          "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+          "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+        }
+      ]
+    },
+    {
+      "slug": "2022-02-06-hc-ski-cnes",
+      "seasonId": "2021-22",
+      "date": "2022-02-06",
+      "dateNote": null,
+      "time": "12:45",
+      "venue": "Slaný",
+      "stage": {
+        "cs": "AMHL Slaný",
+        "en": "AMHL Slaný"
+      },
+      "round": null,
+      "home": "HC SKI Čnes",
+      "away": "HC Důl Kladno",
+      "ours": "away",
+      "opponent": "HC SKI Čnes",
+      "score": [
+        6,
+        4
+      ],
+      "result": "l",
+      "annulled": false,
+      "scoreNote": null,
+      "onIce": null,
+      "shootout": null,
+      "periods": null,
+      "penaltiesCount": null,
+      "scorers": null,
+      "goals": null,
+      "lineup": null,
+      "goalies": null,
+      "penalties": null,
+      "pim": null,
+      "report": null,
+      "stars": null,
+      "links": [],
+      "sheet": null,
+      "notes": [],
+      "sources": [
+        {
+          "label": "AMHL Slaný (amhl.estranky.cz)",
+          "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+          "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": {
+        "cs": "Tabulka (soutěž nedohrána)",
+        "en": "Table (league not completed)"
+      },
+      "final": false,
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "ours": false,
+          "gp": 7,
+          "w": 5,
+          "d": 0,
+          "l": 2,
+          "gf": 49,
+          "ga": 41,
+          "pts": 10
+        },
+        {
+          "rank": 2,
+          "team": "HC Eternal",
+          "ours": false,
+          "gp": 6,
+          "w": 4,
+          "d": 0,
+          "l": 2,
+          "gf": 67,
+          "ga": 37,
+          "pts": 8
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "ours": true,
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 32,
+          "ga": 34,
+          "pts": 6
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "ours": false,
+          "gp": 6,
+          "w": 0,
+          "d": 0,
+          "l": 6,
+          "gf": 22,
+          "ga": 58,
+          "pts": 0
+        }
+      ],
+      "raw": null,
+      "source": {
+        "label": "AMHL Slaný (amhl.estranky.cz)",
+        "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+        "url": "https://amhl.estranky.cz/clanky/tabulka-2021-2022.html"
+      },
+      "note": {
+        "cs": "Soutěž se nedohrála (poslední odehraný zápas 26. 2. 2022). Pořadí, skóre a body podle tabulky AMHL; počty zápasů, výher a proher podle rozpisu, se kterým skóre i body souhlasí. Zápas HC Důl Kladno – HC Eternal plánovaný na 12. 3. 2022 výsledek nemá.",
+        "en": "The league was not completed (last game played on 26 Feb 2022). Ranks, goals and points from the AMHL table; games, wins and losses from the schedule, which agrees with the goals and points. The HC Důl Kladno – HC Eternal game scheduled for 12 Mar 2022 has no result."
+      }
+    }
+  ],
+  "phases": [],
+  "stats": null,
+  "roster": null,
+  "sources": [
+    {
+      "label": "AMHL Slaný (amhl.estranky.cz)",
+      "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+      "url": "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+    },
+    {
+      "label": "AMHL Slaný (amhl.estranky.cz)",
+      "labelEn": "AMHL Slaný (amhl.estranky.cz)",
+      "url": "https://amhl.estranky.cz/clanky/tabulka-2021-2022.html"
+    }
+  ]
+}

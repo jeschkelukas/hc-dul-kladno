@@ -1,5 +1,27 @@
 [
   {
+    "id": "2021-22",
+    "label": "2021/22",
+    "competition": {
+      "cs": "AMHL Slaný (amatérská liga)",
+      "en": "AMHL Slaný (amateur league)"
+    },
+    "placement": {
+      "rank": 3,
+      "of": 4,
+      "cs": "3. místo ze 4 (nedohráno)",
+      "en": "3rd of 4 (not completed)"
+    },
+    "keyFact": {
+      "cs": "Krátký návrat: pět zápasů v amatérské lize ve Slaném, tři výhry včetně 7:3 nad Lány; soutěž se nedohrála.",
+      "en": "A short comeback: five games in the amateur league in Slaný, three wins including 7:3 against Lány; the league was not completed."
+    },
+    "level": "results",
+    "games": 5,
+    "hasTable": true,
+    "hasStats": false
+  },
+  {
     "id": "2015-16",
     "label": "2015/16",
     "competition": {

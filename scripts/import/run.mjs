@@ -429,6 +429,16 @@ for (const h of overlap.headToHeadWithHcLany) {
   lanyGames.set(sid, list);
 }
 
+// 2021/22: the same club played a short season in the AMHL Slaný amateur league (confirmed by a club
+// member, 2026-12-13); the league was not completed. Results from the AMHL schedule.
+const AMHL_MATCH = "https://amhl.estranky.cz/clanky/zapasy/hc-lany---hc-dul-kladno--3-7--24.10.2021-.html";
+const s2122 = ext("2021/22").results.filter((r) => r.score).map((r) => baseGame({
+  seasonId: "2021-22", date: r.date, time: r.time, venue: "Slaný", stage: { cs: "AMHL Slaný", en: "AMHL Slaný" }, round: null,
+  home: r.home, away: r.away, score: pair(r.score),
+  links: r.date === "2021-10-24" ? [{ label: "AMHL Slaný: HC Lány – HC Důl Kladno 3:7", url: AMHL_MATCH }, { label: "HC Lány – fotoalbum (rajce.net)", url: "https://www.rajce.idnes.cz/hclany/album/2021-10-24-hc-lany-hc-dul-kladno" }] : [],
+  sources: [sourceOf(r.source)],
+}));
+
 // ================================================================== reports -> games and news
 const newsItems = [];
 const attachReports = (games) => {
@@ -573,6 +583,7 @@ const SEASONS = [
   ["2013-14", "Meziokresní přebor mužů, skupina A", "Inter-district championship, group A", P(6, 13, "6. místo ze 13", "6th of 13"), "Třetí ve skupině A, čtvrtfinále play-off s Obecnicí, celkově šestí.", "Third in group A, play-off quarter-final against Obecnice, sixth overall.", [SRC.about, SRC.db, SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=8240")]],
   ["2014-15", "Meziokresní přebor mužů", "Inter-district championship", P(6, 10, "6. místo z 10", "6th of 10"), "Poslední celá sezóna: 7 výher, 11 proher, skóre 83:81.", "The last full season: 7 wins, 11 losses, goals 83:81.", [SRC.oldWeb("https://web.archive.org/web/20150814202417/http://hcdulkladno.cz/table/"), SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=9429")]],
   ["2015-16", "Meziokresní přebor mužů", "Inter-district championship", P(null, 10, "odstoupil po 2 kolech", "withdrew after 2 rounds"), "Po dvou kolech odstoupení ze soutěže, výsledky anulovány.", "Withdrew after two rounds; the results were annulled.", [SRC.vysledky("https://vysledky.com/soutez2.php?id_soutez=10639"), SRC.denik2015, SRC.wiki]],
+  ["2021-22", "AMHL Slaný (amatérská liga)", "AMHL Slaný (amateur league)", P(3, 4, "3. místo ze 4 (nedohráno)", "3rd of 4 (not completed)"), "Krátký návrat: pět zápasů v amatérské lize ve Slaném, tři výhry včetně 7:3 nad Lány; soutěž se nedohrála.", "A short comeback: five games in the amateur league in Slaný, three wins including 7:3 against Lány; the league was not completed.", [sourceOf("https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"), sourceOf("https://amhl.estranky.cz/clanky/tabulka-2021-2022.html")]],
 ];
 
 // ================================================================== tables
@@ -631,6 +642,19 @@ for (const label of ["2012/13", "2013/14"]) {
 // 2015/16: the final table lists Důl last with no games (results annulled).
 seasonTables["2015-16"] = seasonTables["2015-16"].map((t) => ({ ...t, note: { cs: "Konečná tabulka soutěže; HC Důl Kladno je v ní poslední bez zápasů, protože jeho dva výsledky byly po odstoupení anulovány.", en: "Final table of the league; HC Důl Kladno is last with no games because its two results were annulled after the withdrawal." } }));
 
+// 2021/22: the AMHL table has inconsistent win/loss columns; games, wins and losses come from the
+// schedule, which agrees with its goals and points (the HC Lány project made the same correction).
+{
+  const t = overlap.leagueTables.find((x) => x.seasonId === "2021-22");
+  const rows = (t?.rows ?? []).map(row);
+  seasonTables["2021-22"] = rows.length ? [{
+    title: { cs: "Tabulka (soutěž nedohrána)", en: "Table (league not completed)" }, final: false, rows, raw: null,
+    source: sourceOf("https://amhl.estranky.cz/clanky/tabulka-2021-2022.html"),
+    note: { cs: "Soutěž se nedohrála (poslední odehraný zápas 26. 2. 2022). Pořadí, skóre a body podle tabulky AMHL; počty zápasů, výher a proher podle rozpisu, se kterým skóre i body souhlasí. Zápas HC Důl Kladno – HC Eternal plánovaný na 12. 3. 2022 výsledek nemá.", en: "The league was not completed (last game played on 26 Feb 2022). Ranks, goals and points from the AMHL table; games, wins and losses from the schedule, which agrees with the goals and points. The HC Důl Kladno – HC Eternal game scheduled for 12 Mar 2022 has no result." },
+  }] : [];
+  if (!rows.length) warn("2021/22: AMHL table not found in lany-overlap.json");
+}
+
 // Play-out / play-off brackets told in words.
 const PHASES = {
   "2012-13": [
@@ -645,7 +669,7 @@ const PHASES = {
 
 // ================================================================== write seasons
 rmSync(OUT("data/seasons"), { recursive: true, force: true });
-const gamesBySeason = { "2011-12": s1112, "2012-13": s1213, "2013-14": s1314, "2014-15": s1415, "2015-16": s1516, ...Object.fromEntries(lanyGames) };
+const gamesBySeason = { "2011-12": s1112, "2012-13": s1213, "2013-14": s1314, "2014-15": s1415, "2015-16": s1516, "2021-22": s2122, ...Object.fromEntries(lanyGames) };
 for (const games of Object.values(gamesBySeason)) { attachReports(games); allGames.push(...games); }
 
 // The opposing player the 21 Dec 2013 report accuses (#15 of HC 1988 Kladno) stays unnamed in the game

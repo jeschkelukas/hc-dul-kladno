@@ -40,6 +40,8 @@ const TEAMS = [
   ["HC 1988 Kladno", ["Kladno 88", "KLADNO 88", "KLADNO 88 (HC 1988 Kladno)", "HC 1988 Kladno", "HC Kladno 1988"]],
   ["SK Viktorie 1935 Nové Strašecí", ["Nové Strašecí", "V. Nové Strašecí", "N. Strašecí", "SK Viktorie 1935 N. Strašecí", "SK Viktorie 1935 Nové Strašecí"]],
   ["HK Příbram 99", ["Příbram 99", "HK Příbram 99", "Příbram"]],
+  ["HC SKI Čnes", ["SKI Čnes", "HC SKI Čnes"]],
+  ["HC Eternal", ["Eternal", "HC Eternal"]],
   ["HC Spartak Žebrák", ["Žebrák", "Spartak TOS Žebrák", "Sp.TOS Žebrák", "HC Spartak Žebrák", "TJ Spartak Žebrák"]],
 ];
 const TEAM_MAP = new Map(TEAMS.flatMap(([name, variants]) => variants.map((v) => [norm(v), name])));
@@ -70,6 +72,7 @@ export const sourceOf = (s) => {
   if (/web\.archive\.org\/.*hcdulkladno/.test(s)) return SRC.oldWeb(s);
   if (/wikipedia/.test(s)) return SRC.wiki;
   if (/hokejzebrak/.test(s)) return SRC.zebrak;
+  if (/amhl\.estranky\.cz/.test(s)) return { label: "AMHL Slaný (amhl.estranky.cz)", labelEn: "AMHL Slaný (amhl.estranky.cz)", url: s };
   if (/^https?:/.test(s)) return { label: new URL(s).hostname.replace(/^www\./, ""), labelEn: new URL(s).hostname.replace(/^www\./, ""), url: s };
   return null;
 };
