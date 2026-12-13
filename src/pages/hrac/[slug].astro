@@ -46,7 +46,7 @@ const description = `${name}${p.nickname ? ` „${p.nickname}“` : ""} – ${p.
   <section class="dk-phead">
     <div class="dk-container dk-phead__inner">
       <div class="dk-phead__photo">
-        <PlayerFace id={p.slug} number={latestNumber} width={200} height={250} color eager alt={p.photo ? undefined : P.numberAlt(latestNumber)} />
+        <PlayerFace id={p.slug} width={200} height={250} color eager alt={p.photo ? undefined : P.numberAlt(latestNumber)} />
       </div>
       <div class="dk-phead__text">
         <nav aria-label={t.site.breadcrumb}><ol class="dk-crumbs dk-crumbs--band">

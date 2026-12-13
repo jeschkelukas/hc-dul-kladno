@@ -10,7 +10,7 @@ const { t } = useI18n();
 const p = playerById(id)!;
 ---
 <article class="dk-pcard dk-face-host">
-  <PlayerFace id={id} number={number} width={84} height={104} />
+  <PlayerFace id={id} width={84} height={104} />
   <div class="dk-pcard__body">
     {number != null && <span class="dk-pcard__num">#{number}</span>}
     <h3 class="dk-pcard__name"><a href={`/hrac/${id}/`}>{p.first} <strong>{p.last}</strong></a></h3>

@@ -1,12 +1,12 @@
 ---
 // A player's portrait (grayscale in lists, colour with `color` – the profile header) or, without a
-// photo, his jersey number on a coal tile.
+// photo, a yellow silhouette on a coal tile.
 import { Image } from "astro:assets";
 import { assetOrNull } from "../lib/images";
 import { playerById } from "../lib/data";
 import { useI18n } from "../i18n";
-interface Props { id: string; number?: number | null; width?: number; height?: number; color?: boolean; alt?: string; eager?: boolean; class?: string }
-const { id, number = null, width = 56, height = Math.round(width * 1.3), color = false, alt, eager = false, class: cls } = Astro.props;
+interface Props { id: string; width?: number; height?: number; color?: boolean; alt?: string; eager?: boolean; class?: string }
+const { id, width = 56, height = Math.round(width * 1.3), color = false, alt, eager = false, class: cls } = Astro.props;
 const { t } = useI18n();
 const p = playerById(id);
 const photo = assetOrNull(p?.photo);
@@ -17,8 +17,9 @@ const name = p ? `${p.first} ${p.last}` : id;
       <Image src={photo} alt={alt ?? (color ? t.player.photoAlt(name) : "")} width={Math.min(photo.width, width * 2)} loading={eager ? "eager" : "lazy"} />
     </span>
   : <span class:list={["dk-numtile", cls]} style={`width:${width}px;height:${height}px;font-size:${Math.round(width * 0.46)}px`} aria-hidden={alt ? undefined : "true"} role={alt ? "img" : undefined} aria-label={alt}>
-      <span>{number ?? "?"}</span>
+      <svg class="dk-numtile__person" viewBox="0 0 40 52" aria-hidden="true"><circle cx="20" cy="15" r="9" /><path d="M3 52c0-12 7.6-20 17-20s17 8 17 20z" /></svg>
     </span>}
 <style>
   .dk-face--color :global(img) { filter: none; }
+  .dk-numtile__person { width: 62%; height: auto; margin-top: 18%; fill: var(--mine-yellow); }
 </style>

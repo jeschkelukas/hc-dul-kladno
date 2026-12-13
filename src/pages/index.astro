@@ -91,7 +91,7 @@ const numberOf = (id: string) => lastSeason.roster?.find((r) => r.id === id)?.nu
           <ol class="dk-scorers">
             {scorers.map((s) => (
               <li class="dk-face-host">
-                <PlayerFace id={s.id} number={numberOf(s.id)} width={56} height={56} />
+                <PlayerFace id={s.id} width={56} height={56} />
                 <span class="dk-scorers__num" aria-hidden="true">{numberOf(s.id) ?? ""}</span>
                 <span class="dk-scorers__name"><a href={`/hrac/${s.id}/`}>{s.name}</a><small>{t.common.games(s.gp)} · {s.g} G · {s.a} A</small></span>
                 <span class="dk-scorers__pts">{s.pts}<small> {t.stats.cols.pts}</small></span>
