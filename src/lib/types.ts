@@ -161,4 +161,4 @@ export interface CareerRow {
 }
 export interface Career { hclanyUrl: string | null; active: boolean; rows: CareerRow[] }
 
-export interface Album { slug: string; title: string; titleEn: string; date: string; game: string | null; note: string | null; source: string; photos: { file: string; caption?: string }[] }
+export interface Album { slug: string; title: string; titleEn: string; date: string; game: string | null; note: string | null; source: string; photos: { file: string; caption?: string }[]; /** A related page outside the site (the press clipping: the club's farewell post). */ link?: { url: string; label: string; labelEn: string } }

@@ -5,8 +5,9 @@ import PageHead from "../../components/PageHead.astro";
 import { Image } from "astro:assets";
 import PhotoGrid from "../../components/PhotoGrid.astro";
 import ScoreBox from "../../components/ScoreBox.astro";
+import Icon from "../../components/Icon.astro";
 import { albums } from "../../lib/gallery";
-import { gameBySlug } from "../../lib/data";
+import { club, gameBySlug } from "../../lib/data";
 import { formatDateLong } from "../../lib/format";
 import { useI18n } from "../../i18n";
 export const getStaticPaths = () => albums.map((album) => ({ params: { album: album.slug }, props: { album } }));
@@ -30,11 +31,22 @@ const single = album.images.length === 1 ? album.images[0] : undefined;
         {single.caption && <figcaption>{single.caption}</figcaption>}
       </figure>
     ) : <PhotoGrid images={album.images} title={title} />}
+    {album.link && (
+      <figure class="dk-album-post">
+        {album.link.url === club.end.postUrl && <blockquote lang="cs"><p>{club.end.post}</p></blockquote>}
+        {album.link.url === club.end.postUrl && locale === "en" && <p class="dk-muted">“{club.end.postEn}”</p>}
+        <figcaption><a href={album.link.url} rel="noopener">{locale === "en" ? album.link.labelEn : album.link.label} <Icon name="external" size={14} /></a></figcaption>
+      </figure>
+    )}
     <p class="dk-source">{t.common.source}: {album.source === "archiv klubu" ? G.sourceArchive : album.source.startsWith("starý web") ? G.sourceOldWeb : album.source}</p>
     <p><a class="dk-more" href="/galerie/">← {t.album.back}</a></p>
   </div>
 </BaseLayout>
 <style>
+  .dk-album-post { margin: var(--space-5) 0; max-width: 640px; }
+  .dk-album-post blockquote { margin: 0 0 var(--space-2); padding: var(--space-4) var(--space-5); background: var(--coal); color: #F4F2EC; border-left: 8px solid var(--mine-yellow); border-radius: var(--radius-lg); font-size: 18px; line-height: 28px; }
+  .dk-album-post blockquote p { margin: 0; }
+  .dk-album-post figcaption { font-size: 15px; }
   .dk-album-single { margin: 0 0 var(--space-4); max-width: 640px; }
   .dk-album-single img { display: block; width: 100%; height: auto; background: #fff; border-radius: var(--radius-md, 8px); box-shadow: var(--shadow-pop); }
   .dk-album-single figcaption { margin-top: var(--space-2); font-size: 15px; color: var(--ink-muted); }
