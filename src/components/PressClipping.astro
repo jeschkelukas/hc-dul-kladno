@@ -1,0 +1,26 @@
+---
+// The Kladenský deník clipping about the club's withdrawal (November 2015), as attached to the club's
+// farewell post on Facebook. Click opens the full-size scan.
+import { Image, getImage } from "astro:assets";
+import clipping from "../assets/press/kladensky-denik-2015-11-05.jpg";
+import { club } from "../lib/data";
+import { useI18n } from "../i18n";
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const { t } = useI18n();
+const P = t.press;
+const full = await getImage({ src: clipping, format: "jpg", width: clipping.width });
+---
+<figure class:list={["dk-clip", { "dk-clip--compact": compact }]}>
+  <a href={full.src} class="dk-clip__link">
+    <Image src={clipping} alt={P.clippingAlt} widths={[360, 599]} sizes={compact ? "(min-width: 720px) 360px, 100vw" : "(min-width: 720px) 599px, 100vw"} class="dk-clip__img" />
+  </a>
+  <figcaption>{P.clippingCaption} <a href={club.end.postUrl} rel="noopener">{P.clippingPost}</a></figcaption>
+</figure>
+<style>
+  .dk-clip { margin: var(--space-5) 0; max-width: 599px; }
+  .dk-clip--compact { max-width: 360px; }
+  .dk-clip__link { display: block; border-radius: var(--radius-md, 8px); overflow: hidden; box-shadow: var(--shadow-pop); background: #fff; }
+  .dk-clip__img { display: block; width: 100%; height: auto; transform: rotate(-0.6deg) scale(1.01); }
+  .dk-clip figcaption { margin-top: var(--space-2); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>

@@ -6,6 +6,7 @@ import PageHead from "../../components/PageHead.astro";
 import GameList from "../../components/GameList.astro";
 import NoteList from "../../components/NoteList.astro";
 import SourceList from "../../components/SourceList.astro";
+import PressClipping from "../../components/PressClipping.astro";
 import { seasons, seasonIndex, L } from "../../lib/data";
 import { record } from "../../lib/derive";
 import { useI18n } from "../../i18n";
@@ -41,6 +42,7 @@ const links = [
         <GameList games={season.games} compact />
       </section>
     )}
+    {/* The club withdrew in this season; the newspaper reported it. */ season.id === "2015-16" && <section class="dk-section" aria-labelledby="press-h"><h2 class="dk-h2 dk-bar" id="press-h">{t.press.title}</h2><PressClipping /></section>}
     <SourceList sources={season.sources} />
     <nav class="dk-season-pager" aria-label={S.title}>
       {older ? <a href={`/sezony/${older.id}/`} rel="prev">← {older.label}</a> : <span></span>}

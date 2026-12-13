@@ -2,6 +2,7 @@
 title: "Tým HC Důl Kladno končí"
 date: "2016-08-11"
 topic: klub
+clipping: true
 source: "Facebook HC DŮL KLADNO; Kladenský deník"
 ---
 

@@ -228,9 +228,16 @@ export const en: Dict = {
     rss: "RSS feed",
     author: (a: string) => `By ${a}`,
     unknownAuthor: "author not named",
+    toGallery: "the whole album in the gallery",
     czechOnly: "The reports are in Czech only.",
     older: "Older",
     newer: "Newer",
+  },
+  press: {
+    title: "In the press",
+    clippingAlt: "Newspaper clipping: Hokejový Důl končí, nemá hráče – The mine team ends, it has no players (Kladenský deník)",
+    clippingCaption: "Kladenský deník, 5 Nov 2015, Jiří Nagy: “Hokejový Důl končí, nemá hráče” (The mine team ends, it has no players). The club attached the clipping to its farewell post;",
+    clippingPost: "the post on Facebook",
   },
   chronicle: {
     title: "Chronicle",

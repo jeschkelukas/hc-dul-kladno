@@ -228,9 +228,16 @@ export const cs = {
     rss: "RSS kanál",
     author: (a: string) => `Autor: ${a}`,
     unknownAuthor: "autor neuveden",
+    toGallery: "celé album v galerii",
     czechOnly: "Reportáže jsou jen v češtině.",
     older: "Starší",
     newer: "Novější",
+  },
+  press: {
+    title: "Z novin",
+    clippingAlt: "Novinový výstřižek: Hokejový Důl končí, nemá hráče (Kladenský deník)",
+    clippingCaption: "Kladenský deník, 5. 11. 2015, Jiří Nagy: „Hokejový Důl končí, nemá hráče“. Výstřižek přiložil klub ke svému rozlučkovému příspěvku;",
+    clippingPost: "příspěvek na Facebooku",
   },
   chronicle: {
     title: "Kronika",

@@ -16,6 +16,8 @@ const news = defineCollection({
     sourceUrl: z.string().optional(),
     /** The disciplinary committee's decision published in place of a report. */
     decision: z.boolean().optional(),
+    /** Show the Kladenský deník clipping (November 2015) under the article. */
+    clipping: z.boolean().optional(),
   }),
 });
 

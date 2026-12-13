@@ -2,6 +2,7 @@
 title: "HC Důl Kladno odstupuje z meziokresního přeboru"
 date: "2015-11-05"
 topic: klub
+clipping: true
 source: "Facebook HC DŮL KLADNO; Kladenský deník"
 ---
 

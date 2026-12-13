@@ -3,6 +3,7 @@
 // English page), the seasons by decade and the end of the club with the farewell post verbatim.
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PressClipping from "../../components/PressClipping.astro";
 import PageHead from "../../components/PageHead.astro";
 import Icon from "../../components/Icon.astro";
 import teamPhoto from "../../assets/site/team-2011-12.jpg";
@@ -55,7 +56,7 @@ const decades = [...new Set(seasonIndex.map((s) => decadeOf(s.id)))].sort().map(
       <h2 class="dk-h2 dk-bar" id="end-h">{K.end}</h2>
       <h3 class="dk-h3">{K.summary}</h3>
       <p>{en ? club.end.summaryEn : club.end.summary}</p>
-      <p class="dk-note">{en ? club.end.articleNoteEn : club.end.articleNote}</p>
+      <PressClipping />
       <h3 class="dk-h3">{K.post}</h3>
       <blockquote lang="cs"><p>{club.end.post}</p><footer>HC DŮL KLADNO, Facebook, {formatDateLong(club.end.postDate)}</footer></blockquote>
       {en && <p class="dk-muted"><span class="visually-hidden">{K.translation}: </span>“{club.end.postEn}”</p>}

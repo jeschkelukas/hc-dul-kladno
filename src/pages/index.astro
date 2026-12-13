@@ -10,6 +10,7 @@ import PlayerFace from "../components/PlayerFace.astro";
 import NewsCard from "../components/NewsCard.astro";
 import AlbumCard from "../components/AlbumCard.astro";
 import Icon from "../components/Icon.astro";
+import PressClipping from "../components/PressClipping.astro";
 import hero from "../assets/site/team-2012-13.jpg";
 import { club, gameBySlug, seasonById, seasons, seasonIndex, playersWithSeasons, gamesWithPage, L } from "../lib/data";
 import { allTimeScoring } from "../lib/derive";
@@ -117,6 +118,7 @@ const numberOf = (id: string) => lastSeason.roster?.find((r) => r.id === id)?.nu
       <p>{H.endLead}</p>
       <blockquote lang="cs"><p>„{club.end.post}“</p></blockquote>
       {locale === "en" && <p class="dk-small dk-muted">“{club.end.postEn}”</p>}
+      <PressClipping compact />
       <a class="dk-more" href="/kronika/#konec">{t.chronicle.end} <Icon name="arrow" /></a>
     </section>
   </div>
