@@ -10,7 +10,8 @@
       "rank": 3,
       "of": 4,
       "cs": "3. místo ze 4 (nedohráno)",
-      "en": "3rd of 4 (not completed)"
+      "en": "3rd of 4 (not completed)",
+      "status": "unfinished"
     },
     "keyFact": {
       "cs": "Krátký návrat: pět zápasů v amatérské lize ve Slaném, tři výhry včetně 7:3 nad Lány; soutěž se nedohrála.",
@@ -32,7 +33,8 @@
       "rank": null,
       "of": 10,
       "cs": "odstoupil po 2 kolech",
-      "en": "withdrew after 2 rounds"
+      "en": "withdrew after 2 rounds",
+      "status": "withdrawn"
     },
     "keyFact": {
       "cs": "Po dvou kolech odstoupení ze soutěže, výsledky anulovány.",

@@ -1,6 +1,7 @@
 ---
 // Final placing in every season (1st place on top). Seasons without a known placing are gaps; the
-// first two seasons' titles are yellow dots. A plain list of the same data follows for screen readers.
+// titles are yellow dots, the withdrawal a red mark at the bottom, an unfinished season a dashed dot.
+// The caption above carries the key. A plain list of the same data follows for screen readers.
 import { seasonIndex, L } from "../lib/data";
 import { useI18n } from "../i18n";
 const { t } = useI18n();
@@ -18,9 +19,19 @@ points.forEach((p, i) => {
 });
 const lines = segments.filter((s) => s.length > 1).map((s) => s.map((q) => `${x(q.i)},${y(q.r)}`).join(" "));
 const ticks = [1, 5, 10, max].filter((v, i, a) => a.indexOf(v) === i && v <= max);
+const C = t.seasons.chart;
 const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
 ---
 <figure class="dk-chart">
+  <figcaption>
+    <span class="dk-eyebrow">{C.caption}</span>
+    <ul class="dk-chart__key" aria-hidden="true">
+      <li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="dot dot--gold" /></svg>{C.title}</li>
+      <li><svg width="16" height="16"><circle cx="8" cy="8" r="5" class="dot dot--unfinished" /></svg>{C.unfinished}</li>
+      <li><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" rx="2" class="mark--withdrawn" /></svg>{C.withdrawn}</li>
+      <li><span class="dk-chart__dash">–</span>{C.unknown}</li>
+    </ul>
+  </figcaption>
   <div class="dk-chart__scroll" data-scroll-label={t.seasons.placement}>
     <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${width}px`} role="img" aria-labelledby="place-chart-desc">
       <desc id="place-chart-desc">{t.seasons.chartDesc}</desc>
@@ -28,8 +39,12 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
       {lines.map((l) => <polyline points={l} class="line" />)}
       {points.map((p, i) => (
         <g>
-          {p.placement.rank
-            ? <g><circle cx={x(i)} cy={y(p.placement.rank)} r={p.placement.rank === 1 ? 8 : 5.5} class:list={["dot", { "dot--gold": p.placement.rank === 1 }]} />
+          {p.placement.status === "withdrawn"
+            ? <g><rect x={x(i) - 7} y={y(max) - 7} width="14" height="14" rx="2" class="mark--withdrawn" />
+                <text x={x(i)} y={y(max) - 13} class="val val--withdrawn" text-anchor="middle">{C.withdrawnShort}</text>
+                <title>{p.label}: {L(p.placement)}</title></g>
+          : p.placement.rank
+            ? <g><circle cx={x(i)} cy={y(p.placement.rank)} r={p.placement.rank === 1 ? 8 : 5.5} class:list={["dot", { "dot--gold": p.placement.rank === 1, "dot--unfinished": p.placement.status === "unfinished" }]} />
                 <text x={x(i)} y={y(p.placement.rank) - 12} class="val" text-anchor="middle">{p.placement.rank}.</text>
                 <title>{p.label}: {L(p.placement)}</title></g>
             : <text x={x(i)} y={PAD_T + ((max - 1) * H) / 2} class="gap" text-anchor="middle">–<title>{p.label}: {L(p.placement)}</title></text>}
@@ -41,7 +56,12 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
   <ul class="visually-hidden">{points.map((p) => <li>{p.label}: {L(p.placement)}</li>)}</ul>
 </figure>
 <style>
-  .dk-chart { margin: 0 0 var(--space-6); }
+  .dk-chart { margin: 0 0 var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+  .dk-chart figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+  .dk-chart__key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+  .dk-chart__key li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .dk-chart__key svg { display: block; overflow: visible; }
+  .dk-chart__dash { font-weight: 800; width: 16px; text-align: center; }
   .dk-chart__scroll { overflow-x: auto; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-2) 0; }
   .dk-chart svg { display: block; width: 100%; height: auto; max-width: none; font-family: var(--font-display); }
   .grid { stroke: var(--line); stroke-width: 1; }
@@ -50,6 +70,9 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
   .line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
   .dot { fill: var(--surface-raised); stroke: var(--ink); stroke-width: 2.5; }
   .dot--gold { fill: var(--accent); }
+  .dot--unfinished { fill: var(--surface-raised); stroke: var(--draw); stroke-dasharray: 3 2.5; }
+  .mark--withdrawn { fill: var(--loss); }
+  .val--withdrawn { fill: var(--loss); }
   .val { fill: var(--ink); font-size: 12px; font-weight: 900; }
 </style>
 <script>

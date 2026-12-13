@@ -9,7 +9,8 @@
     "rank": null,
     "of": 10,
     "cs": "odstoupil po 2 kolech",
-    "en": "withdrew after 2 rounds"
+    "en": "withdrew after 2 rounds",
+    "status": "withdrawn"
   },
   "keyFact": {
     "cs": "Po dvou kolech odstoupení ze soutěže, výsledky anulovány.",

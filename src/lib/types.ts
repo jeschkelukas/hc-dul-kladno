@@ -106,7 +106,7 @@ export interface SeasonStats {
 }
 export interface RosterEntry { id: string; number: number | null; position: "G" | "D" | "F" | null; captain: string | null; leftDuringSeason?: boolean; sheetOnly?: boolean }
 
-export interface Placement { rank: number | null; of: number | null; cs: string; en: string }
+export interface Placement { rank: number | null; of: number | null; cs: string; en: string; status?: "withdrawn" | "unfinished" }
 export interface Season {
   id: string;
   label: string;
